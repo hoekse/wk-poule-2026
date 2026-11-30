@@ -139,9 +139,10 @@ Referentie: stijlproef A (de brandweerkazerne) en de tien heldenontwerpen.
 7. **Het palet is gedempt en warm:** salie- en bladgroen, zand, oker, stoffig roze, terracotta, zacht blauw en een vleugje zonnegeel.
    - Dat sluit aan op de kleuren van het jaar 2027: Flexa/Dulux *Soulful Sage*, Histor *Country Soil* en Graham & Brown *Rose Earth*.
    - Bij elke wereld adviseren we een passende verfkleur voor de andere muren.
-8. **Twee varianten per wereld** (volgende stap):
-   - **Rust:** een slaapwand met veel lege ruimte en minder details, voor 0–3 jaar.
-   - **Avontuur:** een speelwand en zoekplaat met technisch kloppende details, voor 5–10 jaar.
+8. **Twee uitvoeringen per wereld, voor dezelfde prijs:**
+   - **Avontuur** (standaard): de hele wereld als zoekplaat, met details op ooghoogte, voor 3–10 jaar. Per wereld staat er een "Zoek en vind"-lijstje in `src/data/werelden.ts`.
+   - **Rust:** dezelfde held in een kalme slaapwand. Alleen de held, het maatje en Penseel, met veel lucht en zachte, lichte kleuren, voor 0–3 jaar. De bestanden heten `<wereld>-rust.jpg`.
+   - De klant kiest de uitvoering bij fotobehang, behangcirkels en posters. De keuze staat op de orderregel.
 
 **Eerlijk over hoe het gemaakt is.** We beweren nergens dat iets "met de hand getekend" is als dat niet zo is. Zodra een illustrator de definitieve tekeningen maakt of afwerkt, tonen we dat proces met schetsen, de tekentafel en het verhaal van de maker. Dat is het sterkste bewijs van echtheid.
 

@@ -6,9 +6,10 @@
 import { Image } from 'astro:assets';
 import { beelden } from '@/lib/beelden';
 import type { Product } from '@/data/producten';
-interface Props { product: Product; groot?: boolean; eager?: boolean; sizes?: string; }
-const { product: p, groot = false, eager = false, sizes = '(max-width: 640px) 90vw, (max-width: 1100px) 45vw, 380px' } = Astro.props;
-const src = beelden[p.beeld];
+import type { BeeldSleutel } from '@/lib/beelden';
+interface Props { product: Product; groot?: boolean; eager?: boolean; sizes?: string; beeld?: BeeldSleutel; }
+const { product: p, groot = false, eager = false, sizes = '(max-width: 640px) 90vw, (max-width: 1100px) 45vw, 380px', beeld } = Astro.props;
+const src = beelden[beeld ?? p.beeld];
 const laad = eager ? 'eager' : 'lazy';
 const muren: Record<string, string> = { behangcirkel: '#EDE3D3', poster: '#E4EEE7', muursticker: '#E1EDF5', naamsticker: '#F3EADC' };
 const breedtes = groot ? [480, 800, 1200, 1600, 2200] : [320, 480, 640, 900];

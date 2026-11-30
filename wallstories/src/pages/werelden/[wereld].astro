@@ -36,6 +36,24 @@ const ld = [kruimelpad(Astro.site, kruimels), { '@type': 'CollectionPage', name:
     <div class="wh-beeld media"><Image src={beelden[w.beeld]} alt={w.alt} widths={[640, 960, 1400, 2000, 2752]} sizes="(max-width: 960px) 92vw, 760px" loading="eager" fetchpriority="high" /></div>
   </section>
 
+  <section class="container sectie--krap" aria-labelledby="uitvoeringen-titel">
+    <div class="sectie-kop"><div><span class="eyebrow">Eén wereld, twee uitvoeringen</span><h2 id="uitvoeringen-titel">Rust voor het slapen, Avontuur voor het spelen</h2></div></div>
+    <div class="uitvoeringen">
+      <figure class="uitv">
+        <div class="media"><Image src={beelden[w.rust]} alt={`Rust-uitvoering van ${w.naam}: een kalme slaapwand met ${personage ? personage.naam : 'de held'} en veel lucht`} widths={[480, 800, 1200]} sizes="(max-width: 760px) 92vw, 600px" loading="lazy" /></div>
+        <figcaption><b>Rust</b> · kalme slaapwand, veel lucht en zachte kleuren. Ideaal boven het bedje en voor baby's en peuters (0–3 jaar).</figcaption>
+      </figure>
+      <figure class="uitv">
+        <div class="media"><Image src={beelden[w.beeld]} alt={w.alt} widths={[480, 800, 1200]} sizes="(max-width: 760px) 92vw, 600px" loading="lazy" /></div>
+        <figcaption><b>Avontuur</b> · de hele wereld als zoekplaat, met details op ooghoogte. Voor kleuters en schoolkinderen (3–10 jaar).</figcaption>
+      </figure>
+    </div>
+    <div class="zoeklijst">
+      <h3 class="h-klein">Zoek en vind in de Avontuur-uitvoering</h3>
+      <ul>{w.zoeken.map((z) => <li>{z}</li>)}</ul>
+    </div>
+  </section>
+
   <section id="producten" class="container sectie--krap">
     <div class="sectie-kop"><h2>{w.naam} in jouw kamer</h2></div>
     <div class="grid producten">{items.map((x) => <ProductKaart product={x} />)}</div>
@@ -46,7 +64,7 @@ const ld = [kruimelpad(Astro.site, kruimels), { '@type': 'CollectionPage', name:
       <h2>{heeftVerhaal ? 'Het verhaal: ' : ''}{w.verhaal}</h2>
       {w.alineas.map((a) => <p>{a}</p>)}
       {heeftVerhaal && <p><a href={`/verhalen/${w.slug}/`}>Lees het voorleesverhaal van deze wereld</a>: ongeveer vier minuten, voor kinderen van 3 tot 7 jaar.</p>}
-      <p class="zoek-penseel"><b>Zoekplaatje:</b> kater Penseel verstopt zich ergens in deze wereld. Wie vindt hem als eerste?</p>
+      <p class="zoek-penseel"><b>Zoekplaatje:</b> kater Penseel verstopt zich in beide uitvoeringen ergens in deze wereld. Wie vindt hem als eerste?</p>
       <p>Zoek je inspiratie? Lees onze <a href="/inspiratie/kinderkamer-inspiratie/">ideeën voor de kinderkamer</a> of ontdek <a href="/inspiratie/hoeveel-behang-nodig/">hoeveel behang je nodig hebt</a>.</p>
     </div>
     {personage && (
@@ -73,6 +91,17 @@ const ld = [kruimelpad(Astro.site, kruimels), { '@type': 'CollectionPage', name:
   .held img { max-height: 180px; width: auto; object-fit: contain; filter: drop-shadow(0 8px 12px rgb(24 64 58 / 0.18)); }
   .held h3 { margin: 0 0 6px; }
   .zoek-penseel { background: var(--zon-100); border-radius: var(--r); padding: 12px 16px; }
+  .uitvoeringen { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 3vw, 32px); }
+  .uitv { margin: 0; }
+  .uitv .media { aspect-ratio: 16 / 9; }
+  .uitv figcaption { margin-top: 10px; color: var(--tekst); }
+  .uitv figcaption b { font-family: var(--font-kop); color: var(--groen); font-size: 1.1rem; }
+  .zoeklijst { margin-top: 24px; padding: 20px 24px; border-radius: var(--r-lg); background: var(--zon-100); }
+  .zoeklijst h3 { margin: 0 0 10px; }
+  .zoeklijst ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .zoeklijst li { padding: 6px 12px; border-radius: 999px; background: rgb(255 253 249 / 0.85); font-weight: 600; font-size: 0.92rem; }
+  .zoeklijst li::before { content: '○ '; color: var(--groen); }
+  @media (max-width: 760px) { .uitvoeringen { grid-template-columns: 1fr; } }
   .anderen { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
   @media (max-width: 960px) { .wereld-held, .verhaal-blok { grid-template-columns: 1fr; } .producten { grid-template-columns: 1fr 1fr; } .anderen { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 560px) { .producten { grid-template-columns: 1fr; } .anderen { grid-template-columns: 1fr 1fr; } }

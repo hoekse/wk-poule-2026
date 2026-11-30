@@ -12,11 +12,12 @@ function leesConfig(form: HTMLFormElement): Config {
   const type = form.dataset.type as Config['type'];
   const naamAan = form.querySelector<HTMLInputElement>('[name="naam-aan"]');
   const naam = !naamAan || naamAan.checked ? String(f.get('naam') ?? '').trim() || undefined : undefined;
+  const uitvoering = (f.get('uitvoering') as any) || undefined;
   switch (type) {
     case 'fotobehang':
-      return { type, breedte: Math.round(Number(f.get('breedte'))), hoogte: Math.round(Number(f.get('hoogte'))), materiaal: f.get('materiaal') as any, naam, uitsnede: Number(f.get('uitsnede') ?? 50) };
-    case 'behangcirkel': return { type, maat: f.get('maat') as any };
-    case 'poster': return { type, maat: f.get('maat') as any, naam };
+      return { type, breedte: Math.round(Number(f.get('breedte'))), hoogte: Math.round(Number(f.get('hoogte'))), materiaal: f.get('materiaal') as any, naam, uitsnede: Number(f.get('uitsnede') ?? 50), uitvoering };
+    case 'behangcirkel': return { type, maat: f.get('maat') as any, uitvoering };
+    case 'poster': return { type, maat: f.get('maat') as any, naam, uitvoering };
     case 'muursticker': return { type, maat: f.get('maat') as any };
     case 'naamsticker': return { type, naam: naam ?? '', kleur: f.get('kleur') as any };
     default: return { type: 'proefstaal' };
@@ -74,8 +75,15 @@ function initFormulier(form: HTMLFormElement) {
   update();
 }
 
-/** Tekent de wand-preview: verhouding, uitsnede, baannaden en naam. */
+/** Tekent de wand-preview: uitvoering, verhouding, uitsnede, baannaden en naam. */
 function tekenPreview(el: HTMLElement, cfg: Config, schuif: HTMLElement | null) {
+  if ('uitvoering' in cfg) {
+    const u = cfg.uitvoering ?? 'avontuur';
+    el.querySelectorAll<HTMLElement>('[data-uitvoering-beeld]').forEach((b) => { b.hidden = b.dataset.uitvoeringBeeld !== u; });
+    const wandEl = el.querySelector<HTMLElement>('[data-wand]');
+    const url = el.dataset[u === 'rust' ? 'beeldRust' : 'beeldAvontuur'];
+    if (wandEl && url && !wandEl.style.backgroundImage.includes(url)) wandEl.style.backgroundImage = `url(${url})`;
+  }
   if (cfg.type === 'fotobehang') {
     const wand = el.querySelector<HTMLElement>('[data-wand]');
     const beeldRatio = Number(el.dataset.ratio || 1.79);

@@ -10,7 +10,7 @@ import { beelden } from '@/lib/beelden';
 import { categorieen, productenInWereld, producten, type Product } from '@/data/producten';
 import { wereldBySlug } from '@/data/werelden';
 import { personageBySlug } from '@/data/personages';
-import { tarieven, euro, maatLabels, vanafCent, NAAM_MAX } from '@/lib/prijs';
+import { tarieven, euro, maatLabels, vanafCent, NAAM_MAX, uitvoeringen } from '@/lib/prijs';
 import { kruimelpad, verzendDetails, retourBeleid, absoluut } from '@/lib/schema';
 import { specs, winkel, merk, aanbrengen } from '@/config';
 
@@ -24,6 +24,10 @@ const src = beelden[p.beeld];
 const thumb = (await getImage({ src, width: 160, height: 160, fit: 'cover', format: 'webp', quality: 78, position: p.focus ? 'attention' : 'centre' })).src;
 const previewBeeld = p.type === 'fotobehang' ? (await getImage({ src, width: 1800, format: 'webp', quality: 82 })).src : '';
 const schemaBeeld = (await getImage({ src, width: 1200, format: 'jpg', quality: 82 })).src;
+// Twee uitvoeringen per wereld: Avontuur (standaard) en Rust
+const heeftUitvoering = !!wereld && (p.type === 'fotobehang' || p.type === 'behangcirkel' || p.type === 'poster');
+const rustSrc = wereld ? beelden[wereld.rust] : undefined;
+const previewRust = p.type === 'fotobehang' && rustSrc ? (await getImage({ src: rustSrc, width: 1800, format: 'webp', quality: 82 })).src : '';
 
 const verwant = [
   ...(p.wereld ? productenInWereld(p.wereld) : []),
@@ -77,7 +81,7 @@ const kleuren = { 'diep-groen': '#18403A', koraal: '#F08A76', 'zon-geel': '#F0B4
     <!-- Visual / preview -->
     <div class="product-visual">
       {p.type === 'fotobehang' ? (
-        <div class="wandpreview" data-preview data-ratio={(src.width / src.height).toFixed(3)}>
+        <div class="wandpreview" data-preview data-ratio={(src.width / src.height).toFixed(3)} data-beeld-avontuur={previewBeeld} data-beeld-rust={previewRust}>
           <div class="wand-kader">
             <span class="maat maat-b" data-maat-b>300 cm</span>
             <div class="wand" data-wand style={`background-image:url(${previewBeeld})`} role="img" aria-label={`Preview van ${p.naam} op jouw muurmaat`}>
@@ -89,7 +93,12 @@ const kleuren = { 'diep-groen': '#18403A', koraal: '#F08A76', 'zon-geel': '#F0B4
         </div>
       ) : (
         <div data-preview class="pv-statisch">
-          <ProductBeeld product={p} groot eager sizes="(max-width: 960px) 92vw, 640px" />
+          {heeftUitvoering ? (
+            <>
+              <div data-uitvoering-beeld="avontuur"><ProductBeeld product={p} groot eager sizes="(max-width: 960px) 92vw, 640px" /></div>
+              <div data-uitvoering-beeld="rust" hidden><ProductBeeld product={p} beeld={wereld!.rust} groot sizes="(max-width: 960px) 92vw, 640px" /></div>
+            </>
+          ) : <ProductBeeld product={p} groot eager sizes="(max-width: 960px) 92vw, 640px" />}
           {p.type === 'poster' && <span class="poster-naam" data-naam-preview hidden></span>}
           {p.type === 'behangcirkel' && <span class="label pv-maatlabel" data-maat-label>Ø 70 cm</span>}
         </div>
@@ -109,10 +118,27 @@ const kleuren = { 'diep-groen': '#18403A', koraal: '#F08A76', 'zon-geel': '#F0B4
       <p class="ondertitel">{p.ondertitel}</p>
 
       <form class="config" data-configurator data-type={p.type} data-key={p.key} data-naam={p.naam} data-url={p.url} data-thumb={thumb} novalidate>
+        {heeftUitvoering && rustSrc && (
+          <fieldset class="groep">
+            <legend>{p.type === 'fotobehang' ? '1. Uitvoering' : 'Kies de uitvoering'}</legend>
+            <div class="chips uitvoeringen">
+              {Object.entries(uitvoeringen).map(([k, u], i) => (
+                <label class="chip chip--beeld">
+                  <input type="radio" name="uitvoering" value={k} checked={i === 0} />
+                  <span>
+                    <Image src={k === 'rust' ? rustSrc : src} alt="" widths={[200, 400]} sizes="180px" loading="lazy" style={`object-position:${wereld!.focus}`} />
+                    <b>{u.naam}</b><small>{u.sub} · {u.leeftijd}</small>
+                  </span>
+                </label>
+              ))}
+            </div>
+            <p class="hint">Zelfde wereld, zelfde held en dezelfde prijs. Rust is ideaal boven het bedje; Avontuur is een zoekplaat voor speelse kamers.</p>
+          </fieldset>
+        )}
         {p.type === 'fotobehang' && (
           <>
             <fieldset class="groep">
-              <legend>1. Jouw muurmaat</legend>
+              <legend>2. Jouw muurmaat</legend>
               <div class="maatvelden">
                 <div class="veld"><label for="breedte">Breedte (cm)</label><input class="invoer" id="breedte" name="breedte" type="number" inputmode="numeric" min={tarieven.fotobehang.grenzen.minCm} max={tarieven.fotobehang.grenzen.maxBreedteCm} step="1" value="300" required /></div>
                 <span class="maal" aria-hidden="true">×</span>
@@ -125,7 +151,7 @@ const kleuren = { 'diep-groen': '#18403A', koraal: '#F08A76', 'zon-geel': '#F0B4
               </div>
             </fieldset>
             <fieldset class="groep">
-              <legend>2. Materiaal</legend>
+              <legend>3. Materiaal</legend>
               <div class="chips">
                 {Object.entries(tarieven.fotobehang.materialen).map(([k, m], i) => (
                   <label class="chip"><input type="radio" name="materiaal" value={k} checked={i === 0} /><span><b>{m.naam}</b><small>{euro(m.m2Cent)} per m² · {m.sub}</small></span></label>
@@ -162,7 +188,7 @@ const kleuren = { 'diep-groen': '#18403A', koraal: '#F08A76', 'zon-geel': '#F0B4
 
         {(p.type === 'fotobehang' || p.type === 'poster') && (
           <fieldset class="groep">
-            <legend>{p.type === 'fotobehang' ? '3. Maak het persoonlijk' : 'Maak het persoonlijk'} <span class="optioneel">optioneel</span></legend>
+            <legend>{p.type === 'fotobehang' ? '4. Maak het persoonlijk' : 'Maak het persoonlijk'} <span class="optioneel">optioneel</span></legend>
             <label class="schakel"><input type="checkbox" name="naam-aan" /> <span>Naam van je kind toevoegen (+ {euro(p.type === 'fotobehang' ? tarieven.fotobehang.naamCent : tarieven.poster.naamCent)})</span></label>
             <div class="veld" data-naamveld hidden>
               <label for="naam">Naam (max. {NAAM_MAX} tekens)</label>
@@ -344,4 +370,8 @@ const kleuren = { 'diep-groen': '#18403A', koraal: '#F08A76', 'zon-geel': '#F0B4
     .verwant { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 520px) { .koop-knop { max-width: none; width: 100%; } .proefstaal { flex-direction: column; align-items: flex-start; } }
+  .uitvoeringen { flex-wrap: nowrap; }
+  .uitvoeringen .chip { flex: 1 1 0; min-width: 0; }
+  .chip--beeld span { display: grid; gap: 2px; padding: 8px 8px 10px; }
+  .chip--beeld :global(img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; margin-bottom: 6px; display: block; }
 </style>

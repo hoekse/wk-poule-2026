@@ -5,7 +5,12 @@ export type Wereld = {
   naam: string;
   verhaal: string; // titel van het verhaal (productnaam)
   personage?: string;
+  /** Avontuur: de volledige wereld, met zoekdetails (standaard) */
   beeld: BeeldSleutel;
+  /** Rust: kalme slaapwand-versie van dezelfde wereld */
+  rust: BeeldSleutel;
+  /** Zoek en vind: wat kinderen in de Avontuur-versie kunnen zoeken */
+  zoeken: string[];
   /** focuspunt voor staande uitsneden (object-position) */
   focus: string;
   kleur: string; // accentkleur voor de wereld (= kleur van het palet)
@@ -26,6 +31,8 @@ export const werelden: Wereld[] = [
     verhaal: 'De magische kwast van Rembrandt',
     personage: 'rembrandt-2-0',
     beeld: 'rembrandts-atelier',
+    rust: 'rembrandts-atelier-rust',
+    zoeken: ['kater Penseel in een verfpot', 'Bella Ballon in haar luchtballon', 'Kees Komeet op zijn raketrugzak', 'een molen op een schilderijtje', 'de ster in het boograam', 'het lege doek'],
     focus: '50% 50%',
     kleur: '#C8963E',
     seoTitel: 'Kunst in de kinderkamer: Rembrandts Atelier',
@@ -45,6 +52,8 @@ export const werelden: Wereld[] = [
     verhaal: 'Bella en de weg van de wind',
     personage: 'bella-ballon',
     beeld: 'luchtballon',
+    rust: 'luchtballon-rust',
+    zoeken: ['kater Penseel op een wolk', 'de vlieger', 'de ganzen in een V', 'de molens', 'het zeilbootje', 'de kerktoren'],
     focus: '46% 50%',
     kleur: '#7FAFD3',
     seoTitel: 'Luchtballon behang kinderkamer – boven de wolken',
@@ -64,6 +73,8 @@ export const werelden: Wereld[] = [
     verhaal: 'Kees Komeet en de sterrenraket',
     personage: 'kees-komeet',
     beeld: 'ruimte',
+    rust: 'ruimte-rust',
+    zoeken: ['de staart van Penseel achter de maan', 'Flonker, het sterretje', 'de zilveren raket', 'de planeet met de ring', 'de boog van sterren', 'de luchtballon van Bella'],
     focus: '45% 50%',
     kleur: '#26365E',
     seoTitel: 'Ruimte behang kinderkamer – planeten & raketten',
@@ -83,6 +94,8 @@ export const werelden: Wereld[] = [
     verhaal: 'Floor en de regenboogspuit',
     personage: 'floor-fontein',
     beeld: 'brandweer',
+    rust: 'brandweer-rust',
+    zoeken: ['kater Penseel in de boom', 'dalmatiër Spetter', 'de regenboog', 'de bel van de kazerne', 'de brug over het water', 'de luchtballon van Bella'],
     focus: '42% 50%',
     kleur: '#C4463A',
     seoTitel: 'Brandweer behang kinderkamer – brandweerauto',
@@ -102,6 +115,8 @@ export const werelden: Wereld[] = [
     verhaal: 'Noor en de verdwaalde knuffel',
     personage: 'noor-nachtwacht',
     beeld: 'politie',
+    rust: 'politie-rust',
+    zoeken: ['kater Penseel op het dak', 'puppy Snuf', 'de knuffelbeer', 'het jongetje achter het raam', 'de maan', 'een fiets'],
     focus: '46% 50%',
     kleur: '#8C80AE',
     seoTitel: 'Politie behang kinderkamer – Noor Nachtwacht',
@@ -121,6 +136,8 @@ export const werelden: Wereld[] = [
     verhaal: 'Ties en de grote race',
     personage: 'ties-turbo',
     beeld: 'racebaan',
+    rust: 'racebaan-rust',
+    zoeken: ['kater Penseel met de vlag', 'de egel op de tribune', 'de vos', 'de molen op de heuvel', 'de mintgroene raceauto', 'de luchtballon van Bella'],
     focus: '50% 50%',
     kleur: '#E0773A',
     seoTitel: 'Auto behang kinderkamer – racebaan met Ties',
@@ -140,6 +157,8 @@ export const werelden: Wereld[] = [
     verhaal: 'Hanna en de grote graafdag',
     personage: 'hanna-hamer',
     beeld: 'bouwplaats',
+    rust: 'bouwplaats-rust',
+    zoeken: ['kater Penseel in de helm', 'Graaf Gijs', 'de kiepwagen', 'de kruiwagen', 'de houten poort', 'het zonnegele gat'],
     focus: '52% 50%',
     kleur: '#E2A93B',
     seoTitel: 'Bouwplaats behang – graafmachine & kiepwagen',
@@ -159,6 +178,8 @@ export const werelden: Wereld[] = [
     verhaal: 'Op reis met de grote walvis',
     personage: 'daan-diepzee',
     beeld: 'onderwater',
+    rust: 'onderwater-rust',
+    zoeken: ['kater Penseel in de luchtbel', 'walvis Walter', 'de schildpad', 'de kwallen', 'de zeegroene parel', 'de luchtballon boven het water'],
     focus: '45% 50%',
     kleur: '#4F9C8C',
     seoTitel: 'Onderwater behang kinderkamer – walvis & oceaan',
@@ -178,6 +199,8 @@ export const werelden: Wereld[] = [
     verhaal: 'Ravi en de slurf van Tembo',
     personage: 'ravi-ranger',
     beeld: 'savanne',
+    rust: 'savanne-rust',
+    zoeken: ['kater Penseel in het gras', 'babyolifant Tembo', 'de giraf met haar jong', 'de stokstaartjes', 'de flamingo\'s', 'de jeep van Ravi'],
     focus: '45% 50%',
     kleur: '#C0703F',
     seoTitel: 'Safari behang kinderkamer – savanne met olifant',
@@ -197,6 +220,8 @@ export const werelden: Wereld[] = [
     verhaal: 'Lotte en het hoogste blaadje',
     personage: 'lotte-lavasteen',
     beeld: 'dino',
+    rust: 'dino-rust',
+    zoeken: ['kater Penseel in de voetafdruk', 'babydino Pip in de rugzak', 'het ei dat openbreekt', 'de langnek in de verte', 'de vulkaan', 'de luchtballon in de stenen boog'],
     focus: '50% 50%',
     kleur: '#6F8A4E',
     seoTitel: 'Dinosaurus behang kinderkamer – vrolijke dino’s',

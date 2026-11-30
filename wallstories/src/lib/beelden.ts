@@ -11,6 +11,16 @@ import bouwplaats from '@/assets/werelden/bouwplaats.jpg';
 import onderwater from '@/assets/werelden/onderwater.jpg';
 import savanne from '@/assets/werelden/savanne.jpg';
 import dino from '@/assets/werelden/dino.jpg';
+import rRembrandtsAtelier from '@/assets/werelden/rembrandts-atelier-rust.jpg';
+import rLuchtballon from '@/assets/werelden/luchtballon-rust.jpg';
+import rRuimte from '@/assets/werelden/ruimte-rust.jpg';
+import rBrandweer from '@/assets/werelden/brandweer-rust.jpg';
+import rPolitie from '@/assets/werelden/politie-rust.jpg';
+import rRacebaan from '@/assets/werelden/racebaan-rust.jpg';
+import rBouwplaats from '@/assets/werelden/bouwplaats-rust.jpg';
+import rOnderwater from '@/assets/werelden/onderwater-rust.jpg';
+import rSavanne from '@/assets/werelden/savanne-rust.jpg';
+import rDino from '@/assets/werelden/dino-rust.jpg';
 import pRembrandt from '@/assets/personages/rembrandt.png';
 import pBella from '@/assets/personages/bella-ballon.png';
 import pKees from '@/assets/personages/kees-komeet.png';
@@ -35,6 +45,16 @@ export const beelden = {
   onderwater,
   savanne,
   dino,
+  'rembrandts-atelier-rust': rRembrandtsAtelier,
+  'luchtballon-rust': rLuchtballon,
+  'ruimte-rust': rRuimte,
+  'brandweer-rust': rBrandweer,
+  'politie-rust': rPolitie,
+  'racebaan-rust': rRacebaan,
+  'bouwplaats-rust': rBouwplaats,
+  'onderwater-rust': rOnderwater,
+  'savanne-rust': rSavanne,
+  'dino-rust': rDino,
   'personage-rembrandt-2-0': pRembrandt,
   'personage-bella-ballon': pBella,
   'personage-kees-komeet': pKees,
