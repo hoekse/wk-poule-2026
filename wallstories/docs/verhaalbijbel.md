@@ -1,128 +1,165 @@
 # Wallstories Kids – Verhaalbijbel
 
-*Versie 1 · 27 november 2026 · De vaste basis voor alle illustraties, producten, teksten en verhalen.*
+*Versie 2 · 30 november 2026 · De vaste basis voor alle illustraties, producten, teksten en verhalen.*
 
-Alles wat Wallstories maakt, komt uit dit document. Nieuwe illustraties, productteksten, voorleesverhalen en social posts moeten kloppen met wat hier staat. Wijzig je iets aan een personage of regel, pas het dan eerst hier aan.
+Alles wat Wallstories maakt, komt uit dit document. Nieuwe illustraties, productteksten, voorleesverhalen en social posts moeten kloppen met wat hier staat. Wijzig je iets aan een held of een regel, pas het dan eerst hier aan.
+
+**Wat is er nieuw in versie 2?**
+- Een eigen lijn van tien helden met een beroep.
+- Eén vaste hand: potlood en waterverf.
+- Het grote verhaal heet nu *Het lege raam*.
+- De sprookjeswereld en de losse dieren- en onderwaterlay-outs zijn vervallen.
 
 ---
 
 ## 1. De kern in één zin
 
-**Achter elke muur wacht een wereld – en Rembrandt 2.0 schildert het raam waardoor je erin kunt kijken.**
+**Achter elke muur wacht een wereld, en in elke wereld woont een held.**
 
-## 2. Het verhalenraam
+Rembrandt 2.0 schildert de werelden. De helden maken ze levend. Jouw kind maakt het verhaal af.
 
-Het logo van Wallstories is geen toevallig plaatje. Het boogvormige raam met de zon, de ster en de heuvels is **het verhalenraam**: het eerste raam dat Rembrandt 2.0 ooit schilderde. Elke muur die hij beschildert, wordt zo'n raam naar een andere wereld.
+## 2. Liever tien echte werelden dan vijftig verkoopbare plaatjes
 
-- De **zon** in het raam is het licht van de dag: dan zijn de werelden stil en kun je ze bekijken.
-- De **ster** is het teken dat het verhaal begint: als het licht in de kamer uitgaat, gaat de ster aan.
+Wallstories verkoopt geen losse lay-outs. Wij bouwen een vaste lijn helden die kinderen herkennen, volgen en missen. Elke wereld heeft:
+
+- een held met een beroep;
+- een maatje;
+- een eigen kleur van het palet;
+- een voorleesverhaal.
+
+Nieuwe werelden komen er alleen bij als ze een nieuwe held en een echt verhaal hebben. Een trend alleen is geen reden.
+
+## 3. Het verhalenraam
+
+Het logo van Wallstories is het eerste raam dat Rembrandt 2.0 ooit schilderde: een boogvormig raam met een zon, een ster en heuvels. Elke muur die hij beschildert, wordt zo'n raam naar een andere wereld.
+
+- De **zon** is het licht van de dag. Dan zijn de werelden stil en kun je ze bekijken.
+- De **ster** is het teken dat het verhaal begint. Als het licht in de kamer uitgaat, gaat de ster aan.
 - De **heuvels en het water** zijn de weg naar alle werelden.
 
-## 3. De zeven regels van de werelden
+## 4. De zeven regels van de werelden
 
 1. **Als het licht uitgaat, gaat het verhaal aan.** De werelden worden wakker zodra het kind gaat slapen.
-2. **Niemand is er eng.** Elk "monster" blijkt vriendelijk. Er wordt niet gevochten, niemand gaat dood, niemand wordt uitgelachen.
-3. **Waar jouw naam staat, begint jouw avontuur.** Het kind is altijd de held. Een naam op de muur is de plek waar het kind de wereld binnenstapt.
-4. **Bella reist met de wind, Kees met de sterren.** Bella Ballon vliegt van wereld naar wereld met haar luchtballon; Kees Komeet met zijn raketrugzak.
-5. **Rembrandt 2.0 schildert, maar bedenkt niet alles.** Hij schildert het begin. De kinderen maken het verhaal af.
-6. **Elke wereld heeft één kleur van het palet.** Samen vormen ze het palet van Rembrandt 2.0 (zie §6).
-7. **Elk verhaal eindigt in bed.** Ieder avontuur sluit af met rust: een slaapliedje, een ster die dooft, een deken.
+2. **Niemand is er eng.**
+   - Er is geen vuur, geen gevaar en geen gevecht.
+   - Niemand gaat dood en niemand wordt uitgelachen.
+   - De brandweer redt katten en geeft bloemen water. De politie brengt dingen thuis.
+3. **Waar jouw naam staat, begint jouw avontuur.** Op de muur is een vaste plek voor de naam van het kind, bijvoorbeeld de finishboog of de neus van een raceauto.
+4. **Bella reist met de wind.** Bella Ballon vliegt met Wolkje van held naar held. Zij verbindt alle werelden.
+5. **Rembrandt 2.0 schildert alleen het begin.** De helden en de kinderen maken het verhaal af.
+6. **Elke wereld heeft één kleur van het palet.** Samen vormen ze het palet van Rembrandt 2.0 (zie §7).
+7. **Elk verhaal eindigt in bed.** Ieder avontuur sluit af met rust en met de ster van het verhalenraam die dooft.
 
-## 4. De vaste personages
+## 5. De helden
 
-> **Gebruik bij elke nieuwe illustratie de character sheets** (vooraanzicht, driekwart, zij- en achteraanzicht). Kleding, kleuren en verhoudingen veranderen nooit, behalve als een verhaal daar uitdrukkelijk om vraagt (bijvoorbeeld een duikhelm onder water).
+> Elke nieuwe illustratie begint bij het vaste heldenontwerp in `src/assets/personages/`. Gezicht, haar, kleding en kleuren veranderen nooit, behalve als een verhaal daar uitdrukkelijk om vraagt.
 
-### Rembrandt 2.0 – de meesterverteller
+| # | Held | Beroep | Leeftijd | Maatje | Wereld | Uitspraak |
+|---|---|---|---|---|---|---|
+| 1 | **Rembrandt 2.0** (Remmert van den Brandt) | Kunstschilder, meesterverteller | ±70 | Penseel, rode kater met witte sokjes | Rembrandts Atelier | "Elke muur heeft een verhaal. Je moet alleen goed kijken." |
+| 2 | **Bella Ballon** | Ballonvaarder | 8 | Wolkje, haar luchtballon | Boven de wolken | "Verdwalen is gewoon ontdekken zonder plan!" |
+| 3 | **Kees Komeet** | Astronaut | 6 | Flonker, een sterretje in zijn zak | Ruimte | "Drie, twee, één… op avontuur!" |
+| 4 | **Floor Fontein** | Brandweervrouw | 7 | Spetter, een dalmatiër | Brandweerkazerne | "Eerst ademhalen, dan helpen." |
+| 5 | **Noor Nachtwacht** | Politieagent | 8 | Snuf, een speurpuppy | Stad bij nacht | "Iedereen veilig thuis? Dan mag het licht uit." |
+| 6 | **Ties Turbo** | Autocoureur | 7 | Zoef, zijn oranje racewagen | Racebaan | "Hard rijden kan iedereen. Goed stoppen is de kunst." |
+| 7 | **Hanna Hamer** | Bouwvakker | 7 | Graaf Gijs, de graafmachine | Bouwplaats | "Wat je samen bouwt, blijft staan." |
+| 8 | **Daan Diepzee** | Diepzeeduiker | 6 | Walter, de walvis | Onderwater | "Onder water hoor je het best." |
+| 9 | **Ravi Ranger** | Wildlife ranger | 8 | Tembo, een babyolifant | Savanne | "Elk dier is iemands familie." |
+| 10 | **Lotte Lavasteen** | Dino-ontdekker | 7 | Pip, een babydino in haar rugzak (en T-rex Rex) | Dino | "Elke steen kan een geheim bewaren." |
 
-| | |
-|---|---|
-| **Echte naam** | Remmert van den Brandt. Omdat hij schildert als de oude meester, noemen alle kinderen hem *Rembrandt 2.0*. |
-| **Leeftijd** | "Ouder dan zijn baret en jonger dan zijn kwast." Ongeveer 70. |
-| **Uiterlijk (vast)** | Grijs krullend haar, volle grijze baard en snor, vriendelijke bruine ogen. Donker blauwgrijze baret met een steeltje. Okerbruine schildersjas met opgerolde mouwen en een paar verfvlekken, wit overhemd, donkerblauw gilet, ruime bruine broek met spetters, bruine veterlaarzen. Altijd een houten palet en een lange kwast. |
-| **Karakter** | Geduldig, warm, een beetje vergeetachtig. Neuriet tijdens het schilderen. Heeft altijd een vlekje verf op zijn neus. |
-| **Gewoonte** | Zoekt zijn kwast terwijl die achter zijn oor zit. |
-| **Uitspraak** | "Elke muur heeft een verhaal. Je moet alleen goed kijken." |
-| **Maatje** | **Penseel**, een rode kater met witte sokjes die op zijn schouder of op de ezel zit. Penseel is de enige die door álle werelden kan lopen zonder ballon of raket. |
-| **Rol** | Maakt de werelden en opent het verhalenraam. Hij is de verteller van de voorleesverhalen ("Weet je wat ik vannacht heb gezien?"). |
+**Het vaste uiterlijk per held:**
+- **Rembrandt 2.0:** grijze krullen en baard, blauwgrijze baret, okerbruine schildersjas met vlekken, blauw gilet, verfstip op de neus, kwast achter zijn oor.
+- **Bella Ballon:** roodbruine krullen, leren vliegeniersmuts met bril, rood-oranje jasje met witte kraag, koperen verrekijkertje. Haar ballon heeft banen in koraal, zand, munt en lichtblauw.
+- **Kees Komeet:** donkerbruin haar, wit ruimtepak met oranje banden, oranje-grijze raketrugzak, ronde glazen helm.
+- **Floor Fontein:** twee lichtbruine vlechten, sproeten, rode helm, marineblauwe jas met zandgele strepen.
+- **Noor Nachtwacht:** donkere krullen in een knot, blauwe pet met zilveren ster, geel reflecterend hesje, zaklamp.
+- **Ties Turbo:** blond warrig haar, oranje racepak met crème en donkergroene strepen, crème helm met groene streep.
+- **Hanna Hamer:** rode paardenstaart, gele helm, oranje hesje, tuinbroek, gereedschapsriem met hamer en duimstok.
+- **Daan Diepzee:** koperen duikhelm met rond raampje, zeegroen pak met koperen knopen, muntgroene flippers.
+- **Ravi Ranger:** zandkleurige rangerhoed, kakihemd, olijfgroene korte broek, verrekijker, canvas rugzak.
+- **Lotte Lavasteen:** zwart pagekopje, ronde bril, ontdekkershoed, saliegroen vest met zakken, babydino Pip in haar rugzak.
 
-### Bella Ballon – de ontdekker
+**Elke held heeft:**
+- een **kracht**, bijvoorbeeld rust, geduld of goed luisteren;
+- een **klein zwak punt** waar het verhaal over gaat, bijvoorbeeld Bella's ongeduld, Ties die altijd wil winnen, Hanna die alles zelf wil doen, of Kees die het donker eng vond.
 
-| | |
-|---|---|
-| **Leeftijd** | 8 jaar |
-| **Uiterlijk (vast)** | Lang krullend roodbruin haar, ronde sproetjes, bruine leren vliegeniersmuts met de vliegbril omhoog. Rood-oranje jasje met witte kraag, schuine bruine leren riem met een klein koperen verrekijkertje, bruine broek, kleine bruine laarsjes. |
-| **Haar ballon** | **Wolkje**: een luchtballon met banen in koraal, zand, munt en lichtblauw, met een rieten mand. |
-| **Karakter** | Nieuwsgierig, dapper, lacht hard en rent vaak vooruit. Tekent in haar reisdagboek een kaart van elke wereld die ze bezoekt. |
-| **Zwak punt** | Ongeduld. Ze leert dat je soms moet wachten op de goede wind. |
-| **Uitspraak** | "Verdwalen is gewoon ontdekken zonder plan!" |
-| **Rol** | De verbinder: zij brengt het kind van wereld naar wereld. Ze staat in elke wereld minstens klein in de lucht. |
+**Diversiteit:** de lijn is bewust gemengd in jongens en meisjes, in huidskleur en in karakter. Beroepen zijn niet gebonden aan gender.
 
-### Kees Komeet – de avonturier
+**Penseel** de kater verstopt zich in elke wereld. Hij is het zoekplaatje van de reeks.
 
-| | |
-|---|---|
-| **Leeftijd** | 6 jaar |
-| **Uiterlijk (vast)** | Kort donkerbruin haar, grote bruine ogen, blozende wangen, brede lach. Wit ruimtepak met oranje schouderbanden, grijze geribbelde mouwen, grijze riem en een rond grijs borstembleem. Ronde helm met helder vizier. Oranje-grijze raketrugzak. Grijze handschoenen, stevige oranje-grijze laarzen. |
-| **Karakter** | Moedig, vrolijk, gaat altijd als eerste. Telt elke avond de sterren en raakt altijd de tel kwijt. |
-| **Geheimpje** | Hij vond het donker vroeger eng. Daarom heeft hij een eigen sterretje in zijn zak, **Flonker**, dat zacht licht geeft. Hij leent het uit aan kinderen die het nodig hebben. |
-| **Uitspraak** | "Drie, twee, één… op avontuur!" |
-| **Rol** | Laat zien dat dapper zijn niet betekent dat je nergens bang voor bent. |
+## 6. Het grote verhaal: *Het lege raam*
 
-### Bijfiguren per wereld
+Rembrandt 2.0 heeft tien werelden geschilderd, en in elke wereld woont een held. In zijn atelier hangt nog één leeg raam. Hoe vaak hij ook schildert, de verf blijft er niet op zitten.
 
-| Wereld | Bijfiguur | Kenmerk |
-|---|---|---|
-| Rembrandts Atelier | **Penseel** de kater | Loopt door schilderijen heen naar andere werelden |
-| Onderwater | **Walter** de walvis | Zingt slaapliedjes zo laag dat de zee ervan trilt; het duikertje **Duikje** zwemt met hem mee |
-| Ruimte | **Flonker** het sterretje | Het zakster van Kees; geeft licht als je je dapper voelt |
-| Dino | **Rex** de T-rex | Groot en stoer, maar eet alleen bladeren en is bang voor vlinders |
-| Bouwplaats | **Graaf Gijs** de graafmachine | Bouwt alles wat kinderen bedenken, maar nooit zonder helm |
-| Sprookjes | **Pien** | Woont in het kasteel, is de beste boomklimmer van het land en wil niet gered worden: ze redt liever zelf |
+Bella Ballon vliegt met Wolkje van held naar held. In elke wereld helpt de held haar één kleur te vinden, steeds door een klein probleem met moed, geduld of vriendelijkheid op te lossen. In het tiende verhaal is het palet compleet, en dan blijkt het geheim: **het lege raam kan alleen geschilderd worden door het kind dat ervoor slaapt.**
 
-## 5. Het grote verhaal: *Het zevende raam*
+> **Waarom dit werkt:**
+> - Het verhaal verbindt alle werelden.
+> - Het nodigt uit om de volgende held te leren kennen.
+> - Het geeft *Ontwerp op maat* een logische plek: dat is jouw eigen raam.
+> - Nieuwe helden zijn nieuwe hoofdstukken.
 
-Rembrandt 2.0 heeft zes werelden geschilderd. In zijn atelier hangt nog één leeg raam: het zevende. Hoe vaak hij ook schildert, de verf blijft er niet op zitten.
+## 7. De tien werelden en hun kleur
 
-Bella Ballon en Kees Komeet reizen door de zes werelden om uit te zoeken waarom. In elke wereld vinden ze één kleur voor het palet van Rembrandt. Als het palet compleet is, ontdekken ze het geheim: **het zevende raam kan alleen geschilderd worden door het kind dat ervoor slaapt.** De zevende wereld is de wereld van jouw eigen verbeelding.
+| # | Wereld (URL) | Verhaal | Kleur van het palet | Sfeer | Vooral voor |
+|---|---|---|---|---|---|
+| 1 | Rembrandts Atelier (`rembrandts-atelier`) | De magische kwast van Rembrandt | Oker | Warm, kunst | 0–10 |
+| 2 | Boven de wolken (`luchtballon`) | Bella en de weg van de wind | Hemelsblauw | Luchtig, rustig | 0–8 |
+| 3 | Ruimte (`ruimte`) | Kees Komeet en de sterrenraket | Nachtblauw | Moed, avontuur | 3–10 |
+| 4 | Brandweerkazerne (`brandweer`) | Floor en de regenboogspuit | Brandweerrood | Vrolijk, helpen | 2–7 |
+| 5 | Stad bij nacht (`politie`) | Noor en de verdwaalde knuffel | Schemerpaars | Veilig, slaperig | 2–7 |
+| 6 | Racebaan (`racebaan`) | Ties en de grote race | Finishoranje | Snel, sportief | 3–9 |
+| 7 | Bouwplaats (`bouwplaats`) | Hanna en de grote graafdag | Zonnegeel | Bezig, samen | 2–6 |
+| 8 | Onderwater (`onderwater`) | Op reis met de grote walvis | Zeegroen | Rustig, slaperig | 0–6 |
+| 9 | Savanne (`savanne`) | Ravi en de slurf van Tembo | Terracotta | Warm, dieren | 2–8 |
+| 10 | Dino (`dino`) | Lotte en het hoogste blaadje | Bladgroen | Stoer maar lief | 3–10 |
 
-> **Waarom dit werkt:** het verhaal verbindt alle werelden, nodigt uit om "de volgende wereld" te ontdekken (meer producten), en geeft *Ontwerp op maat* een logische plek: dat is jouw zevende raam. Nieuwe werelden (Jungle, Wereldkaart) zijn nieuwe hoofdstukken.
+## 8. De hand van Wallstories: visuele regels
 
-## 6. De zes werelden en hun kleur
+**Techniek.** Alles wordt getekend in één vaste hand: **potlood en waterverf**.
+- Losse grafietlijnen waarin hier en daar een schetslijn is blijven staan.
+- Transparante washes die uitlopen en korrelen.
+- Kleur die maar ongeveer binnen de lijnen blijft.
+- Het warme crème papier blijft zichtbaar.
+- Kleine, eenvoudige gezichtjes met stipogen en een blosje.
+- Een licht naïef perspectief.
 
-| Wereld | Verhaal | Kleur van het palet | Sfeer | Leeftijd |
-|---|---|---|---|---|
-| **Rembrandts Atelier** | De magische kwast van Rembrandt | Oker (goud) | Warm, klassiek, kunst | 0–10 |
-| **Onderwater** | Op reis met de grote walvis | Zeegroen | Rustig, slaperig | 0–6 |
-| **Ruimte** | Kees Komeet en de sterrenraket | Nachtblauw | Avontuur, moed | 3–10 |
-| **Dino** | Het dal van de vrolijke dino's | Bladgroen | Stoer maar vriendelijk | 2–8 |
-| **Bouwplaats** | De grote graafdag | Zonnegeel | Bezig, vrolijk | 2–6 |
-| **Sprookjes** | Het kasteel achter de heuvels | Rozenrood (koraal) | Dromerig, zacht | 0–8 |
+Referentie: stijlproef A (de brandweerkazerne) en de tien heldenontwerpen.
 
-## 7. Toon van de verhalen
+**Regels:**
+1. **Geen "AI-glans".** Dus geen glanzende ogen, plastic schaduwen, perfecte symmetrie of overal even scherpe details.
+2. **Rust boven, verhaal onder.** De bovenkant van de muur is rustige lucht met veel papier. De details zitten op ooghoogte van het kind.
+3. **De held staat in het middelste derde,** zodat elke muurmaat een mooie uitsnede geeft.
+4. **Elke wereld heeft vaste terugkerende details:**
+   - Bella's ballon klein in de lucht;
+   - Penseel ergens verstopt;
+   - een boogvorm als verhalenraam (een poort, brug, finishboog of wolkenboog).
+5. **Geen tekst in de illustratie.** Namen komen op een vaste lege plek, zoals de finishbanner, de neus van een raceauto of een bord boven een deur.
+6. **Nergens eng.** Geen scherpe tanden, geen vuur, geen donkere hoeken zonder licht.
+7. **Het palet is gedempt en warm:** salie- en bladgroen, zand, oker, stoffig roze, terracotta, zacht blauw en een vleugje zonnegeel.
+   - Dat sluit aan op de kleuren van het jaar 2027: Flexa/Dulux *Soulful Sage*, Histor *Country Soil* en Graham & Brown *Rose Earth*.
+   - Bij elke wereld adviseren we een passende verfkleur voor de andere muren.
+8. **Twee varianten per wereld** (volgende stap):
+   - **Rust:** een slaapwand met veel lege ruimte en minder details, voor 0–3 jaar.
+   - **Avontuur:** een speelwand en zoekplaat met technisch kloppende details, voor 5–10 jaar.
 
-- Voorlezen in 3 tot 5 minuten (350–450 woorden), voor kinderen van 3 tot 7 jaar.
-- Korte zinnen, veel klank (herhaling, een terugkerend zinnetje per wereld), geen moeilijke woorden zonder uitleg.
-- Altijd een klein probleem dat met vriendelijkheid of moed wordt opgelost; nooit gevaar.
-- Rembrandt 2.0 vertelt; het kind wordt aangesproken met "jij".
-- Elk verhaal eindigt rustig, met een slaapzin, en de ster van het verhalenraam.
+**Eerlijk over hoe het gemaakt is.** We beweren nergens dat iets "met de hand getekend" is als dat niet zo is. Zodra een illustrator de definitieve tekeningen maakt of afwerkt, tonen we dat proces met schetsen, de tekentafel en het verhaal van de maker. Dat is het sterkste bewijs van echtheid.
 
-## 8. Visuele regels voor illustratoren
+## 9. Toon van de verhalen
 
-1. Gouache- en waterverflook, warme lichtval, gedempte kleuren (zie merkpalet).
-2. Personages altijd volgens de character sheets. Gezicht, haar en kleding wijken niet af.
-3. Belangrijkste figuur in het middelste derde van een wereld, zodat elke muurmaat een mooie uitsnede geeft.
-4. Bella Ballon staat (klein) in de lucht van elke wereld; Penseel verstopt zich ergens in elke wereld (zoekplaatje!).
-5. Geen tekst in illustraties: namen worden digitaal toegevoegd.
-6. Geen scherpe tanden, enge ogen of donkere hoeken zonder licht.
-7. In elke wereld zit ergens het verhalenraam verwerkt (een boogvenster, een poort, een opening in de wolken).
+- Voorlezen in 4 tot 6 minuten (400–550 woorden), voor kinderen van 3 tot 7 jaar.
+- Korte zinnen, veel klank en één terugkerend zinnetje per wereld. Geen moeilijke woorden zonder uitleg.
+- Altijd een klein probleem dat de held met moed, geduld of vriendelijkheid oplost. Nooit gevaar.
+- Rembrandt 2.0 vertelt, en spreekt het kind aan met "jij".
+- Bella komt in elke wereld de kleur halen. Het verhaal zegt hoeveel kleuren er al op het palet staan.
+- Elk verhaal eindigt rustig, met een slaapzin, de ster van het verhalenraam en een tip voor het slapengaan.
 
-## 9. Waar het verhaal terugkomt
+## 10. Waar het verhaal terugkomt
 
 | Plek | Hoe |
 |---|---|
-| Website | Pagina *Verhalen* met de zes voorleesverhalen; personage- en wereldpagina's volgen deze bijbel |
-| Verpakking | Kaartje met QR-code naar het voorleesverhaal (later als luisterverhaal) |
-| Producten | Posters en stickers tonen de vaste personages; behang laat Penseel ergens verstopt zitten |
-| Social | Reeks "Wat Rembrandt vannacht zag": korte fragmenten uit de verhalen |
-| Ontwerp op maat | Gepresenteerd als "jouw zevende raam" |
-
+| Website | Pagina *Verhalen* met de tien voorleesverhalen. De helden- en wereldpagina's volgen deze bijbel. |
+| Verpakking | Een gedrukt verhaalboekje bij elk fotobehang, met een QR-code naar het voorleesverhaal. Later ook als luisterverhaal, ingesproken door een mens. |
+| Producten | Posters, cirkels en stickers tonen de vaste helden. Op elk behang zit Penseel ergens verstopt. |
+| Social | De reeks "Wat Rembrandt vannacht zag", "Vind Penseel"-uitdagingen en procesfilmpjes van schets tot muur. |
+| Ontwerp op maat | Gepresenteerd als "jullie eigen raam". |

@@ -13,14 +13,14 @@ const kruimels = [{ naam: 'Home', url: '/' }, { naam: 'Verhalen', url: '/verhale
 const ld = [kruimelpad(Astro.site, kruimels), { '@type': 'CollectionPage', name: 'Voorleesverhalen van Wallstories Kids', url: absoluut(Astro.site, '/verhalen/'),
   mainEntity: { '@type': 'ItemList', itemListElement: verhalen.map((v, i) => ({ '@type': 'ListItem', position: i + 1, url: absoluut(Astro.site, `/verhalen/${v.data.wereld}/`), name: v.data.titel })) } }];
 ---
-<Basis titel="Voorleesverhalen voor het slapengaan" beschrijving="Zes gratis voorleesverhalen voor kinderen van 3 tot 7 jaar, met Rembrandt 2.0, Bella Ballon en Kees Komeet. Eén verhaal per wereld, elk in vier minuten voorgelezen." jsonLd={ld} ogBeeld={beelden['hero-schilder']}>
+<Basis titel="Voorleesverhalen voor het slapengaan" beschrijving="Tien gratis voorleesverhalen voor kinderen van 3 tot 7 jaar, met de helden van Wallstories: van brandweervrouw Floor tot astronaut Kees. Elk in vier minuten voorgelezen." jsonLd={ld} ogBeeld={beelden['hero-schilder']}>
   <Kruimelpad items={kruimels} />
   <header class="container kop">
     <div>
       <span class="eyebrow">Verhalen voor het slapengaan</span>
-      <h1>Het zevende raam</h1>
-      <p class="lead">In zijn atelier heeft Rembrandt 2.0 zes werelden geschilderd. Eén raam is nog leeg: hoe vaak hij ook schildert, de verf blijft er niet op zitten. Bella Ballon en Kees Komeet zoeken in elke wereld een kleur voor zijn palet, tot ze het geheim van het zevende raam ontdekken.</p>
-      <p class="zacht">Zes voorleesverhalen van ongeveer vier minuten, voor kinderen van 3 tot 7 jaar. Lees ze op volgorde, of kies de wereld die op jullie muur staat.</p>
+      <h1>Het lege raam</h1>
+      <p class="lead">Rembrandt 2.0 heeft tien werelden geschilderd, en in elke wereld woont een held. Maar in zijn atelier hangt nog één leeg raam: hoe vaak hij ook schildert, de verf blijft er niet op zitten. Bella Ballon vliegt met Wolkje van held naar held en haalt in elke wereld één kleur voor zijn palet, tot ze het geheim van het lege raam ontdekken.</p>
+      <p class="zacht">Tien voorleesverhalen van ongeveer vier minuten, voor kinderen van 3 tot 7 jaar. Lees ze op volgorde, of kies de wereld die op jullie muur staat.</p>
     </div>
     <Palet groot />
   </header>
@@ -44,8 +44,8 @@ const ld = [kruimelpad(Astro.site, kruimels), { '@type': 'CollectionPage', name:
       })}
     </ol>
     <aside class="kaart zevende">
-      <h2 class="h-klein">En het zevende raam?</h2>
-      <p>Dat kan alleen geschilderd worden door het kind dat ervoor slaapt. Wil je jullie eigen wereld op de muur? <a href="/op-maat/">Ontwerp je zevende raam op maat</a>.</p>
+      <h2 class="h-klein">En het lege raam?</h2>
+      <p>Dat kan alleen geschilderd worden door het kind dat ervoor slaapt. Wil je jullie eigen wereld op de muur? <a href="/op-maat/">Ontwerp jullie eigen raam op maat</a>.</p>
     </aside>
   </section>
 </Basis>

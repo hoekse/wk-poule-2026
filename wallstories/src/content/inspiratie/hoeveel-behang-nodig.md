@@ -6,8 +6,8 @@ focusKeyword: "hoeveel behang nodig"
 categorie: Advies
 publicatiedatum: 2026-11-27
 leestijd: 6
-afbeelding: sprookjes
-afbeeldingAlt: "Fotobehang met een pastelkleurig sprookjeskasteel, een meisje in een blauwe jurk en een luchtballon op de muur van een kinderkamer"
+afbeelding: luchtballon
+afbeeldingAlt: "Fotobehang met Bella Ballon in haar gestreepte luchtballon boven Hollandse tulpenvelden en molens"
 ---
 
 Hoeveel behang heb je nodig voor de kinderkamer? Bij fotobehang op maat is dat een andere vraag dan bij gewoon rolbehang. Je telt geen rollen, je meet je muur. In dit artikel lees je hoe je een muur goed opmeet, hoe je behang berekent in vierkante meters en waar je op let bij ramen, deuren en schuine wanden.

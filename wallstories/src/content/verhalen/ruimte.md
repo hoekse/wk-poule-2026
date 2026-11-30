@@ -46,7 +46,7 @@ Toen zag Kees dat het donker helemaal niet leeg was. Het was zacht, als de binne
 
 Kees schepte er een beetje van in een verfpotje. Het leek een stukje nacht, met één glimmertje erin.
 
-Vlak voor hem verscheen een boog van piepkleine sterretjes, rond van boven, net als het verhalenraam. Kees vloog erdoorheen, en zomaar was hij terug in mijn atelier. Op mijn palet glanzen nu oker, zeegroen en nachtblauw.
+Vlak voor hem verscheen een boog van piepkleine sterretjes, rond van boven, net als het verhalenraam. Kees vloog erdoorheen, en zomaar was hij terug in mijn atelier. Op mijn palet glanzen nu oker, hemelsblauw en nachtblauw.
 
 Kees gaapte. Hij legde Flonker op de vensterbank van het verhalenraam, vlak bij jouw kamer. "Hij mag vannacht bij jou," zei hij. "Voor als het donker even groot lijkt."
 

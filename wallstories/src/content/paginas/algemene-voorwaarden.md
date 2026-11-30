@@ -144,7 +144,7 @@ De ondernemer sluit de volgende producten en diensten uit van het herroepingsrec
 
 ## Artikel 17 – Intellectueel eigendom
 
-1. Alle ontwerpen, werelden en personages, waaronder Rembrandt 2.0, Bella Ballon en Kees Komeet, en alle teksten en afbeeldingen op de website en op de producten zijn eigendom van de ondernemer of van haar licentiegevers.
+1. Alle ontwerpen, werelden en personages, waaronder Rembrandt 2.0, Bella Ballon, Kees Komeet, Floor Fontein, Noor Nachtwacht, Ties Turbo, Hanna Hamer, Daan Diepzee, Ravi Ranger en Lotte Lavasteen en hun maatjes, en alle teksten en afbeeldingen op de website en op de producten zijn eigendom van de ondernemer of van haar licentiegevers.
 2. De consument mag de producten gebruiken voor eigen, persoonlijk gebruik. Het is niet toegestaan de ontwerpen zonder schriftelijke toestemming van de ondernemer te kopiëren, te verveelvoudigen of commercieel te gebruiken.
 
 ## Artikel 18 – Klachtenregeling

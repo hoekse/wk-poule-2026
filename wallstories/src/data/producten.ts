@@ -46,7 +46,7 @@ export const categorieen: Categorie[] = [
     slug: 'muurstickers', type: 'stickers', naam: 'Muurstickers',
     h1: 'Muurstickers voor de kinderkamer',
     seoTitel: 'Muurstickers kinderkamer – personages & naam',
-    metaBeschrijving: 'Muurstickers voor de kinderkamer met Rembrandt 2.0, Bella Ballon en Kees Komeet. Of een naamsticker in jullie kleur. Makkelijk te plakken en te verwijderen.',
+    metaBeschrijving: 'Muurstickers voor de kinderkamer met de tien helden van Wallstories, van astronaut Kees tot brandweervrouw Floor. Of een naamsticker in jullie kleur.',
     intro: 'Laat de personages van Wallstories uit het behang stappen: als losse muurstickers rond de deur, boven het bed of bij de boekenkast.',
     usp: ['Verwijderbaar', 'Personages én naamstickers', 'Vanaf € 19,95'],
   },

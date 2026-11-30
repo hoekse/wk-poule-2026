@@ -1,52 +1,56 @@
 ---
-titel: "Graaf Gijs en de grote graafdag"
+titel: "Hanna en de grote graafdag"
 wereld: bouwplaats
-volgorde: 5
-beschrijving: "Een vrolijk voorleesverhaal op de bouwplaats: Graaf Gijs is zijn helm kwijt. Kees Komeet helpt zoeken en samen graven ze zonnegeel uit het zand."
-personages: ["Rembrandt 2.0", "Kees Komeet", "Flonker", "Graaf Gijs", "Penseel"]
+volgorde: 7
+beschrijving: "Een vrolijk voorleesverhaal op de bouwplaats: Graaf Gijs is zijn helm kwijt. Bouwvakker Hanna Hamer helpt zoeken, en samen graven ze zonnegeel op."
+personages: ["Rembrandt 2.0", "Hanna Hamer", "Graaf Gijs", "Bella Ballon", "Penseel"]
 herhaalzin: "Schep voor schep, en stap voor stap."
 paletkleur: "Zonnegeel"
 leeftijd: "3–7 jaar"
-leestijd: 4
+leestijd: 5
 ---
 
 Raad eens wie er vannacht zijn helm kwijt was?
 
 Graaf Gijs, de graafmachine. En dat terwijl het de grote graafdag was! Midden in de nacht, ja. Want bij ons gaat het verhaal pas aan als het licht uitgaat.
 
-Ik had de bouwplaats geschilderd, met zandbergen, een hijskraan en een poort, rond van boven, net als het verhalenraam. Daardoor zoefde Kees Komeet naar binnen op zijn raketrugzak.
+Ik had de bouwplaats geschilderd, met zandbergen, een hijskraan en een poort die rond is van boven, net als het verhalenraam. Daar stond Hanna Hamer al klaar, met haar gele helm, haar oranje hesje en haar bouwtekening onder haar arm.
 
-"Ik zoek zonnegeel," zei Kees. "De vijfde kleur voor het palet van Rembrandt."
+Boven de kraan hing Wolkje. "Hanna!" riep Bella. "Ik zoek zonnegeel, de zevende kleur voor het palet. Hebben jullie dat hier?"
 
 "Dat zit diep in het zand," zei Graaf Gijs. "Overdag valt de zon erin, en het zand bewaart een beetje voor de nacht. Ik graaf het zo voor je op." Hij zuchtte. "Maar nooit zonder helm. En mijn helm is weg."
 
-Kees haalde Flonker uit zijn zak, en bij zijn lichtje gingen ze zoeken. Achter de hijskraan. Onder de kruiwagen.
+"Ik vind hem wel," zei Hanna, en ze wilde al wegrennen om alles zelf te doen, zoals altijd. Toen bedacht ze zich. "Nee. Samen gaat het sneller. Bella, jij kijkt van boven. Gijs, jij tilt de planken op. Ik kijk eronder."
 
-"Niet haasten," zei Kees. "*Schep voor schep, en stap voor stap.*"
+"*Schep voor schep, en stap voor stap,*" zei Gijs.
 
-Daar! Een gele helm, ondersteboven, achter een stapel stenen. En in die helm lag Penseel opgerold te slapen, met zijn witte sokjes over de rand. Hij snurkte zelfs een beetje.
+Bella tuurde door haar verrekijker. Gijs tilde stapel na stapel op. Hanna keek achter de kruiwagen en onder de kiepwagen.
 
-"Zal ik hem wakker maken?" vroeg Kees.
+"Daar!" riep Bella van boven.
+
+Een gele helm, ondersteboven, achter een stapel stenen. En in die helm lag Penseel opgerold te slapen, met zijn witte sokjes over de rand. Hij snurkte zelfs een beetje.
+
+"Zal ik hem wakker maken?" vroeg Hanna.
 
 Gijs schudde zijn grote bak. "Laat hem maar. Hij slaapt zo lekker."
 
-Kees dacht even na en deed zijn eigen ruimtehelm af. "Hier," zei hij. "Leen de mijne maar."
+Hanna dacht even na en zette haar eigen helm af. "Hier," zei ze. "Leen de mijne maar."
 
-De ruimtehelm paste net op het dak van Gijs. Een beetje scheef, met het vizier omhoog. Gijs straalde. "Nu kan ik graven!"
+Haar helm was veel te klein voor Gijs. Hij stond als een gele dop op het dak van zijn cabine. Maar Gijs straalde. "Nu kan ik graven!"
 
-*Schep voor schep, en stap voor stap.* Gijs groef een kuil, en Kees telde de scheppen. Natuurlijk raakte hij de tel kwijt. Hoe dieper Gijs groef, hoe warmer het zand werd. En toen, helemaal onderin, glom er iets. Geel als boter, warm als de zon op je wangen. Zonnegeel.
+*Schep voor schep, en stap voor stap.* Gijs groef een kuil, en Hanna mat met haar duimstok hoe diep. Hoe dieper Gijs groef, hoe warmer het zand werd. En toen, helemaal onderin, glom er iets. Geel als boter, warm als de zon op je wangen. Zonnegeel.
 
-Kees vulde zijn verfpotje. Het voelde warm, als een stukje middag.
+Bella liet haar verfpotje aan een touw zakken, en Hanna vulde het tot de rand. Het voelde warm, als een stukje middag.
 
 "Wat zal ik nu voor je bouwen?" vroeg Gijs. "Ik bouw alles wat kinderen bedenken."
 
-"Een bedje voor Penseel," zei Kees meteen. "Dan krijg jij je eigen helm terug."
+"Een bedje voor Penseel," zei Hanna meteen. "Samen. Dan krijg jij je eigen helm terug."
 
-Gijs bouwde een bedje van zacht zand, met een kussen van zaagsel. Heel voorzichtig legde Kees de slapende Penseel erin. Penseel deed één oog open, spinde en sliep verder.
+Ze bouwden een bedje van zacht zand, met een kussen van zaagsel. Heel voorzichtig legde Hanna de slapende Penseel erin. Penseel deed één oog open, spinde en sliep verder.
 
-Gijs zette zijn gele helm weer op, en Kees kreeg zijn ruimtehelm terug.
+Gijs zette zijn gele helm weer op, en Hanna kreeg de hare terug. "Wat je samen bouwt, blijft staan," zei ze tevreden.
 
-Op mijn palet glanzen nu vijf kleuren. "Nog één," zei Kees, en hij gaapte.
+Op mijn palet glanzen nu zeven kleuren. "Nog drie," zei Bella, en ze gaapte.
 
 Gijs reed naar zijn plekje en deed zijn lampen uit. Zijn helm hield hij op, want Graaf Gijs doet nooit iets zonder helm. Zelfs niet slapen.
 
@@ -54,4 +58,4 @@ Gijs reed naar zijn plekje en deed zijn lampen uit. Zijn helm hield hij op, want
 
 ---
 
-*Tip voor het slapengaan: Bedenk samen wat Graaf Gijs morgen voor jou mag bouwen, en fluister het zachtjes naar de muur.*
+*Tip voor het slapengaan: Bedenk samen wat Hanna en Graaf Gijs morgen voor jou mogen bouwen, en fluister het zachtjes naar de muur.*

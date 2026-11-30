@@ -20,15 +20,22 @@ Wallstories begon bij een schilder. Iemand die jarenlang muren heeft voorbereid,
 
 Achter Wallstories staan de vakmensen van [Schildersbedrijf Hoeksema](https://www.schildersbedrijfhoeksema.nl) en [Multiwalls](https://www.multiwalls.nl) uit Kampen: schilders en behangers die dagelijks muren mooier maken. Die achtergrond zie je terug in alles wat we doen. We weten hoe een muur zich gedraagt, waarom een naad soms zichtbaar wordt en welke kleuren een kamer rustiger maken. Die kennis delen we graag, op onze pagina over [hoe het werkt](/zo-werkt-het/) en in onze artikelen vol tips van de vakschilder.
 
-## Drie personages, een wereld vol verhalen
+## Tien helden, tien werelden
 
-In onze werelden kom je steeds dezelfde vrienden tegen.
+Geen losse plaatjes, maar een eigen lijn helden die kinderen herkennen en volgen. Elke held heeft een beroep, een wereld en een voorleesverhaal.
 
-- **Rembrandt 2.0**, de meesterverteller. Een vriendelijke oude schilder met baret en palet, die met zijn magische kwast verhalen op muren schildert en werelden tot leven brengt.
-- **Bella Ballon**, de ontdekker. Met haar vliegeniersmuts en haar gestreepte luchtballon vliegt ze naar plekken die niemand anders ziet.
-- **Kees Komeet**, de avonturier. Een astronautje dat door de ruimte schiet en altijd als eerste op ontdekkingstocht gaat.
+- **Rembrandt 2.0**, de meesterverteller. De oude schilder die alle werelden schildert en de verhalen vertelt.
+- **Bella Ballon**, de ballonvaarder. Zij vliegt met haar luchtballon Wolkje van wereld naar wereld.
+- **Kees Komeet**, de astronaut. Hij vond het donker vroeger eng, en daarom heeft hij een eigen sterretje in zijn zak.
+- **Floor Fontein**, de brandweervrouw, met dalmatiër Spetter.
+- **Noor Nachtwacht**, de politieagent die zorgt dat iedereen veilig thuiskomt.
+- **Ties Turbo**, de coureur die leert dat goed stoppen de kunst is.
+- **Hanna Hamer**, de bouwvakker, met graafmachine Graaf Gijs.
+- **Daan Diepzee**, de duiker, met walvis Walter.
+- **Ravi Ranger**, de wildlife ranger, met babyolifant Tembo.
+- **Lotte Lavasteen**, de dino-ontdekker, met babydino Pip.
 
-Samen reizen ze door zes werelden: van een gouden schildersatelier tot de diepe oceaan, van een sterrenhemel vol raketten tot een jungle met een vrolijke T-rex, een drukke bouwplaats en een pastelkleurig sprookjeskasteel. Omdat de personages terugkomen op fotobehang, behangcirkels, posters en muurstickers, bouw je een kamer op waarin alles bij elkaar hoort. Maak kennis met [onze personages](/personages/) of ontdek [alle werelden](/werelden/).
+Van een gouden schildersatelier tot de bodem van de oceaan, van een slapende grachtenstad tot een dal vol vrolijke dino's. Omdat de personages terugkomen op fotobehang, behangcirkels, posters en muurstickers, bouw je een kamer op waarin alles bij elkaar hoort. Maak kennis met [onze personages](/personages/) of ontdek [alle werelden](/werelden/).
 
 ## Kwaliteit en zorg
 

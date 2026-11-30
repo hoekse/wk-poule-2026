@@ -6,7 +6,7 @@ import { personages } from '@/data/personages';
 import { kruimelpad } from '@/lib/schema';
 const kruimels = [{ naam: 'Home', url: '/' }, { naam: 'Personages', url: '/personages/' }];
 ---
-<Basis titel="Onze personages – helden voor de kinderkamer" beschrijving="Maak kennis met Rembrandt 2.0, Bella Ballon en Kees Komeet: de helden van Wallstories Kids die terugkomen in behang, posters, cirkels en stickers." jsonLd={[kruimelpad(Astro.site, kruimels)]}>
+<Basis titel="Onze personages – helden voor de kinderkamer" beschrijving="Maak kennis met de tien helden van Wallstories Kids: een schilder, ballonvaarder, astronaut, brandweervrouw, agent, coureur, bouwvakker, duiker, ranger en dino-ontdekker." jsonLd={[kruimelpad(Astro.site, kruimels)]}>
   <Kruimelpad items={kruimels} />
   <header class="container">
     <span class="eyebrow">Onze helden</span>

@@ -25,7 +25,7 @@ export const faq: FaqItem[] = [
   {
     categorie: 'Bestellen',
     vraag: `Komen de personages ook terug op andere producten?`,
-    antwoord: `Ja. Rembrandt 2.0, Bella Ballon en Kees Komeet komen terug op fotobehang, behangcirkels, posters en muurstickers. Zo bouw je stap voor stap een kamer waarin alles bij elkaar hoort. Maak kennis met <a href="/personages/">de personages</a>.`,
+    antwoord: `Ja. Onze tien helden – van Rembrandt 2.0 en Bella Ballon tot brandweervrouw Floor en dino-ontdekker Lotte – komen terug op fotobehang, behangcirkels, posters en muurstickers. Zo bouw je stap voor stap een kamer waarin alles bij elkaar hoort. Maak kennis met <a href="/personages/">de personages</a>.`,
   },
   {
     categorie: 'Bestellen',

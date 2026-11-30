@@ -4,7 +4,7 @@ import { glob } from 'astro/loaders';
 /** Beeldsleutels die artikelen mogen gebruiken (zie src/lib/beelden.ts). */
 export const beeldSleutels = [
   'hero-schilder', 'babykamer-walvis',
-  'rembrandts-atelier', 'onderwater', 'ruimte', 'dino', 'bouwplaats', 'sprookjes',
+  'rembrandts-atelier', 'luchtballon', 'ruimte', 'brandweer', 'politie', 'racebaan', 'bouwplaats', 'onderwater', 'savanne', 'dino',
 ] as const;
 
 const inspiratie = defineCollection({
@@ -39,7 +39,7 @@ const verhalen = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/verhalen' }),
   schema: z.object({
     titel: z.string().max(70),
-    wereld: z.enum(['rembrandts-atelier', 'onderwater', 'ruimte', 'dino', 'bouwplaats', 'sprookjes']),
+    wereld: z.enum(['rembrandts-atelier', 'luchtballon', 'ruimte', 'brandweer', 'politie', 'racebaan', 'bouwplaats', 'onderwater', 'savanne', 'dino']),
     volgorde: z.number().int(),
     beschrijving: z.string().min(110).max(160),
     personages: z.array(z.string()),

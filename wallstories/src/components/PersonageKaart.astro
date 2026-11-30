@@ -5,9 +5,9 @@ import { beelden } from '@/lib/beelden';
 import type { Personage } from '@/data/personages';
 interface Props { personage: Personage; }
 const { personage: p } = Astro.props;
-const bezittelijk = p.slug === 'bella-ballon' ? 'haar' : 'zijn';
+const bezittelijk = p.zij ? 'haar' : 'zijn';
 ---
-<a href={`/personages/${p.slug}/`} class="pc" style={`--kaart:${p.kaartKleur}`}>
+<a href={`/personages/${p.slug}/`} class:list={['pc', { 'pc--breed': p.slug === 'rembrandt-2-0' }]} style={`--kaart:${p.kaartKleur}`}>
   <div class="pc-beeld"><Image src={beelden[p.beeld]} alt={p.alt} widths={[200, 320, 480]} sizes="(max-width: 640px) 40vw, 170px" loading="lazy" /></div>
   <div class="pc-tekst">
     <h3>{p.naam}</h3>
@@ -28,4 +28,9 @@ const bezittelijk = p.slug === 'bella-ballon' ? 'haar' : 'zijn';
   .pc h3 { margin: 0; font-size: 1.45rem; }
   .pc-rol { margin: 0 0 10px; font-weight: 700; color: var(--groen); opacity: 0.8; }
   .pc-kort { font-size: 0.9rem; color: var(--tekst); margin-bottom: 12px; }
+  /* de verteller opent de rij over de volle breedte, daaronder de negen helden 3×3 */
+  .pc--breed { grid-column: 1 / -1; grid-template-columns: minmax(150px, 15%) 1fr; min-height: 0; padding-block: 14px; }
+  .pc--breed .pc-beeld img { max-height: 190px; }
+  .pc--breed .pc-kort { max-width: 62ch; font-size: 0.95rem; }
+  @media (max-width: 1023px) { .pc--breed { grid-template-columns: 42% 1fr; } }
 </style>

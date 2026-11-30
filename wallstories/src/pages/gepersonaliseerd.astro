@@ -9,7 +9,7 @@ import { beelden } from '@/lib/beelden';
 import { euro, tarieven } from '@/lib/prijs';
 import { kruimelpad } from '@/lib/schema';
 const kruimels = [{ naam: 'Home', url: '/' }, { naam: 'Gepersonaliseerd', url: '/gepersonaliseerd/' }];
-const uitgelicht = [productByKey('fotobehang-kinderkamer/sprookjes')!, productByKey('posters/ruimte')!, productByKey('muurstickers/naamsticker')!];
+const uitgelicht = [productByKey('fotobehang-kinderkamer/racebaan')!, productByKey('posters/ruimte')!, productByKey('muurstickers/naamsticker')!];
 const alleBehang = producten.filter((p) => p.type === 'fotobehang');
 ---
 <Basis titel="Gepersonaliseerd behang & posters met naam" beschrijving="Behang, posters en muurstickers met de naam van je kind, in de verhalende werelden van Wallstories Kids. Met digitale proef vooraf. Ook een mooi kraamcadeau." jsonLd={[kruimelpad(Astro.site, kruimels)]}>

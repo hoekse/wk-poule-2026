@@ -48,9 +48,9 @@ De vrolijke T-rex, de vulkaan en de jungle uit Dino vragen om groen. Denk aan ee
 
 Een gele graafmachine, een kiepwagen en een kraan: Bouwplaats is gemaakt voor kinderen die alles willen bouwen. Zet de opbergbakken voor het speelgoed onder de kraan. Opruimen wordt dan ineens een klus.
 
-### 8. Sprookjes in pastel
+### 8. Boven de wolken in pastel
 
-Het pastelkasteel, het meisje in de blauwe jurk en de luchtballon uit Sprookjes passen bij een lichte, zachte kamer. Combineer met oudroze, poederblauw of salie. Een hemeltje boven het bed maakt het sprookje af.
+De grote lucht, de tulpenvelden en de gestreepte luchtballon van Bella Ballon passen bij een lichte, zachte kamer. Combineer met poederblauw, zand of koraal. Een hemeltje boven het bed maakt de reis af.
 
 ### 9. Een behangcirkel als venster
 
@@ -87,7 +87,9 @@ Het ontwerp op de muur bepaalt het kleurenpalet van de rest van de kamer. Pak é
 | Ruimte | avontuurlijk en diep | diepblauw, zacht grijs, warm geel als accent |
 | Dino | speels en natuurlijk | saliegroen, zand, terracotta |
 | Bouwplaats | stoer en vrolijk | lichtgrijs, okergeel, wit |
-| Sprookjes | dromerig en licht | oudroze, poederblauw, ivoor |
+| Boven de wolken | luchtig en licht | poederblauw, zand, koraal als accent |
+| Brandweer | vrolijk en warm | gebroken wit, marineblauw, warm rood als accent |
+| Savanne | warm en natuurlijk | zand, terracotta, olijfgroen |
 
 Let ook op het licht. Op het noorden maken warme tinten de kamer behaaglijker, op het zuiden mag het wat koeler. 's Avonds houdt een lamp met warm wit licht de kleuren zacht.
 
@@ -101,7 +103,7 @@ Let ook op het licht. Op het noorden maken warme tinten de kamer behaaglijker, o
 
 ### Welke wereld past het best bij een babykamer?
 
-Veel ouders kiezen voor een babykamer een rustige wereld, zoals Onderwater of Sprookjes. Ook Ruimte werkt goed, zeker in combinatie met lichte muren.
+Veel ouders kiezen voor een babykamer een rustige wereld, zoals Onderwater of Boven de wolken. Ook Ruimte werkt goed, zeker in combinatie met lichte muren.
 
 ### Moet de hele kamer in één thema?
 

@@ -29,7 +29,7 @@ const usps = [
 const vormen = [
   { titel: 'Fotobehang op maat', tekst: `Vanaf ${euro(4495)} per m²`, url: '/fotobehang-kinderkamer/', product: productByKey('fotobehang-kinderkamer/ruimte')! },
   { titel: 'Behangcirkels', tekst: `Vanaf ${euro(4995)}`, url: '/behangcirkels/', product: productByKey('behangcirkels/onderwater')! },
-  { titel: 'Posters', tekst: `Vanaf ${euro(1995)}`, url: '/posters/', product: productByKey('posters/sprookjes')! },
+  { titel: 'Posters', tekst: `Vanaf ${euro(1995)}`, url: '/posters/', product: productByKey('posters/brandweer')! },
   { titel: 'Muurstickers', tekst: `Vanaf ${euro(1995)}`, url: '/muurstickers/', product: productByKey('muurstickers/kees-komeet')! },
 ];
 
@@ -45,7 +45,7 @@ const vragen = faq.slice(0, 5);
   <section class="hero" aria-labelledby="hero-titel">
     <div class="hero-beeld golf-onder">
       <Picture src={beelden['hero-schilder']} formats={['avif', 'webp']} widths={[768, 1200, 1600, 2000, 2600, 3200, 3840]} sizes="100vw"
-        alt="Een vriendelijke oude schilder met baret schildert een verhaal op de muur van een zonnige kinderkamer: een luchtballon, een vliegende walvis, een raket en een sprookjesstad"
+        alt="Getekende illustratie: een vriendelijke oude schilder met baret schildert een verhaal op de muur van een zonnige kinderkamer, met Hollandse heuvels, een molen, een luchtballon en een raket"
         loading="eager" fetchpriority="high" />
     </div>
     <div class="container hero-tekst">
@@ -101,7 +101,7 @@ const vragen = faq.slice(0, 5);
         <a href="/personages/" class="knop knop--rand knop--klein">Ontdek alle personages <Icon naam="pijl" class="pijl" /></a>
       </div>
       <div class="grid personages">
-        {personages.map((p) => <div data-onthul><PersonageKaart personage={p} /></div>)}
+        {personages.map((p) => <div data-onthul class:list={[{ breed: p.slug === 'rembrandt-2-0' }]}><PersonageKaart personage={p} /></div>)}
       </div>
     </div>
   </section>
@@ -113,7 +113,7 @@ const vragen = faq.slice(0, 5);
       <div>
         <span class="eyebrow">Voorleesverhalen</span>
         <h2 id="verhalen-titel">Elke wereld heeft een verhaal voor het slapengaan</h2>
-        <p class="zacht">Zes gratis voorleesverhalen van vier minuten. Bella Ballon en Kees Komeet zoeken in elke wereld een kleur voor het palet van Rembrandt 2.0, tot ze het geheim van het zevende raam ontdekken.</p>
+        <p class="zacht">Tien gratis voorleesverhalen van vier minuten, één per held. Bella Ballon haalt in elke wereld een kleur voor het palet van Rembrandt 2.0, tot ze het geheim van het lege raam ontdekken.</p>
       </div>
       <span class="knop">Lees voor <Icon naam="pijl" class="pijl" /></span>
     </a>
@@ -131,7 +131,7 @@ const vragen = faq.slice(0, 5);
         </div>
         <div class="werkt-beeld">
           <div class="media">
-            <Image src={beelden['babykamer-walvis']} alt="Lichte babykamer met een houten bedje en fotobehang van een vliegende walvis, een luchtballon en een kasteelstad" widths={[480, 720, 960, 1200]} sizes="(max-width: 960px) 90vw, 460px" loading="lazy" />
+            <Image src={beelden['babykamer-walvis']} alt="Getekende illustratie van een lichte babykamer met een houten bedje en een muurschildering van een walvis tussen de wolken en een luchtballon" widths={[480, 720, 960, 1200]} sizes="(max-width: 960px) 90vw, 460px" loading="lazy" />
           </div>
           <span class="badge-rond werkt-badge"><Icon naam="hart" /> Perfect op jouw muur!</span>
         </div>
@@ -164,13 +164,13 @@ const vragen = faq.slice(0, 5);
         <div class="naamblok-tekst">
           <span class="eyebrow eyebrow--licht">Gepersonaliseerd</span>
           <h2 id="naam-titel">Hun naam, in hun eigen verhaal</h2>
-          <p>Zet de naam van je kind in de lucht van het sprookjeskasteel, naast de raket van Kees Komeet of op een poster. Typ maar eens:</p>
+          <p>Zet de naam van je kind op de finishboog van Ties Turbo, naast de raket van Kees Komeet of op een poster. Typ maar eens:</p>
           <label class="sr-only" for="naam-demo">Naam van je kind</label>
           <input id="naam-demo" class="invoer naam-invoer" maxlength="14" placeholder="Naam van je kind" value="Noor" autocomplete="off" data-naam-demo />
           <a href="/gepersonaliseerd/" class="knop knop--licht">Maak het persoonlijk <Icon naam="pijl" class="pijl" /></a>
         </div>
         <div class="naamblok-beeld">
-          <Image src={beelden.sprookjes} alt="Sprookjeskasteel met een gepersonaliseerde naam in de lucht" widths={[480, 800, 1200]} sizes="(max-width: 960px) 90vw, 560px" loading="lazy" />
+          <Image src={beelden.racebaan} alt="Racebaan met de naam van je kind op de finishboog" widths={[480, 800, 1200]} sizes="(max-width: 960px) 90vw, 560px" loading="lazy" />
           <span class="naam-overlay" data-naam-uit aria-live="polite">Noor</span>
         </div>
       </div>
@@ -322,6 +322,7 @@ const vragen = faq.slice(0, 5);
 
   /* ---------- Personages ---------- */
   .personages { grid-template-columns: repeat(3, 1fr); }
+  .personages > .breed { grid-column: 1 / -1; }
   @media (max-width: 1023px) { .personages { grid-template-columns: 1fr; max-width: 560px; } }
 
   /* ---------- Verhalenband ---------- */
