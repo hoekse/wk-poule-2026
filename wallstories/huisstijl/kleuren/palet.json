@@ -1,0 +1,126 @@
+{
+  "merk": [
+    {
+      "naam": "Diep groen",
+      "hex": "#18403A",
+      "gebruik": "koppen, logo, tekst op licht, knoppen"
+    },
+    {
+      "naam": "Tekst",
+      "hex": "#34433F",
+      "gebruik": "lopende tekst"
+    },
+    {
+      "naam": "Papier",
+      "hex": "#F8EEE1",
+      "gebruik": "ondergrond (met de papiertextuur)"
+    },
+    {
+      "naam": "Wolkwit",
+      "hex": "#FFFDF9",
+      "gebruik": "vlakken, negatief logo"
+    },
+    {
+      "naam": "Zand",
+      "hex": "#E9D6B8",
+      "gebruik": "warme vlakken"
+    },
+    {
+      "naam": "Munt",
+      "hex": "#A8C5B3",
+      "gebruik": "rustige vlakken"
+    },
+    {
+      "naam": "Heuvel",
+      "hex": "#8DB394",
+      "gebruik": "heuvels in het logo, accent"
+    },
+    {
+      "naam": "Lichtblauw",
+      "hex": "#9DC4E0",
+      "gebruik": "lucht en water in het logo"
+    },
+    {
+      "naam": "Zon",
+      "hex": "#F0B44D",
+      "gebruik": "zon in het logo, sterren"
+    },
+    {
+      "naam": "Koraal",
+      "hex": "#F08A76",
+      "gebruik": "ster in het logo, kleine accenten"
+    },
+    {
+      "naam": "Stoffig roze",
+      "hex": "#D9A79B",
+      "gebruik": "zachte accenten"
+    },
+    {
+      "naam": "Koraal tekst",
+      "hex": "#B4533A",
+      "gebruik": "koraal voor kleine tekst (AA-contrast)"
+    }
+  ],
+  "paletVanRembrandt": [
+    {
+      "naam": "Oker",
+      "hex": "#C8963E",
+      "wereld": "rembrandts-atelier",
+      "nummer": 1
+    },
+    {
+      "naam": "Hemelsblauw",
+      "hex": "#7FAFD3",
+      "wereld": "luchtballon",
+      "nummer": 2
+    },
+    {
+      "naam": "Nachtblauw",
+      "hex": "#26365E",
+      "wereld": "ruimte",
+      "nummer": 3
+    },
+    {
+      "naam": "Brandweerrood",
+      "hex": "#C4463A",
+      "wereld": "brandweer",
+      "nummer": 4
+    },
+    {
+      "naam": "Schemerpaars",
+      "hex": "#8C80AE",
+      "wereld": "politie",
+      "nummer": 5
+    },
+    {
+      "naam": "Finishoranje",
+      "hex": "#E0773A",
+      "wereld": "racebaan",
+      "nummer": 6
+    },
+    {
+      "naam": "Zonnegeel",
+      "hex": "#F0B44D",
+      "wereld": "bouwplaats",
+      "nummer": 7
+    },
+    {
+      "naam": "Zeegroen",
+      "hex": "#4F9C8C",
+      "wereld": "onderwater",
+      "nummer": 8
+    },
+    {
+      "naam": "Terracotta",
+      "hex": "#C0703F",
+      "wereld": "savanne",
+      "nummer": 9
+    },
+    {
+      "naam": "Bladgroen",
+      "hex": "#6F8A4E",
+      "wereld": "dino",
+      "nummer": 10
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Kop De Verhalenpost</title>
+<link rel="stylesheet" href="../basis.css">
+<style>
+  /* Kopbeeld van de nieuwsbrief "De Verhalenpost", 1200 × 400 (op 600 px breed tonen in de mail). */
+  .vel { position: relative; width: 1200px; height: 400px; overflow: hidden; }
+  .tekst { position: absolute; left: 70px; top: 70px; width: 680px; }
+  .eyebrow { font-size: 20px; }
+  .kop { font-size: 96px; margin-top: 6px; }
+  .hand { font-size: 40px; margin: 6px 0 0; color: var(--groen-zacht); }
+  .raamplek { position: absolute; right: 70px; top: 26px; width: 320px; }
+  .el.ballon { width: 96px; right: 400px; top: 36px; rotate: -8deg; }
+  .el.wolk { width: 200px; right: 330px; bottom: 26px; opacity: 0.8; }
+</style>
+</head>
+<body>
+<main class="vel papier" id="vel"></main>
+<script type="module">
+  import { data, params, wereldVan, beeld, element, els, venster, klaar } from '../sjabloon.js';
+  const d = await data();
+  const w = wereldVan(d, params.get('wereld') ?? 'luchtballon');
+  document.getElementById('vel').innerHTML = `
+    <div class="tekst"><span class="eyebrow">Wallstories Kids · elke maand</span><h1 class="kop">De Verhalenpost</h1><p class="hand">Een nieuw verhaal voor het slapengaan</p></div>
+    <img class="el ballon" src="${element(els.ballon)}" alt="">
+    <img class="el wolk" src="${element(els.wolkjes)}" alt="">
+    <div class="raamplek">${venster(beeld(w.rust, 800), { focus: w.focus })}</div>`;
+  await klaar();
+</script>
+</body>
+</html>

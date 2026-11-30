@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Post: Maak kennis met de held</title>
+<link rel="stylesheet" href="../basis.css">
+<style>
+  /* Instagram-post 4:5. Reeks "Maak kennis met": één held, zijn of haar uitspraak en het palet tot nu toe. */
+  .vel { position: relative; width: 1080px; height: 1350px; overflow: hidden; background-color: var(--kaart); background-blend-mode: multiply; }
+  .tekst { position: absolute; top: 90px; left: 84px; width: 470px; display: flex; flex-direction: column; gap: 18px; }
+  .eyebrow { font-size: 25px; }
+  .kop { font-size: 104px; line-height: 0.95; }
+  .rol { font: 700 32px var(--tekstfont); color: var(--groen-zacht); margin: 0; }
+  .hand { font-size: 56px; margin: 26px 0 0; }
+  .held { position: absolute; right: -30px; bottom: 140px; height: 980px; }
+  .maatje { position: absolute; left: 84px; bottom: 180px; max-width: 470px; display: flex; align-items: center; gap: 18px; font: 600 28px var(--tekstfont); color: var(--groen); }
+  .maatje b { font-family: var(--kop); font-size: 34px; display: block; }
+  .voet { position: absolute; left: 84px; right: 84px; bottom: 64px; display: flex; justify-content: space-between; align-items: center; }
+  .voet span { font: 600 24px var(--tekstfont); color: var(--groen-zacht); }
+  .palet { --stip: 34px; --gap: 12px; }
+  .el.wolk { width: 250px; top: 120px; right: 60px; opacity: 0.9; }
+  .el.ster { width: 90px; top: 520px; left: 520px; rotate: -14deg; }
+</style>
+</head>
+<body>
+<main class="vel papier" id="vel"></main>
+<script type="module">
+  import { data, params, heldVan, wereldVan, beeld, element, els, h, klaar } from '../sjabloon.js';
+  const d = await data();
+  const p = heldVan(d, params.get('held') ?? 'floor-fontein');
+  const w = wereldVan(d, p.wereld);
+  const nr = d.personages.indexOf(p) + 1;
+  const maatje = (p.feiten.find(([k]) => k === 'Maatje') ?? [])[1] ?? '';
+  const vel = document.getElementById('vel');
+  vel.style.setProperty('--kaart', p.kaartKleur);
+  vel.innerHTML = `
+    <img class="el wolk" src="${element(els.wolkjes)}" alt="">
+    <div class="tekst">
+      <span class="eyebrow">Held ${nr} van 10</span>
+      <h1 class="kop">${h(p.naam)}</h1>
+      <p class="rol">${h(p.beroep)} · ${h(w.naam)}</p>
+      <p class="hand">“${h(p.uitspraak)}”</p>
+    </div>
+    <img class="el ster" src="${element(els.ster)}" alt="">
+    <img class="held" src="${beeld(p.beeld, 1200)}" alt="">
+    <div class="maatje"><img src="${element(els.pootjes)}" alt="" style="width:70px; mix-blend-mode:multiply"><div><b>Maatje</b>${h(maatje)}</div></div>
+    <div class="voet"><div class="palet">${d.palet.map((c, i) => `<i class="${i < nr ? '' : 'leeg'}" style="--c:${c.hex}"></i>`).join('')}</div><span>wallstories.nl</span></div>`;
+  await klaar();
+</script>
+</body>
+</html>

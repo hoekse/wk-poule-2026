@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Post: Het palet van Rembrandt</title>
+<link rel="stylesheet" href="../basis.css">
+<style>
+  /* Instagram-post 4:5. Na elk verhaal: hoeveel kleuren heeft Bella al gevonden? De rode draad van Seizoen 1. */
+  .vel { position: relative; width: 1080px; height: 1350px; overflow: hidden; }
+  .kopblok { position: absolute; top: 90px; left: 84px; right: 84px; }
+  .eyebrow { font-size: 25px; }
+  .kop { font-size: 88px; margin-top: 14px; }
+  .bella { position: absolute; width: 330px; right: 40px; top: 300px; rotate: 4deg; }
+  .putjes { position: absolute; left: 84px; top: 470px; width: 640px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 30px; }
+  .put { display: flex; align-items: center; gap: 20px; font: 700 30px var(--tekstfont); color: var(--groen); }
+  .put i { width: 72px; height: 72px; flex: none; border-radius: 52% 48% 55% 45% / 48% 55% 45% 52%; mix-blend-mode: multiply; opacity: 0.88;
+    background: radial-gradient(circle at 42% 38%, color-mix(in srgb, var(--c) 62%, white) 0 30%, var(--c) 68%, color-mix(in srgb, var(--c) 78%, black) 100%); }
+  .put.leeg { color: #9AA39F; }
+  .put.leeg i { background: none; border: 3px dashed #B9C0B9; mix-blend-mode: normal; opacity: 1; }
+  .hand { position: absolute; left: 84px; right: 84px; bottom: 80px; font-size: 52px; margin: 0; }
+  .el.ballon { width: 120px; left: 760px; top: 120px; rotate: -6deg; }
+</style>
+</head>
+<body>
+<main class="vel papier" id="vel"></main>
+<script type="module">
+  import { data, params, beeld, element, els, h, klaar } from '../sjabloon.js';
+  const d = await data();
+  const stap = Math.min(10, Math.max(1, Number(params.get('stap') ?? 4)));
+  const reeks = d.werelden.filter((w) => w.verhaal?.paletkleur).sort((a, b) => a.verhaal.volgorde - b.verhaal.volgorde);
+  const volgende = reeks[stap];
+  document.getElementById('vel').innerHTML = `
+    <div class="kopblok"><span class="eyebrow">Het palet van Rembrandt · Seizoen 1</span>
+      <h1 class="kop">${stap} van de 10 kleuren</h1></div>
+    <img class="bella" src="${beeld('personages/bella-ballon.png', 800)}" alt="">
+    <div class="putjes">${d.palet.map((c, i) => `<div class="put ${i < stap ? '' : 'leeg'}" style="--c:${c.hex}"><i></i>${i < stap ? h(c.naam) : '?'}</div>`).join('')}</div>
+    <p class="hand">${volgende ? `Volgende week vliegt Bella naar ${h(volgende.naam)}. Welke kleur vindt ze daar?` : 'Het palet is vol. Maar het lege raam is nog leeg…'}</p>`;
+  await klaar();
+</script>
+</body>
+</html>

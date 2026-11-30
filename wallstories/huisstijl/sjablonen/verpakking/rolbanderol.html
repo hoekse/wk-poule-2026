@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Rolbanderol per baan</title>
+<link rel="stylesheet" href="../basis.css">
+<style>
+  /* Banderol om elke opgerolde baan: 297 × 60 mm. Drie per A4 liggend, per bestelling printen met ?banen=4.
+     De baan-volgorde voorkomt de meest gemaakte fout: banen in de verkeerde volgorde plakken. */
+  @page { size: 297mm 210mm; margin: 0; }
+  .vel { width: 297mm; height: 210mm; padding: 10mm 0; display: flex; flex-direction: column; gap: 5mm; background: #fff; }
+  html.voorbeeld .vel { zoom: 1.2; }
+  .band { position: relative; height: 60mm; display: grid; grid-template-columns: 52mm 1fr 70mm 30mm; align-items: center; gap: 6mm; padding: 0 10mm; overflow: hidden; border-top: 0.2mm dotted #ccc; border-bottom: 0.2mm dotted #ccc; }
+  .nr { font: 800 30pt/0.9 var(--kop); color: var(--groen); }
+  .nr small { display: block; font: 700 9pt var(--tekstfont); letter-spacing: 0.14em; text-transform: uppercase; color: var(--groen-zacht); margin-bottom: 2mm; }
+  .midden .kop { font-size: 15pt; }
+  .midden .hand { font-size: 15pt; margin: 1mm 0 0; color: var(--groen-zacht); }
+  .pijl { font: 700 10pt var(--tekstfont); color: var(--groen); display: flex; align-items: center; gap: 2mm; }
+  .reeks { display: flex; gap: 2mm; margin-top: 2mm; }
+  .reeks i { width: 7mm; height: 10mm; border-radius: 1mm; border: 0.4mm solid var(--groen-zacht); }
+  .reeks i.nu { background: var(--wk); border-color: var(--wk); }
+  .qr { display: flex; flex-direction: column; align-items: center; gap: 1mm; font: 600 6.5pt var(--tekstfont); color: var(--groen-zacht); text-align: center; }
+  .qr img { width: 20mm; }
+  .el.streek { width: 80mm; left: 50mm; bottom: -4mm; opacity: 0.35; }
+</style>
+</head>
+<body>
+<div class="vellen"><main class="vel" id="vel"></main><p class="label">Rolbanderollen · 297 × 60 mm · 3 per A4</p></div>
+<script type="module">
+  import { data, params, wereldVan, element, els, qr, h, klaar } from '../sjabloon.js';
+  const d = await data();
+  const w = wereldVan(d, params.get('wereld') ?? 'brandweer');
+  const banen = Number(params.get('banen') ?? 3);
+  const vel = document.getElementById('vel');
+  vel.style.setProperty('--wk', w.kleur);
+  vel.innerHTML = Array.from({ length: banen }, (_, i) => `
+    <div class="band papier">
+      <div class="nr"><small>Baan</small>${i + 1} van ${banen}</div>
+      <div class="midden"><h2 class="kop">${h(w.naam)}</h2><p class="hand">${i === 0 ? 'Hier begint het verhaal. Deze baan komt links.' : i === banen - 1 ? 'De laatste baan. Nu is de wereld compleet.' : 'Plak deze baan naad op naad naast de vorige.'}</p></div>
+      <div><div class="pijl">← links &nbsp;·&nbsp; volgorde &nbsp;·&nbsp; rechts →</div><div class="reeks">${Array.from({ length: banen }, (_, j) => `<i class="${j === i ? 'nu' : ''}"></i>`).join('')}</div></div>
+      <div class="qr"><img src="${qr('plakken')}" alt="">plakinstructie</div>
+    </div>`).join('');
+  await klaar();
+</script>
+</body>
+</html>

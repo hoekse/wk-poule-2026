@@ -12,7 +12,7 @@ export default defineConfig({
   adapter: vercel({ imageService: false, webAnalytics: { enabled: false } }),
   integrations: [
     sitemap({
-      filter: (page) => !/\/(winkelwagen|afrekenen|bedankt)\//.test(page),
+      filter: (page) => !/\/(winkelwagen|afrekenen|bedankt|v)\//.test(page),
       changefreq: 'weekly',
       i18n: undefined,
     }),

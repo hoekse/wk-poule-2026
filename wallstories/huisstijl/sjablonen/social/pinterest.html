@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Pinterest-pin</title>
+<link rel="stylesheet" href="../basis.css">
+<style>
+  /* Pinterest-pin 2:3 (1000 × 1500). Pinterest is een zoekmachine: de titel gebruikt de zoekterm van de wereldpagina. */
+  .vel { position: relative; width: 1000px; height: 1500px; overflow: hidden; }
+  .kopblok { position: absolute; top: 70px; left: 70px; right: 70px; text-align: center; }
+  .kop { font-size: 76px; }
+  .sub { font: 600 30px var(--tekstfont); color: var(--groen-zacht); margin: 14px 0 0; }
+  .raamplek { position: absolute; top: 340px; left: 50%; width: 840px; translate: -50% 0; }
+  .voet { position: absolute; left: 70px; right: 70px; bottom: 56px; display: flex; justify-content: space-between; align-items: center; }
+  .voet img { width: 300px; }
+  .voet span { font: 700 28px var(--tekstfont); color: var(--groen); }
+</style>
+</head>
+<body>
+<main class="vel papier" id="vel"></main>
+<script type="module">
+  import { data, params, wereldVan, beeld, logo, venster, h, klaar } from '../sjabloon.js';
+  const d = await data();
+  const w = wereldVan(d, params.get('wereld') ?? 'savanne');
+  document.getElementById('vel').innerHTML = `
+    <div class="kopblok"><h1 class="kop">${h(w.h1)}</h1><p class="sub">Fotobehang op maat · ook met naam · ${w.verhaal ? 'met voorleesverhaal' : ''}</p></div>
+    <div class="raamplek">${venster(beeld(w.beeld, 1600), { focus: w.focus })}</div>
+    <div class="voet"><img src="${logo('horizontaal')}" alt=""><span>wallstories.nl</span></div>`;
+  await klaar();
+</script>
+</body>
+</html>

@@ -7,7 +7,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "huisstijl": "esbuild huisstijl/bron/render.ts --bundle --platform=node --format=esm --packages=external --outfile=node_modules/.cache/huisstijl/render.mjs --log-level=warning && node node_modules/.cache/huisstijl/render.mjs",
+    "huisstijl:qr": "python3 huisstijl/bron/qr.py"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

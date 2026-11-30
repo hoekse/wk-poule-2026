@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Profielraster Instagram</title>
+<link rel="stylesheet" href="../basis.css">
+<style>
+  /* Proefweergave van het profiel: zo ziet het ritme van één week eruit in het raster (tegels 3:4). */
+  body { background: #fff; }
+  .vel { width: 1080px; padding: 60px 0 0; background: #fff; font-family: system-ui, sans-serif; }
+  .kop-profiel { display: flex; gap: 50px; align-items: center; padding: 0 50px; }
+  .avatar { width: 200px; height: 200px; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 0 0 3px #fff, 0 0 0 6px #D8C9B3; }
+  .avatar img { width: 58%; }
+  .cijfers { display: flex; gap: 60px; font: 400 28px system-ui; color: #222; text-align: center; }
+  .cijfers b { display: block; font-size: 36px; }
+  .bio { padding: 30px 50px 0; font: 400 28px/1.4 system-ui; color: #222; }
+  .bio b { font-weight: 700; }
+  .bio a { color: #00376B; text-decoration: none; }
+  .hls { display: flex; gap: 38px; padding: 34px 50px; }
+  .hls div { text-align: center; font: 400 24px system-ui; color: #222; }
+  .hls i { display: grid; place-items: center; width: 130px; height: 130px; border-radius: 50%; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #DBDBDB; margin-bottom: 10px; }
+  .hls img { width: 60%; mix-blend-mode: multiply; }
+  .tabs { border-top: 1px solid #DBDBDB; height: 20px; }
+  .raster { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+  .raster img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+</style>
+</head>
+<body>
+<main class="vel" id="vel"></main>
+<script type="module">
+  import { element, els, logo, klaar } from '../sjabloon.js';
+  const t = (n) => `/huisstijl/voorbeelden/social/${n}.jpg`;
+  // nieuwste linksboven: één week uit Seizoen 1
+  const tegels = ['post-palet-4', 'post-vind-penseel-politie', 'carrousel-brandweer-1', 'post-held-floor-fontein', 'reel-cover-schets-tot-muur', 'post-wereld-brandweer',
+    'tiktok-cover-wat-rembrandt-zag', 'post-wereld-onderwater', 'carrousel-brandweer-4', 'post-held-rembrandt', 'carrousel-brandweer-5', 'carrousel-brandweer-3'];
+  const hls = [['Verhalen', els.maan], ['Helden', els.penseel], ['Werelden', els.raam], ['Vind Penseel', els.pootjes], ['Jouw muur', els.ster]];
+  document.getElementById('vel').innerHTML = `
+    <div class="kop-profiel"><div class="avatar papier"><img src="${logo('embleem')}" alt=""></div>
+      <div class="cijfers"><div><b>148</b>berichten</div><div><b>2.310</b>volgers</div><div><b>96</b>volgend</div></div></div>
+    <div class="bio"><b>Wallstories Kids</b><br>Achter elke muur wacht een wereld ✦<br>Tien helden, tien verhalen, fotobehang op maat.<br>Elke avond: wat Rembrandt vannacht zag.<br><a>wallstories.nl</a></div>
+    <div class="hls">${hls.map(([n, e]) => `<div><i class="papier"><img src="${element(e)}" alt=""></i>${n}</div>`).join('')}</div>
+    <div class="tabs"></div>
+    <div class="raster">${tegels.map((n) => `<img src="${t(n)}" alt="">`).join('')}</div>`;
+  await klaar();
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+---
+/** Doorstuurpagina voor QR-codes: /v/<code>/ → het verhaal (statisch, werkt met trailingSlash: 'always'). */
+import { korteAdressen } from '@/data/korte-adressen';
+
+export function getStaticPaths() {
+  return Object.entries(korteAdressen).map(([code, doel]) => ({ params: { code }, props: { doel } }));
+}
+const { doel } = Astro.props as { doel: string };
+const canoniek = new URL(doel.split('?')[0], Astro.site).href;
+---
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content={`0;url=${doel}`}>
+  <link rel="canonical" href={canoniek}>
+  <title>Wallstories Kids</title>
+  <script is:inline define:vars={{ doel }}>location.replace(doel);</script>
+</head>
+<body style="font-family: system-ui, sans-serif; padding: 40px; color: #18403A;">
+  <p>Even geduld, het verhaal gaat open… <a href={doel}>Lees het verhaal</a></p>
+</body>
+</html>

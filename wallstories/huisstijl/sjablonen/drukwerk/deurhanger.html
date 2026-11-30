@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Deurhanger</title>
+<link rel="stylesheet" href="../basis.css">
+<style>
+  /* Deurhanger 90 × 230 mm (+ 3 mm afloop), rond gat Ø 34 mm met inkeping. Voorkant: slapen. Achterkant: wakker.
+     Stanslijn staat alleen in de voorbeeldweergave (magenta); lever hem als aparte laag aan de drukker. */
+  @page { size: 96mm 236mm; margin: 0; }
+  .vel { position: relative; width: 96mm; height: 236mm; overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 66mm 10mm 12mm; gap: 3mm; }
+  html.voorbeeld .vel { zoom: 1.5; }
+  .gat { position: absolute; top: 18mm; left: 50%; translate: -50% 0; width: 34mm; height: 34mm; border-radius: 50%; }
+  html.voorbeeld .gat { box-shadow: 0 0 0 0.3mm #E4007C; background: #DCD3C6; }
+  html.voorbeeld .gat::after { content: ''; position: absolute; left: 50%; top: 30mm; width: 0.3mm; height: 0; }
+  html.voorbeeld .vel::after { content: ''; position: absolute; inset: 3mm; border: 0.3mm solid #E4007C; border-radius: 6mm; pointer-events: none; }
+  .kop { font-size: 23pt; line-height: 1; }
+  .hand { font-size: 15pt; margin: 0; }
+  .nacht { background: #2A3B5C; }
+  .nacht .kop, .nacht .hand { color: #FFF6E6; }
+  .nacht .venster { width: 64mm; margin-top: 4mm; }
+  .dag .venster { width: 64mm; margin-top: 4mm; }
+  .el.maan { width: 18mm; top: 52mm; right: 10mm; mix-blend-mode: normal; filter: brightness(1.7) saturate(1.3); }
+  .el.ster1 { width: 9mm; top: 60mm; left: 12mm; mix-blend-mode: normal; filter: brightness(1.6) saturate(1.3); }
+  .el.ster2 { width: 6mm; bottom: 16mm; right: 14mm; mix-blend-mode: normal; filter: brightness(1.6) saturate(1.3); }
+  .el.ster3 { width: 11mm; top: 54mm; right: 12mm; }
+  .el.wolk { width: 30mm; top: 56mm; left: 6mm; }
+</style>
+</head>
+<body>
+<div class="vellen">
+  <main class="vel nacht" id="nacht"></main>
+  <main class="vel dag papier-groot" id="dag"></main>
+</div>
+<script type="module">
+  import { data, beeld, element, els, venster, klaar } from '../sjabloon.js';
+  const d = await data();
+  const parade = d.werelden.find((w) => w.slug === 'dierenparade');
+  document.getElementById('nacht').innerHTML = `
+    <div class="gat"></div>
+    <img class="el maan" src="${element(els.maan)}" alt=""><img class="el ster1" src="${element(els.ster)}" alt=""><img class="el ster2" src="${element(els.ster)}" alt="">
+    <h2 class="kop">Ssst… het verhaal is aan</h2><p class="hand">Hier slaapt een raamschilder</p>
+    ${venster(beeld(parade.rust, 900), { focus: '50% 60%' })}`;
+  document.getElementById('dag').innerHTML = `
+    <div class="gat"></div>
+    <img class="el wolk" src="${element(els.wolkjes)}" alt=""><img class="el ster3" src="${element(els.ster)}" alt="">
+    <h2 class="kop">Kom maar binnen!</h2><p class="hand">Het verhaal is uit, de wereld is wakker</p>
+    ${venster(beeld(parade.beeld, 900), { focus: '50% 60%' })}`;
+  await klaar();
+</script>
+</body>
+</html>

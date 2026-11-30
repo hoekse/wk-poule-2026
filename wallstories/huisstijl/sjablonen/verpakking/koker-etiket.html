@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Wikkeletiket verzendkoker</title>
+<link rel="stylesheet" href="../basis.css">
+<style>
+  /* Wikkeletiket voor een verzendkoker Ø 90 mm: 300 × 130 mm netto (omtrek 283 mm + 17 mm overlap), plus 3 mm afloop rondom.
+     Vier vlakken die je achter elkaar ziet als je de koker draait: voorkant, wereld, waarschuwing, verzendlabel. */
+  @page { size: 306mm 136mm; margin: 0; }
+  .vel { position: relative; width: 306mm; height: 136mm; overflow: hidden; display: grid; grid-template-columns: 78mm 80mm 75mm 1fr; padding: 3mm; }
+  html.voorbeeld .vel { zoom: 1.15; }
+  .vlak { position: relative; padding: 9mm 7mm; display: flex; flex-direction: column; gap: 3mm; }
+  .vlak + .vlak { border-left: 0.3mm dashed rgb(24 64 58 / 0.18); }
+  .voor { justify-content: space-between; }
+  .voor .logo { width: 56mm; }
+  .voor .hand { font-size: 20pt; }
+  .voor .kop { font-size: 15pt; }
+  .wereld { align-items: center; justify-content: center; padding: 4mm; }
+  .wereld .venster { width: 58mm; }
+  .wereld .naam { font: 700 11pt var(--kop); color: var(--groen); text-align: center; margin-top: -2mm; }
+  .let { justify-content: center; }
+  .let .kop { font-size: 17pt; }
+  .let p { margin: 0; font: 500 9.5pt/1.45 var(--tekstfont); }
+  .let .held { position: absolute; right: 4mm; bottom: 4mm; height: 44mm; }
+  .verzend { align-items: center; justify-content: center; }
+  .verzend .vak { width: 100%; height: 74mm; border: 0.4mm dashed rgb(24 64 58 / 0.35); border-radius: 4mm; display: grid; place-items: center; text-align: center; font: 600 8.5pt var(--tekstfont); color: #8A9590; }
+  .verzend small { font: 600 7.5pt var(--tekstfont); color: var(--groen-zacht); }
+  .el.ster { width: 11mm; top: 10mm; right: 9mm; rotate: 12deg; }
+  .el.pootjes { width: 15mm; top: 52mm; left: 54mm; rotate: -20deg; }
+</style>
+</head>
+<body>
+<div class="vellen"><main class="vel papier-groot" id="vel"></main><p class="label">Wikkeletiket koker Ø 90 mm · 300 × 130 mm + 3 mm afloop</p></div>
+<script type="module">
+  import { data, params, wereldVan, heldVan, beeld, element, els, logo, venster, h, klaar } from '../sjabloon.js';
+  const d = await data();
+  const w = wereldVan(d, params.get('wereld') ?? 'brandweer');
+  const p = w.personage ? heldVan(d, w.personage) : null;
+  document.getElementById('vel').innerHTML = `
+    <section class="vlak voor">
+      <img class="logo" src="${logo('gestapeld')}" alt="">
+      <div><p class="hand" style="margin:0">Er zit een wereld<br>in deze koker</p></div>
+      <h2 class="kop">${h(w.naam)}</h2>
+      <img class="el pootjes" src="${element(els.pootjes)}" alt="">
+    </section>
+    <section class="vlak wereld">${venster(beeld(w.beeld, 1400), { focus: w.focus })}<div class="naam">${h(w.verhaal?.titel ?? w.naam)}</div></section>
+    <section class="vlak let">
+      <img class="el ster" src="${element(els.ster)}" alt="">
+      <h2 class="kop">Ssst, hier slaapt een held</h2>
+      <p>Niet knikken en niet laten vallen.<br>Rol de banen pas uit als je gaat plakken.<br>Lees eerst de brief van Rembrandt.</p>
+      ${p ? `<img class="held" src="${beeld(p.beeld, 700)}" alt="">` : `<img class="held" src="${beeld('dieren/penseel.png', 600)}" alt="">`}
+    </section>
+    <section class="vlak verzend"><div class="vak">plek voor het<br>verzendlabel</div><small>wallstories.nl · Kampen</small></section>`;
+  await klaar();
+</script>
+</body>
+</html>

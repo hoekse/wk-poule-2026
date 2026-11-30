@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Carrousel: Het verhaal van deze week</title>
+<link rel="stylesheet" href="../basis.css">
+<style>
+  /* Instagram-carrousel, 5 dia's van 1080 × 1350. Elke week één verhaal: omslag, held, fragment, zoekplaat, jouw muur. */
+  .vel { position: relative; width: 1080px; height: 1350px; overflow: hidden; }
+  .eyebrow { font-size: 25px; }
+  .dia-nr { position: absolute; right: 84px; top: 70px; font: 700 24px var(--tekstfont); color: var(--groen-zacht); }
+  .swipe { position: absolute; right: 84px; bottom: 70px; font: 600 46px var(--hand); color: var(--groen); }
+  /* 1 omslag */
+  .d1 .raamplek { position: absolute; top: 150px; left: 50%; width: 720px; translate: -50% 0; }
+  .d1 .titel { position: absolute; left: 84px; right: 84px; bottom: 150px; text-align: center; }
+  .d1 .kop { font-size: 80px; }
+  .d1 .meta { font: 600 28px var(--tekstfont); color: var(--groen-zacht); margin: 12px 0 0; }
+  /* 2 held */
+  .d2 { background-color: var(--kaart); background-blend-mode: multiply; }
+  .d2 .held { position: absolute; left: 40px; bottom: 60px; height: 1000px; }
+  .d2 .info { position: absolute; right: 84px; top: 160px; width: 470px; display: flex; flex-direction: column; gap: 22px; }
+  .d2 .kop { font-size: 78px; }
+  .d2 dl { margin: 10px 0 0; display: grid; gap: 18px; }
+  .d2 dt { font: 700 22px var(--tekstfont); text-transform: uppercase; letter-spacing: 0.12em; color: var(--groen-zacht); }
+  .d2 dd { margin: 4px 0 0; font: 600 32px/1.25 var(--tekstfont); color: var(--groen); }
+  /* 3 fragment */
+  .d3 .tekst { position: absolute; top: 140px; left: 96px; right: 96px; max-height: 760px; font: 500 38px/1.5 var(--tekstfont); color: var(--tekst); }
+  .d3 .tekst p { margin: 0 0 30px; }
+  .d3 .tekst p:first-child::first-letter { font: 800 120px/0.8 var(--kop); color: var(--wk); float: left; margin: 10px 14px 0 0; }
+  .d3 .rondje { position: absolute; width: 330px; height: 330px; left: 84px; bottom: 90px; border-radius: 50%; overflow: hidden; }
+  .d3 .rondje img { width: 100%; height: 100%; object-fit: cover; }
+  .d3 .verder { position: absolute; left: 460px; right: 84px; bottom: 170px; font: 600 46px/1.15 var(--hand); color: var(--groen); }
+  /* 4 zoekplaat */
+  .d4 .plaat { position: absolute; top: 0; left: 0; right: 0; height: 640px; overflow: hidden; }
+  .d4 .plaat img { width: 100%; height: 100%; object-fit: cover; }
+  .d4 .lijst { position: absolute; top: 700px; left: 84px; right: 84px; }
+  .d4 .kop { font-size: 74px; margin-bottom: 26px; }
+  .d4 ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 36px; }
+  .d4 li { display: flex; gap: 16px; align-items: center; font: 600 31px/1.2 var(--tekstfont); color: var(--groen); }
+  .d4 li::before { content: ''; flex: none; width: 34px; height: 34px; border: 3px solid var(--groen-zacht); border-radius: 50% 45% 52% 48%; }
+  /* 5 jouw muur */
+  .d5 .kopblok { position: absolute; top: 110px; left: 84px; right: 84px; text-align: center; }
+  .d5 .kop { font-size: 84px; margin-top: 14px; }
+  .d5 .duo { position: absolute; top: 400px; left: 84px; right: 84px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .d5 figure { margin: 0; text-align: center; }
+  .d5 figcaption { font: 600 28px/1.3 var(--tekstfont); color: var(--groen); margin-top: 4px; }
+  .d5 figcaption b { display: block; font: 700 40px var(--kop); }
+  .d5 .cta { position: absolute; left: 84px; right: 84px; bottom: 90px; display: flex; justify-content: space-between; align-items: center; }
+  .d5 .cta span { font: 700 34px var(--tekstfont); color: var(--groen); }
+  .d5 .palet { --stip: 30px; --gap: 10px; }
+</style>
+</head>
+<body>
+<main class="vel papier" id="vel"></main>
+<script type="module">
+  import { data, params, wereldVan, heldVan, beeld, element, els, venster, md, h, klaar } from '../sjabloon.js';
+  const d = await data();
+  const w = wereldVan(d, params.get('wereld') ?? 'brandweer');
+  const p = heldVan(d, w.personage);
+  const dia = Number(params.get('dia') ?? 1);
+  const v = w.verhaal;
+  const nr = v.volgorde;
+  const vel = document.getElementById('vel');
+  vel.classList.add(`d${dia}`);
+  vel.style.setProperty('--kaart', p.kaartKleur);
+  vel.style.setProperty('--wk', w.kleur);
+  const alineas = v.tekst.split(/\n{2,}/).slice(0, 3).join('\n\n');
+  const inhoud = {
+    1: `<span class="dia-nr">Verhaal ${nr} van 10</span>
+        <div class="raamplek">${venster(beeld(w.beeld, 1600), { focus: w.focus })}</div>
+        <div class="titel"><h1 class="kop">${h(v.titel)}</h1><p class="meta">Een voorleesverhaal · ${v.leestijd} minuten · ${h(v.leeftijd)}</p></div>
+        <span class="swipe">lees mee →</span>`,
+    2: `<img class="held" src="${beeld(p.beeld, 1200)}" alt="">
+        <div class="info"><span class="eyebrow">De held van dit verhaal</span><h1 class="kop">${h(p.naam)}</h1>
+        <dl>${p.feiten.map(([k, val]) => `<div><dt>${h(k)}</dt><dd>${h(val)}</dd></div>`).join('')}</dl></div>`,
+    3: `<div class="tekst">${md(alineas)}</div>
+        <div class="rondje"><img src="${beeld(w.rust, 900)}" alt=""></div>
+        <p class="verder">Hoe het afloopt? Lees het hele verhaal op wallstories.nl</p>`,
+    4: `<div class="plaat"><img src="${beeld(w.beeld, 2000)}" alt="" style="object-position:${w.focus}"></div>
+        <div class="lijst"><h1 class="kop">Zoek en vind</h1><ul>${w.zoeken.map((z) => `<li>${h(z)}</li>`).join('')}</ul></div>`,
+    5: `<div class="kopblok"><span class="eyebrow">Dit verhaal op jouw muur</span><h1 class="kop">Spelen of slapen?</h1></div>
+        <div class="duo">
+          <figure>${venster(beeld(w.beeld, 1000), { focus: w.focus })}<figcaption><b>Avontuur</b>de hele wereld om te zoeken</figcaption></figure>
+          <figure>${venster(beeld(w.rust, 1000), { focus: w.focus })}<figcaption><b>Rust</b>de held en het maatje, voor het slapen</figcaption></figure>
+        </div>
+        <div class="cta"><span>wallstories.nl · link in bio</span><div class="palet">${d.palet.map((c, i) => `<i class="${i < nr ? '' : 'leeg'}" style="--c:${c.hex}"></i>`).join('')}</div></div>`,
+  }[dia];
+  vel.innerHTML = inhoud;
+  // fragment: alleen hele alinea's die passen
+  const t = vel.querySelector('.d3 .tekst');
+  if (t) { await document.fonts.ready; while (t.scrollHeight > t.clientHeight + 2 && t.children.length > 1) t.lastElementChild.remove(); }
+  await klaar();
+</script>
+</body>
+</html>

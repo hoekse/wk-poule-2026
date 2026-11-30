@@ -171,7 +171,7 @@ Referentie: stijlproef A (de brandweerkazerne) en de tien heldenontwerpen.
 | Plek | Hoe |
 |---|---|
 | Website | Pagina *Verhalen* met de tien voorleesverhalen. De helden- en wereldpagina's volgen deze bijbel. |
-| Verpakking | Een gedrukt verhaalboekje bij elk fotobehang, met een QR-code naar het voorleesverhaal. Later ook als luisterverhaal, ingesproken door een mens. |
+| Verpakking | Een gedrukt verhaalboekje bij elk fotobehang (A5, 12 pagina's, het volledige verhaal), met een QR-code naar het voorleesverhaal. Later ook als luisterverhaal, ingesproken door een mens. Daarbij een brief van Rembrandt, stickers van de dierenvriendjes en de kleurplaat van het lege raam. Alles staat in `huisstijl/`, met de volgorde van uitpakken in `huisstijl/README.md` §8. |
 | Producten | Posters, cirkels en stickers tonen de vaste helden. Op elk behang zit Penseel ergens verstopt. |
-| Social | De reeks "Wat Rembrandt vannacht zag", "Vind Penseel"-uitdagingen en procesfilmpjes van schets tot muur. |
+| Social | Seizoen 1 *Het lege raam*: de reeks "Wat Rembrandt vannacht zag", "Maak kennis met", "Vind Penseel" en "Het palet van Rembrandt", plus filmpjes van muur tot wereld. Zie `docs/marketingplan.md` en de sjablonen in `huisstijl/sjablonen/social/`. |
 | Ontwerp op maat | Gepresenteerd als "jullie eigen raam". |

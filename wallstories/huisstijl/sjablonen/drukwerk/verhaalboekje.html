@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Verhaalboekje</title>
+<link rel="stylesheet" href="../basis.css">
+<style>
+  /* Verhaalboekje bij elk fotobehang: A5 liggend (210 × 148 mm + 3 mm afloop), 12 pagina's, geniet.
+     De tekst komt rechtstreeks uit src/content/verhalen/<wereld>.md en loopt vanzelf over vier tekstpagina's. */
+  @page { size: 216mm 154mm; margin: 0; }
+  .vel { position: relative; width: 216mm; height: 154mm; overflow: hidden; }
+  html.voorbeeld .vel { zoom: 0.48; }
+  html.voorbeeld .vellen { gap: 18px; }
+  .binnen { position: absolute; inset: 13mm; }
+  .pnr { position: absolute; bottom: 7mm; left: 0; right: 0; text-align: center; font: 600 7.5pt var(--tekstfont); color: #9AA39F; }
+  .eyebrow { font-size: 7.5pt; }
+
+  /* 1 omslag */
+  .omslag .binnen { display: grid; grid-template-columns: 88mm 1fr; gap: 10mm; align-items: center; }
+  .omslag .kop { font-size: 25pt; margin: 3mm 0; }
+  .omslag .hand { font-size: 16pt; margin: 0; }
+  .omslag .logo { position: absolute; right: 0; bottom: 0; width: 46mm; }
+  .omslag .el.ster { width: 10mm; top: 0; right: 6mm; rotate: 12deg; }
+  .omslag .el.wolk { width: 34mm; top: 8mm; right: 22mm; opacity: 0.85; }
+
+  /* 2 binnenkant omslag */
+  .welkom .binnen { display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; }
+  .welkom .van { font: 600 11pt var(--tekstfont); color: var(--groen); }
+  .welkom .van i { display: block; border-bottom: 1.2px solid #C9C0B2; height: 12mm; margin-top: 1mm; }
+  .welkom p { font: 500 9.8pt/1.55 var(--tekstfont); margin: 0 0 3mm; }
+  .welkom .herhaal { font: 600 18pt/1.15 var(--hand); color: var(--groen); margin: 2mm 0 5mm; }
+  .welkom .palet { --stip: 6mm; --gap: 2mm; margin: 2mm 0 2mm; }
+  .welkom .klein { font-size: 8.5pt; color: var(--groen-zacht); }
+  .welkom ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 1.5mm; font: 600 9.5pt var(--tekstfont); color: var(--groen); }
+
+  /* 3 held */
+  .held .binnen { display: grid; grid-template-columns: 78mm 1fr; gap: 8mm; align-items: center; }
+  .held .portret { height: 126mm; width: 100%; object-fit: contain; }
+  .held .kop { font-size: 26pt; margin: 2mm 0 1mm; }
+  .held .rol { font: 700 10pt var(--tekstfont); color: var(--groen-zacht); margin: 0 0 4mm; }
+  .held dl { margin: 0; display: grid; gap: 2.5mm; }
+  .held dt { font: 700 7pt var(--tekstfont); letter-spacing: 0.12em; text-transform: uppercase; color: var(--groen-zacht); }
+  .held dd { margin: 0.5mm 0 0; font: 600 10.5pt/1.3 var(--tekstfont); color: var(--groen); }
+  .held .hand { font-size: 16pt; margin: 5mm 0 0; }
+
+  /* bonus: de zes dierenvriendjes */
+  .dieren .kop { font-size: 22pt; margin: 1mm 0 4mm; }
+  .dieren .zes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm 10mm; align-items: end; }
+  .dieren figure { margin: 0; display: grid; grid-template-columns: 30mm 1fr; gap: 3mm; align-items: center; text-align: left; }
+  .dieren figure img { width: 100%; height: 40mm; object-fit: contain; }
+  .dieren figcaption { margin-top: 0 !important; }
+  .dieren figcaption { font: 500 7.5pt/1.3 var(--tekstfont); color: var(--groen-zacht); margin-top: 2mm; }
+  .dieren figcaption b { display: block; font: 700 11pt var(--kop); color: var(--groen); }
+
+  /* tekstpagina's */
+  .tekstp .binnen { display: grid; grid-template-columns: 1fr 50mm; gap: 9mm; }
+  .tekstp.links .binnen { grid-template-columns: 50mm 1fr; }
+  .tekstp.links .zij { order: -1; }
+  .flow { height: 118mm; overflow: hidden; font: 500 var(--fs, 12.5pt)/1.55 var(--tekstfont); color: var(--tekst); }
+  .flow p { margin: 0 0 0.55em; }
+  .flow p.eerste::first-letter { font: 800 3.1em/0.8 var(--kop); color: var(--wk); float: left; margin: 1.2mm 2mm 0 0; }
+  .flow p.herhaal { font: 600 1.45em/1.15 var(--hand); color: var(--groen); margin: 0.6em 0 0.8em 6mm; }
+  .flow p.herhaal em { font-style: normal; }
+  .flow p.tip { margin-top: 1em; padding: 3.5mm 4.5mm; border-radius: 3mm; background: rgb(255 253 249 / 0.75); font-size: 0.86em; }
+  .zij { position: relative; display: flex; align-items: center; justify-content: center; }
+  .zij img.figuur { max-height: 112mm; max-width: 100%; }
+  .zij .venster { width: 50mm; }
+  .zij .el { position: absolute; }
+
+  /* volle plaat */
+  .plaat img.vul { position: absolute; inset: 0; }
+  .plaat .zin { position: absolute; left: 13mm; bottom: 11mm; padding: 2.5mm 5mm; border-radius: 3mm; font: 600 13pt var(--hand); color: var(--groen); }
+
+  /* zoek en vind */
+  .zoek .strook { position: absolute; left: 0; right: 0; top: 0; height: 78mm; overflow: hidden; }
+  .zoek .strook img { width: 100%; height: 100%; object-fit: cover; }
+  .zoek .lijst { position: absolute; left: 13mm; right: 13mm; top: 84mm; }
+  .zoek .kop { font-size: 17pt; margin-bottom: 3mm; }
+  .zoek ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2.5mm 6mm; }
+  .zoek li { display: flex; gap: 2.5mm; align-items: center; font: 600 9pt/1.25 var(--tekstfont); color: var(--groen); }
+  .zoek li::before { content: ''; flex: none; width: 4.5mm; height: 4.5mm; border: 0.45mm solid var(--groen-zacht); border-radius: 50% 45% 52% 48%; }
+
+  /* het lege raam */
+  .leeg .binnen { display: grid; grid-template-columns: 1fr 70mm; gap: 10mm; align-items: center; }
+  .leeg .kop { font-size: 22pt; margin: 2mm 0 4mm; }
+  .leeg .hand { font-size: 14.5pt; line-height: 1.3; margin: 0; }
+
+  /* achterkant */
+  .achter .binnen { display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; align-items: center; }
+  .achter .logo { width: 62mm; }
+  .achter .qr { display: flex; gap: 5mm; align-items: center; margin-top: 7mm; font: 500 9pt/1.45 var(--tekstfont); }
+  .achter .qr img { width: 26mm; flex: none; }
+  .achter .volgende { display: grid; grid-template-columns: 1fr 34mm; gap: 4mm; align-items: end; background: rgb(255 253 249 / 0.7); border-radius: 4mm; padding: 6mm; }
+  .achter .volgende .kop { font-size: 15pt; margin-top: 1.5mm; }
+  .achter .volgende p { font: 500 9pt/1.45 var(--tekstfont); margin: 2mm 0 0; }
+  .achter .volgende img { width: 100%; max-height: 52mm; object-fit: contain; }
+  .achter .colofon { position: absolute; left: 0; bottom: -4mm; font: 500 6.5pt var(--tekstfont); color: #8A9590; }
+</style>
+</head>
+<body>
+<div class="vellen" id="vellen"></div>
+<script type="module">
+  import { data, params, wereldVan, heldVan, beeld, element, els, logo, qr, venster, md, h, klaar } from '../sjabloon.js';
+  const d = await data();
+  const w = wereldVan(d, params.get('wereld') ?? 'brandweer');
+  const v = w.verhaal;
+  const bonus = !!v.bonus;
+  const p = w.personage ? heldVan(d, w.personage) : null;
+  const dierVan = (slug) => d.dieren.find((x) => x.personage === slug);
+  const maatjeDier = p ? dierVan(p.slug) : null;
+  const reeks = d.werelden.filter((x) => x.verhaal && !x.verhaal.bonus).sort((a, b) => a.verhaal.volgorde - b.verhaal.volgorde);
+  const volgende = bonus ? reeks[0] : reeks[v.volgorde];
+  const nr = (n) => `<div class="pnr">${n}</div>`;
+  const palet = (n) => `<div class="palet">${d.palet.map((c, i) => `<i class="${i < n ? '' : 'leeg'}" style="--c:${c.hex}"></i>`).join('')}</div>`;
+
+  const zij = [
+    p ? `<img class="figuur" src="${beeld(p.beeld, 900)}" alt="">` : `<img class="figuur" src="${beeld('dieren/penseel.png', 700)}" alt="">`,
+    maatjeDier ? `<img class="figuur" src="${beeld(maatjeDier.beeld, 700)}" alt="">` : `<img class="figuur" src="${element(els.ballon)}" alt="" style="max-height:60mm">`,
+    venster(beeld(w.rust, 900), { focus: w.focus }),
+    `<img class="el" src="${element(els.maan)}" alt="" style="width:26mm; top:18mm; left:6mm"><img class="el" src="${element(els.ster)}" alt="" style="width:14mm; top:58mm; right:4mm; rotate:12deg"><img class="el" src="${element(els.ster)}" alt="" style="width:9mm; top:86mm; left:14mm">`,
+  ];
+  const tekstpagina = (i, n, links) => `<section class="vel tekstp papier-groot ${links ? 'links' : ''}"><div class="binnen"><div class="flow"></div><div class="zij">${zij[i]}</div></div>${nr(n)}</section>`;
+
+  const paginas = [
+    `<section class="vel omslag papier-groot"><div class="binnen">
+      ${venster(beeld(w.beeld, 1600), { focus: w.focus })}
+      <div><span class="eyebrow">${bonus ? 'Bonusverhaal' : `Het lege raam · verhaal ${v.volgorde} van 10`}</span>
+        <h1 class="kop">${h(v.titel)}</h1><p class="hand">Een verhaal van Rembrandt 2.0</p></div>
+      <img class="el wolk" src="${element(els.wolkjes)}" alt=""><img class="el ster" src="${element(els.ster)}" alt="">
+      <img class="logo" src="${logo('horizontaal')}" alt=""></div></section>`,
+    `<section class="vel welkom papier-groot"><div class="binnen">
+      <div><span class="eyebrow">Dit boekje hoort bij</span><div class="van">de kamer van<i></i></div>
+        <p style="margin-top:6mm">Lees dit verhaal voor als het licht bijna uitgaat. Het duurt ongeveer ${v.leestijd} minuten en is voor ${h(v.leeftijd)}.</p>
+        <p>Er komt één zinnetje steeds terug. Zeg het samen:</p><p class="herhaal">“${h(v.herhaalzin)}”</p></div>
+      <div>${bonus
+        ? `<span class="eyebrow">In dit verhaal</span><ul style="margin-top:3mm">${d.dieren.map((x) => `<li>${h(x.naam)} · <span style="font-weight:500">${h(x.soort)}</span></li>`).join('')}</ul>`
+        : `<span class="eyebrow">Het palet van Rembrandt</span>${palet(v.volgorde)}<p class="klein">Na dit verhaal heeft Bella ${v.volgorde} van de 10 kleuren gevonden: ${h(v.paletkleur)}.</p>
+           <span class="eyebrow" style="display:block; margin-top:5mm">In dit verhaal</span><ul style="margin-top:2mm">${v.personages.map((x) => `<li>${h(x)}</li>`).join('')}</ul>`}
+      </div></div>${nr(2)}</section>`,
+    bonus
+      ? `<section class="vel dieren papier-groot"><div class="binnen"><span class="eyebrow">De helden van dit verhaal</span><h1 class="kop">De dierenvriendjes</h1>
+          <div class="zes">${d.dieren.map((x) => `<figure><img src="${beeld(x.beeld, 600)}" alt=""><figcaption><b>${h(x.naam)}</b>${h(x.soort)} · maatje van ${h(heldVan(d, x.personage).naam)}</figcaption></figure>`).join('')}</div></div>${nr(3)}</section>`
+      : `<section class="vel held papier-groot" style="background-color:${p.kaartKleur}; background-blend-mode:multiply"><div class="binnen"><img class="portret" src="${beeld(p.beeld, 1300)}" alt="">
+          <div><span class="eyebrow">De held van dit verhaal</span><h1 class="kop">${h(p.naam)}</h1><p class="rol">${h(p.rol)}</p>
+          <dl>${p.feiten.map(([k, x]) => `<div><dt>${h(k)}</dt><dd>${h(x)}</dd></div>`).join('')}</dl>
+          <p class="hand">“${h(p.uitspraak)}”</p></div></div>${nr(3)}</section>`,
+    tekstpagina(0, 4, false),
+    `<section class="vel plaat"><img class="vul" src="${beeld(w.beeld, 2200)}" alt="" style="object-position:${w.focus}"></section>`,
+    tekstpagina(1, 6, true),
+    tekstpagina(2, 7, false),
+    `<section class="vel plaat"><img class="vul" src="${beeld(w.rust, 2200)}" alt="" style="object-position:${w.focus}"><div class="zin papier">“${h(v.herhaalzin)}”</div></section>`,
+    tekstpagina(3, 9, true),
+    `<section class="vel zoek papier-groot"><div class="strook"><img src="${beeld(w.beeld, 2200)}" alt="" style="object-position:${w.focus}"></div>
+      <div class="lijst"><h2 class="kop">Zoek en vind op je muur</h2><ul>${w.zoeken.map((z) => `<li>${h(z)}</li>`).join('')}</ul></div>${nr(10)}</section>`,
+    `<section class="vel leeg papier-groot"><div class="binnen">
+      <div><span class="eyebrow">Het lege raam</span><h2 class="kop">Er hangt nog één raam leeg</h2>
+      <p class="hand">In mijn atelier hangt een raam waar de verf niet op blijft zitten. Ik denk dat alleen een kind het kan schilderen. Wat zou jij erachter tekenen?</p></div>
+      ${venster('', { leeg: true })}</div>${nr(11)}</section>`,
+    `<section class="vel achter papier-groot"><div class="binnen">
+      <div><img class="logo" src="${logo('gestapeld')}" alt="">
+        <div class="qr"><img src="${qr(w.slug)}" alt=""><span>Scan de code om dit verhaal online te lezen. Binnenkort kun je het ook beluisteren.</span></div></div>
+      <div class="volgende"><div><span class="eyebrow">${bonus ? 'Lees ook de reeks' : volgende ? 'Het volgende verhaal' : 'Het palet is vol'}</span>
+        <h2 class="kop">${bonus ? 'Het lege raam' : volgende ? h(volgende.verhaal.titel) : 'Nu ben jij aan de beurt'}</h2>
+        <p>${bonus ? 'In tien verhalen zoekt Bella Ballon de kleuren voor het palet van Rembrandt. Het begint in zijn atelier.' : volgende ? `Bella vliegt verder naar ${h(volgende.naam)}.` : 'Alle tien kleuren zijn gevonden. Alleen het lege raam is nog leeg. Pak je potloden.'}</p></div>
+        ${volgende?.personage ? `<img src="${beeld(heldVan(d, volgende.personage).beeld, 600)}" alt="">` : `<img src="${element(els.raam)}" alt="">`}</div>
+      <div class="colofon">Tekst en beeld © Wallstories Kids, Kampen · wallstories.nl</div></div></section>`,
+  ];
+  const vellen = document.getElementById('vellen');
+  vellen.innerHTML = paginas.join('');
+  vellen.style.setProperty('--wk', w.kleur);
+
+  // ---- tekst laten doorlopen over de vier tekstpagina's ----
+  const bron = document.createElement('div');
+  bron.innerHTML = md(v.tekst);
+  let naStreep = false;
+  const blokken = [];
+  for (const b of bron.children) {
+    if (b.tagName === 'HR') { naStreep = true; continue; }
+    if (naStreep) b.classList.add('tip');
+    else if (b.children.length === 1 && b.firstElementChild.tagName === 'EM' && b.textContent.trim() === b.firstElementChild.textContent.trim()) b.classList.add('herhaal');
+    blokken.push(b);
+  }
+  blokken[0].classList.add('eerste');
+  const vakken = [...document.querySelectorAll('.flow')];
+  await document.fonts.ready;
+  const vol = (vak) => vak.scrollHeight > vak.clientHeight + 1;
+  const zinnen = (html) => html.split(/(?<=[.!?…][”"]?)\s+(?=[A-Z“"‘'*<])/);
+  function vul(fs) {
+    vakken.forEach((x) => { x.innerHTML = ''; x.style.setProperty('--fs', `${fs}pt`); });
+    const rij = blokken.map((b) => b.cloneNode(true));
+    let i = 0;
+    while (rij.length) {
+      const blok = rij.shift();
+      if (i >= vakken.length) return false;
+      const vak = vakken[i];
+      vak.append(blok);
+      if (!vol(vak)) continue;
+      blok.remove();
+      if (!blok.classList.contains('herhaal')) {
+        const delen = zinnen(blok.innerHTML);
+        let k = delen.length - 1;
+        const proef = blok.cloneNode(false);
+        vak.append(proef);
+        while (k > 0) { proef.innerHTML = delen.slice(0, k).join(' '); if (!vol(vak)) break; k--; }
+        if (k > 0) {
+          const rest = blok.cloneNode(false);
+          rest.classList.remove('eerste');
+          rest.innerHTML = delen.slice(k).join(' ');
+          rij.unshift(rest);
+        } else { proef.remove(); rij.unshift(blok); }
+      } else rij.unshift(blok);
+      i++;
+    }
+    return true;
+  }
+  for (const fs of [12.5, 12, 11.5, 11, 10.5]) if (vul(fs)) break;
+  await klaar();
+</script>
+</body>
+</html>

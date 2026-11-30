@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Vloeipapier</title>
+<link rel="stylesheet" href="../basis.css">
+<style>
+  /* Vloeipapier 500 × 700 mm, wit, met een losse strooiing van de vaste elementen (patroon herhaalt elke 125 mm). */
+  @page { size: 500mm 700mm; margin: 0; }
+  .vel { position: relative; width: 500mm; height: 700mm; overflow: hidden; background: #FFFDF9; }
+  html.voorbeeld .vel { zoom: 0.55; }
+  .tegel { position: absolute; width: 125mm; height: 125mm; }
+  .tegel img { position: absolute; mix-blend-mode: multiply; }
+</style>
+</head>
+<body>
+<div class="vellen"><main class="vel" id="vel"></main><p class="label">Vloeipapier · 500 × 700 mm</p></div>
+<script type="module">
+  import { element, els, klaar } from '../sjabloon.js';
+  // één tegel van 125 mm: [element, links, boven, breedte, draaiing] in mm
+  const tegel = [
+    [els.ster, 6, 8, 16, -8], [els.maan, 72, 4, 16, 10], [els.wolkjes, 30, 36, 40, 0], [els.pootjes, 90, 48, 22, 24],
+    [els.ballon, 8, 70, 18, -6], [els.ster, 60, 92, 12, 16], [els.vlek, 102, 100, 11, 0], [els.penseel, 44, 60, 13, 40],
+  ];
+  const vel = document.getElementById('vel');
+  let html = '';
+  const tegelHtml = tegel.map(([e, l, t, b, r]) => `<img src="${element(e)}" alt="" style="left:${l}mm; top:${t}mm; width:${b}mm; rotate:${r}deg">`).join('');
+  for (let y = 0; y < 6; y++) for (let x = -1; x < 5; x++) {
+    html += `<div class="tegel" style="left:${x * 125 + (y % 2 ? 62.5 : 0)}mm; top:${y * 125}mm">${tegelHtml}</div>`;
+  }
+  vel.innerHTML = html;
+  await klaar();
+</script>
+</body>
+</html>

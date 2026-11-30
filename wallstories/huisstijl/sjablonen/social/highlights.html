@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Highlight-covers</title>
+<link rel="stylesheet" href="../basis.css">
+<style>
+  /* Vijf vaste highlight-covers. Upload elk rondje los (uitsnede 1080 × 1080, Instagram toont de cirkel). */
+  .vel { width: 1080px; height: 420px; display: flex; justify-content: space-between; align-items: center; padding: 0 50px; }
+  .hl { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .rond { width: 170px; height: 170px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 4px var(--groen), inset 0 0 0 9px var(--wolk); background-color: var(--bg); background-blend-mode: multiply; }
+  .rond img { width: 62%; height: 62%; object-fit: contain; mix-blend-mode: multiply; }
+  .hl span { font: 700 26px var(--tekstfont); color: var(--groen); }
+</style>
+</head>
+<body>
+<main class="vel papier" id="vel"></main>
+<script type="module">
+  import { element, els, klaar } from '../sjabloon.js';
+  const items = [
+    ['Verhalen', els.maan, '#F3E3C2'], ['Helden', els.penseel, '#E7DCCB'], ['Werelden', els.raam, '#E4EEE7'],
+    ['Vind Penseel', els.pootjes, '#F4E1DC'], ['Jouw muur', els.ster, '#E1EDF5'],
+  ];
+  document.getElementById('vel').innerHTML = items.map(([t, e, bg]) => `<div class="hl"><div class="rond papier" style="--bg:${bg}"><img src="${element(e)}" alt=""></div><span>${t}</span></div>`).join('');
+  await klaar();
+</script>
+</body>
+</html>

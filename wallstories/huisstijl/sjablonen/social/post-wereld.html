@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Post: Wat Rembrandt vannacht zag</title>
+<link rel="stylesheet" href="../basis.css">
+<style>
+  /* Instagram-post 4:5 (1080 × 1350). Vaste reeks "Wat Rembrandt vannacht zag": één wereld in het verhalenraam. */
+  .vel { position: relative; width: 1080px; height: 1350px; overflow: hidden; }
+  .boven { position: absolute; top: 64px; left: 84px; right: 84px; display: flex; justify-content: space-between; align-items: center; }
+  .boven .eyebrow { font-size: 25px; }
+  .kleur { display: flex; align-items: center; gap: 12px; font: 600 24px var(--tekstfont); color: var(--groen-zacht); }
+  .kleur i { width: 30px; height: 30px; border-radius: 50% 46% 52% 48%; background: var(--c); }
+  .raamplek { position: absolute; top: 118px; left: 50%; width: 800px; translate: -50% 0; }
+  .onder { position: absolute; left: 84px; right: 84px; bottom: 70px; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; }
+  .onder .kop { font-size: 62px; }
+  .onder .hand { font-size: 46px; margin-top: 8px; color: var(--groen-zacht); }
+  .onder .logo { width: 104px; }
+  .el.ster { width: 120px; top: 150px; right: 120px; rotate: 12deg; }
+  .el.wolk { width: 230px; top: 230px; left: 40px; opacity: 0.85; }
+  .el.pootjes { width: 130px; bottom: 300px; right: 70px; rotate: -18deg; opacity: 0.8; }
+</style>
+</head>
+<body>
+<main class="vel papier" id="vel"></main>
+<script type="module">
+  import { data, params, wereldVan, paletVan, beeld, element, els, logo, venster, h, klaar } from '../sjabloon.js';
+  const d = await data();
+  const w = wereldVan(d, params.get('wereld') ?? 'brandweer');
+  const kleurNaam = w.verhaal.paletkleur;
+  const nr = w.verhaal.volgorde;
+  document.getElementById('vel').innerHTML = `
+    <div class="boven"><span class="eyebrow">Wat Rembrandt vannacht zag</span>
+      ${kleurNaam ? `<span class="kleur" style="--c:${w.kleur}"><i></i>${h(kleurNaam)} · ${nr} van 10</span>` : '<span class="kleur">Bonusverhaal</span>'}</div>
+    <img class="el wolk" src="${element(els.wolkjes)}" alt="">
+    <img class="el ster" src="${element(els.ster)}" alt="">
+    <div class="raamplek">${venster(beeld(w.beeld, 1600), { focus: w.focus })}</div>
+    <img class="el pootjes" src="${element(els.pootjes)}" alt="">
+    <div class="onder">
+      <div><h1 class="kop">${h(w.naam)}</h1><p class="hand">“${h(w.verhaal.herhaalzin)}”</p></div>
+      <img class="logo" src="${logo('embleem')}" alt="">
+    </div>`;
+  await klaar();
+</script>
+</body>
+</html>

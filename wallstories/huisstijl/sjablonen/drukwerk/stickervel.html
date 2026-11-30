@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Stickervel dierenvriendjes</title>
+<link rel="stylesheet" href="../basis.css">
+<style>
+  /* Stickervel A5 staand (148 × 210 mm + 3 mm afloop), kiss-cut met 2 mm witte rand rond elke sticker.
+     Het witte randje hier is ook de stanslijn: de drukker maakt de contour op basis van de transparante PNG's. */
+  @page { size: 154mm 216mm; margin: 0; }
+  .vel { position: relative; width: 154mm; height: 216mm; overflow: hidden; padding: 12mm 11mm; }
+  html.voorbeeld .vel { zoom: 1.4; }
+  .kop { font-size: 19pt; }
+  .sub { font: 500 8pt/1.4 var(--tekstfont); margin: 1mm 0 0; max-width: 100mm; }
+  .s { position: absolute; filter: drop-shadow(0 0 0.7mm #fff) drop-shadow(0 0 0.7mm #fff) drop-shadow(0 0 0.5mm #fff) drop-shadow(0 0.6mm 0.6mm rgb(0 0 0 / 0.12)); }
+  .naam { position: absolute; font: 600 9pt var(--hand); color: var(--groen-zacht); }
+</style>
+</head>
+<body>
+<div class="vellen"><main class="vel papier-groot" id="vel"></main></div>
+<script type="module">
+  import { data, beeld, element, els, klaar } from '../sjabloon.js';
+  const d = await data();
+  // [bron, links, boven, breedte] in mm
+  const dier = (slug) => beeld(d.dieren.find((x) => x.slug === slug).beeld, 700);
+  const stickers = [
+    [dier('penseel'), 10, 32, 40], [dier('spetter'), 56, 30, 40], [dier('tembo'), 99, 34, 44],
+    [dier('snuf'), 12, 82, 40], [dier('pip'), 60, 84, 32], [dier('walter'), 98, 84, 44],
+    [element(els.ballon), 14, 136, 22], [element(els.ster), 44, 140, 16], [element(els.maan), 66, 134, 18], [element(els.ster), 90, 150, 12],
+    [element(els.wolkjes), 106, 132, 34], [element(els.palet), 14, 170, 30], [element(els.pootjes), 52, 168, 26], [element(els.penseel), 84, 166, 20], [element(els.ster), 112, 176, 14],
+  ];
+  document.getElementById('vel').innerHTML = `
+    <h1 class="kop">De dierenvriendjes</h1>
+    <p class="sub">Plak ze op je muur, in je boekje of op je deur. Penseel mag overal.</p>
+    ${stickers.map(([src, l, t, b]) => `<img class="s" src="${src}" alt="" style="left:${l}mm; top:${t}mm; width:${b}mm">`).join('')}`;
+  await klaar();
+</script>
+</body>
+</html>

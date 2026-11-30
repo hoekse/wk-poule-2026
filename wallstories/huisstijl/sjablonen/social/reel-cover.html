@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Reel- en TikTok-cover</title>
+<link rel="stylesheet" href="../basis.css">
+<style>
+  /* Cover voor Reels en TikTok, 1080 × 1920. Het profielraster toont alleen het midden (3:4), dus alles wat telt staat tussen y 240 en 1680. */
+  .vel { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  .kopblok { position: absolute; top: 270px; left: 90px; right: 90px; text-align: center; }
+  .eyebrow { font-size: 28px; }
+  .kop { font-size: 112px; margin-top: 10px; }
+  .raamplek { position: absolute; top: 560px; left: 50%; width: 760px; translate: -50% 0; }
+  .hand { position: absolute; left: 90px; right: 90px; top: 1440px; text-align: center; font-size: 64px; margin: 0; }
+  .el.penseel { width: 240px; right: 70px; top: 1180px; rotate: 18deg; }
+  .el.streek { width: 700px; left: 190px; top: 1430px; opacity: 0.55; }
+</style>
+</head>
+<body>
+<main class="vel papier" id="vel"></main>
+<script type="module">
+  import { data, params, wereldVan, heldVan, beeld, element, els, venster, h, klaar } from '../sjabloon.js';
+  const d = await data();
+  const w = wereldVan(d, params.get('wereld') ?? 'ruimte');
+  const p = heldVan(d, w.personage);
+  const vannacht = params.get('soort') === 'vannacht';
+  document.getElementById('vel').innerHTML = `
+    <div class="kopblok"><span class="eyebrow">${vannacht ? 'Elke avond om 19.00 uur' : 'Uit het atelier'}</span>
+      <h1 class="kop">${vannacht ? 'Wat Rembrandt vannacht zag' : 'Van schets tot muur'}</h1></div>
+    <div class="raamplek">${venster(beeld(vannacht ? w.rust : w.beeld, 1500), { focus: w.focus })}</div>
+    <img class="el streek" src="${element(els.streek)}" alt="">
+    <img class="el penseel" src="${element(els.penseel)}" alt="">
+    <p class="hand">${vannacht ? h(w.naam) : `Deel ${w.verhaal.volgorde}: ${h(p.naam)}`}</p>`;
+  await klaar();
+</script>
+</body>
+</html>

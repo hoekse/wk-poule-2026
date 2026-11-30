@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Story</title>
+<link rel="stylesheet" href="../basis.css">
+<style>
+  /* Instagram- en Facebook-story, 1080 × 1920. Bovenste 250 px en onderste 340 px vrij houden voor de app-knoppen en stickers. */
+  .vel { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  .eyebrow { position: absolute; top: 260px; left: 0; right: 0; text-align: center; font-size: 28px; }
+  .raamplek { position: absolute; top: 330px; left: 50%; width: 860px; translate: -50% 0; }
+  .hand { position: absolute; left: 90px; right: 90px; top: 1330px; text-align: center; font-size: 66px; margin: 0; }
+  .sticker { position: absolute; left: 50%; bottom: 360px; translate: -50% 0; display: flex; align-items: center; gap: 16px; padding: 22px 40px; border-radius: 999px; background: var(--wolk); box-shadow: 0 6px 20px rgb(24 64 58 / 0.18); font: 700 34px var(--tekstfont); color: #2F7FB8; }
+  .sticker::before { content: ''; width: 34px; height: 34px; border-radius: 50%; background: #2F7FB8; mask: radial-gradient(circle, #000 35%, transparent 37%); }
+  /* vraag */
+  .vraag .kop { position: absolute; top: 270px; left: 90px; right: 90px; text-align: center; font-size: 92px; }
+  .vraag .bella { position: absolute; width: 290px; left: 50%; top: 470px; translate: -50% 0; }
+  .vraag .duo { position: absolute; top: 1010px; left: 190px; right: 190px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .vraag figure { margin: 0; text-align: center; }
+  .vraag figcaption { font: 700 38px var(--kop); color: var(--groen); }
+  .peiling { position: absolute; left: 140px; right: 140px; bottom: 300px; height: 150px; border: 3px dashed #B9C0B9; border-radius: 30px; display: grid; place-items: center; font: 600 28px var(--tekstfont); color: #8A9590; }
+  .el.ster { width: 110px; top: 300px; right: 90px; rotate: 12deg; }
+  .el.maan { width: 110px; top: 300px; left: 90px; }
+</style>
+</head>
+<body>
+<main class="vel papier" id="vel"></main>
+<script type="module">
+  import { data, params, wereldVan, beeld, element, els, venster, h, klaar } from '../sjabloon.js';
+  const d = await data();
+  const w = wereldVan(d, params.get('wereld') ?? 'brandweer');
+  const soort = params.get('soort') ?? 'vannacht';
+  const vel = document.getElementById('vel');
+  if (soort === 'vraag') {
+    const opties = [w, wereldVan(d, params.get('of') ?? 'savanne')];
+    vel.classList.add('vraag');
+    vel.innerHTML = `
+      <h1 class="kop">Waar vliegt Bella nu heen?</h1>
+      <img class="bella" src="${beeld('personages/bella-ballon.png', 800)}" alt="">
+      <div class="duo">${opties.map((o) => `<figure>${venster(beeld(o.beeld, 900), { focus: o.focus })}<figcaption>${h(o.naam)}</figcaption></figure>`).join('')}</div>
+      <div class="peiling">plek voor de peilingsticker</div>`;
+  } else {
+    vel.innerHTML = `
+      <img class="el maan" src="${element(els.maan)}" alt="">
+      <img class="el ster" src="${element(els.ster)}" alt="">
+      <span class="eyebrow">Wat Rembrandt vannacht zag</span>
+      <div class="raamplek">${venster(beeld(w.beeld, 1600), { focus: w.focus })}</div>
+      <p class="hand">“${h(w.verhaal.herhaalzin)}”<br><span style="font-size:48px">Het verhaal van ${h(w.naam)} staat online.</span></p>
+      <div class="sticker">Lees het verhaal</div>`;
+  }
+  await klaar();
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Post: Vind Penseel</title>
+<link rel="stylesheet" href="../basis.css">
+<style>
+  /* Instagram-post 4:5. Wekelijkse zoekpuzzel "Vind Penseel", met een antwoordversie voor de dag erna. */
+  .vel { position: relative; width: 1080px; height: 1350px; overflow: hidden; }
+  .plaat { position: absolute; inset: 0 0 270px; overflow: hidden; }
+  .plaat img { width: 100%; height: 100%; object-fit: cover; }
+  .cirkel { position: absolute; width: 230px; height: 200px; translate: -50% -50%; border: 9px solid var(--koraal); border-radius: 52% 48% 55% 45% / 48% 55% 45% 52%; rotate: -8deg; box-shadow: 0 0 0 3px rgb(255 253 249 / 0.6); }
+  .band { position: absolute; left: 0; right: 0; bottom: 0; height: 290px; padding: 46px 84px 0; display: grid; grid-template-columns: 1fr auto; gap: 24px; }
+  .band::before { content: ''; position: absolute; left: 0; right: 0; top: -30px; height: 60px; background: inherit; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+  .kop { font-size: 92px; position: relative; }
+  .hand { font-size: 46px; margin: 8px 0 0; position: relative; color: var(--groen-zacht); }
+  .nr { position: relative; align-self: start; font: 700 26px var(--tekstfont); color: var(--groen-zacht); text-align: right; }
+  .el.pootjes { width: 150px; right: 70px; bottom: 50px; rotate: 20deg; }
+</style>
+</head>
+<body>
+<main class="vel papier" id="vel"></main>
+<script type="module">
+  import { data, params, wereldVan, beeld, element, els, h, klaar } from '../sjabloon.js';
+  const d = await data();
+  const slug = params.get('wereld') ?? 'politie';
+  const w = wereldVan(d, slug);
+  // Waar Penseel zit, in procenten van het hele beeld (alleen bekende werelden), en welk deel we tonen.
+  const posities = { politie: { px: 90, py: 13, x: 100 } };
+  const pos = posities[slug] ?? { px: 50, py: 50, x: 50 };
+  const antwoord = params.has('antwoord');
+  const waar = w.zoeken[0].replace(/^kater Penseel\s*/, '');
+  document.getElementById('vel').innerHTML = `
+    <div class="plaat"><img id="plaat" src="${beeld(w.beeld, 2400)}" alt="" style="object-position:${pos.x}% 50%"></div>
+    <div class="band papier">
+      <div><h1 class="kop">${antwoord ? 'Gevonden!' : 'Vind Penseel'}</h1>
+      <p class="hand">${antwoord ? `Hij zat ${h(waar)}. Had jij hem?` : `Waar zit de kater in de ${h(w.naam.toLowerCase())}?`}</p></div>
+      <div class="nr">${antwoord ? 'Antwoord' : 'Antwoord morgen<br>in de story'}</div>
+    </div>
+    <img class="el pootjes" src="${element(els.pootjes)}" alt="">`;
+  const img = document.getElementById('plaat');
+  await img.decode();
+  if (antwoord) {
+    // reken de plek van Penseel om naar de uitsnede (object-fit: cover)
+    const vak = img.getBoundingClientRect();
+    const schaal = Math.max(vak.width / img.naturalWidth, vak.height / img.naturalHeight);
+    const bw = img.naturalWidth * schaal, bh = img.naturalHeight * schaal;
+    const x = (vak.width - bw) * (pos.x / 100) + bw * (pos.px / 100);
+    const y = (vak.height - bh) * 0.5 + bh * (pos.py / 100);
+    const c = document.createElement('div');
+    c.className = 'cirkel';
+    c.style.left = `${x}px`; c.style.top = `${y}px`;
+    img.parentElement.append(c);
+  }
+  await klaar();
+</script>
+</body>
+</html>

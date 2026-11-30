@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Brief van Rembrandt</title>
+<link rel="stylesheet" href="../basis.css">
+<style>
+  /* Brief van Rembrandt 2.0 aan het kind: A5 staand (148 × 210 mm + 3 mm afloop). Ligt bovenop in de doos.
+     Per bestelling: ?naam=…&wereld=… (zonder naam: "Lieve kleine dromer"). */
+  @page { size: 154mm 216mm; margin: 0; }
+  .vel { position: relative; width: 154mm; height: 216mm; overflow: hidden; padding: 17mm 15mm 0; }
+  html.voorbeeld .vel { zoom: 1.4; }
+  .eyebrow { font-size: 7.5pt; }
+  .tekst { font: 500 15pt/1.28 var(--hand); color: var(--groen); white-space: pre-line; margin-top: 5mm; max-width: 118mm; }
+  .tekst b { font-weight: 600; font-size: 17pt; }
+  .rembrandt { position: absolute; right: 8mm; bottom: 6mm; height: 66mm; }
+  .el.pootjes { width: 20mm; left: 16mm; bottom: 12mm; rotate: -14deg; }
+  .el.ster { width: 10mm; right: 14mm; top: 12mm; rotate: 12deg; }
+</style>
+</head>
+<body>
+<div class="vellen"><main class="vel papier-groot" id="vel"></main></div>
+<script type="module">
+  import { data, params, wereldVan, heldVan, beeld, element, els, h, klaar } from '../sjabloon.js';
+  const d = await data();
+  const naam = params.get('naam');
+  const w = params.get('wereld') ? wereldVan(d, params.get('wereld')) : null;
+  const p = w?.personage ? heldVan(d, w.personage) : null;
+  const maatje = p ? ((p.feiten.find(([k]) => k === 'Maatje') ?? [])[1] ?? '') : '';
+  const achter = !w ? 'Achter dat raam wacht een hele wereld.'
+    : w.slug === 'dierenparade' ? 'Achter dat raam lopen de dierenvriendjes in een lange parade, met Penseel voorop.'
+    : `Achter dat raam woont ${p.naam}${maatje ? `, samen met ${maatje.replace(/^(een|de) /, '').split(',')[0]}` : ''}.`;
+  const tekst = `<b>Lieve ${naam ? h(naam) : 'kleine dromer'},</b>
+
+Vannacht heb ik een raam geschilderd. Niet in mijn atelier, maar in jouw kamer.
+
+${h(achter)} Overdag is het daar stil. Dan kun je rustig kijken en zoeken. Maar als het licht uitgaat, gaat het verhaal aan.
+
+In deze doos zit het verhaal dat erbij hoort. Vraag of iemand het voorleest. Kijk daarna nog één keer naar je muur. Zie je Penseel? Hij verstopt zich altijd.
+
+Welterusten alvast,
+Rembrandt 2.0
+<span style="font-size:13pt">en Penseel</span>`;
+  document.getElementById('vel').innerHTML = `
+    <img class="el ster" src="${element(els.ster)}" alt="">
+    <span class="eyebrow">Uit het atelier van Rembrandt 2.0</span>
+    <div class="tekst">${tekst}</div>
+    <img class="el pootjes" src="${element(els.pootjes)}" alt="">
+    <img class="rembrandt" src="${beeld('personages/rembrandt.png', 900)}" alt="">`;
+  await klaar();
+</script>
+</body>
+</html>

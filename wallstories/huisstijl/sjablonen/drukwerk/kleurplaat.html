@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Kleurplaat Teken het lege raam</title>
+<link rel="stylesheet" href="../basis.css">
+<style>
+  /* Kleurplaat A4 staand, wit (ook als gratis download). De kern van Het lege raam: alleen een kind kan dit raam schilderen. */
+  @page { size: 210mm 297mm; margin: 0; }
+  .vel { position: relative; width: 210mm; height: 297mm; padding: 16mm 16mm 12mm; background: #fff; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5mm; }
+  html.voorbeeld .vel { zoom: 0.78; }
+  .eyebrow { font-size: 9.5pt; }
+  .kop { font-size: 36pt; }
+  .hand { font-size: 17pt; margin: 0; max-width: 150mm; }
+  .raam { width: 160mm; }
+  .naam { display: flex; gap: 4mm; align-items: end; font: 600 12pt var(--tekstfont); color: var(--groen); }
+  .naam i { width: 70mm; border-bottom: 1.3px solid #C9C0B2; height: 8mm; }
+  .voet { margin-top: auto; display: flex; justify-content: space-between; align-items: center; width: 100%; font: 600 8.5pt var(--tekstfont); color: var(--groen-zacht); }
+  .voet img { width: 9mm; }
+</style>
+</head>
+<body>
+<div class="vellen"><main class="vel" id="vel"></main></div>
+<script type="module">
+  import { venster, logo, klaar } from '../sjabloon.js';
+  document.getElementById('vel').innerHTML = `
+    <span class="eyebrow">Het lege raam</span>
+    <h1 class="kop">Wat zie jij erachter?</h1>
+    <p class="hand">Rembrandt kan dit raam niet schilderen. De verf blijft er niet op zitten. Alleen jij kunt het.</p>
+    <div class="raam">${venster('', { leeg: true })}</div>
+    <div class="naam">Geschilderd door <i></i> leeftijd <i style="width:16mm"></i></div>
+    <div class="voet"><span>Meer kleurplaten op wallstories.nl</span><img src="${logo('embleem')}" alt=""></div>`;
+  await klaar();
+</script>
+</body>
+</html>

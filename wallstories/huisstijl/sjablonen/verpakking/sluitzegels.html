@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Sluitzegels</title>
+<link rel="stylesheet" href="../basis.css">
+<style>
+  /* Ronde sluitzegels Ø 50 mm (gestanst, kiss-cut) op een A4-vel: drie ontwerpen, elk vier keer. */
+  @page { size: 210mm 297mm; margin: 0; }
+  .vel { width: 210mm; height: 297mm; padding: 18mm 20mm; background: #fff; display: grid; grid-template-columns: repeat(3, 50mm); justify-content: space-between; align-content: space-between; }
+  html.voorbeeld .vel { zoom: 0.95; }
+  .zegel { position: relative; width: 50mm; height: 50mm; border-radius: 50%; overflow: hidden; display: grid; place-items: center; text-align: center; }
+  .zegel::after { content: ''; position: absolute; inset: 2.4mm; border: 0.35mm solid var(--groen); border-radius: 50%; }
+  .a { background-color: #F3E3C2; background-blend-mode: multiply; }
+  .a img { width: 17mm; margin-bottom: 1.5mm; }
+  .a span { font: 600 13pt/1 var(--hand); color: var(--groen); }
+  .b { background-color: #F4E1DC; background-blend-mode: multiply; }
+  .b img { width: 22mm; mix-blend-mode: multiply; rotate: -18deg; }
+  .b span { font: 700 11pt/1 var(--kop); color: var(--groen); margin-top: 1mm; }
+  .c { background: var(--groen); }
+  .c::after { border-color: rgb(255 253 249 / 0.6); }
+  .c span { font: 700 9pt/1.25 var(--tekstfont); color: var(--wolk); letter-spacing: 0.12em; text-transform: uppercase; }
+  .c b { display: block; font: 700 17pt/1 var(--kop); letter-spacing: 0; text-transform: none; margin: 1mm 0; }
+  .c img { width: 9mm; margin: 0 auto 1.5mm; }
+</style>
+</head>
+<body>
+<div class="vellen"><main class="vel" id="vel"></main><p class="label">Sluitzegels Ø 50 mm · stanslijn = de buitenste cirkel</p></div>
+<script type="module">
+  import { element, els, logo, klaar } from '../sjabloon.js';
+  const a = `<div class="zegel a papier"><div><img src="${logo('embleem')}" alt=""><br><span>Hier zit een<br>wereld in</span></div></div>`;
+  const b = `<div class="zegel b papier"><div><img src="${element(els.pootjes)}" alt=""><br><span>Penseel was hier</span></div></div>`;
+  const c = `<div class="zegel c"><div><img src="${logo('embleem', true)}" alt=""><span>bedacht in<b>Kampen</b>met liefde</span></div></div>`;
+  document.getElementById('vel').innerHTML = [a, b, c, b, c, a, c, a, b, a, b, c].join('');
+  await klaar();
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Plakinstructie</title>
+<link rel="stylesheet" href="../basis.css">
+<style>
+  /* Plakinstructie, A4 staand dubbelzijdig (210 × 297 mm + 3 mm afloop). Hanna Hamer, de bouwvakker uit de lijn, legt het uit.
+     Inhoud gelijk aan de handleiding op de site: src/content/inspiratie/fotobehang-aanbrengen.md */
+  @page { size: 216mm 303mm; margin: 0; }
+  .vel { position: relative; width: 216mm; height: 303mm; overflow: hidden; padding: 17mm 17mm 14mm; display: flex; flex-direction: column; gap: 6mm; }
+  html.voorbeeld .vel { zoom: 0.78; }
+  .kopblok { display: grid; grid-template-columns: 1fr 50mm; gap: 6mm; align-items: end; }
+  .eyebrow { font-size: 9pt; }
+  .kop { font-size: 32pt; margin-top: 2mm; }
+  .hand { font-size: 17pt; margin: 2mm 0 0; }
+  .hanna { height: 72mm; justify-self: end; margin-bottom: -6mm; }
+  .stappen { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 7mm; }
+  .stap { background: rgb(255 253 249 / 0.72); border-radius: 4mm; padding: 4.5mm 5mm; }
+  .stap h3 { display: flex; align-items: center; gap: 3mm; margin: 0 0 1.5mm; font: 700 12.5pt var(--kop); color: var(--groen); }
+  .stap h3 i { flex: none; width: 8mm; height: 8mm; border-radius: 50%; background: var(--groen); color: var(--wolk); font: 700 10pt/8mm var(--kop); text-align: center; font-style: normal; }
+  .stap p { margin: 0; font: 500 9.6pt/1.45 var(--tekstfont); }
+  .nodig { display: grid; grid-template-columns: 1fr auto; gap: 6mm; align-items: center; background: rgb(255 253 249 / 0.72); border-radius: 4mm; padding: 4.5mm 5mm; }
+  .nodig h3 { margin: 0 0 1.5mm; font: 700 12.5pt var(--kop); color: var(--groen); }
+  .nodig p { margin: 0; font: 500 9.4pt/1.5 var(--tekstfont); }
+  .qr { display: flex; flex-direction: column; align-items: center; gap: 1mm; font: 600 7.5pt var(--tekstfont); color: var(--groen-zacht); text-align: center; }
+  .qr img { width: 24mm; }
+  .tips { display: grid; gap: 3mm; }
+  .tip { display: grid; grid-template-columns: 10mm 1fr; gap: 3mm; font: 500 10pt/1.45 var(--tekstfont); }
+  .tip b { color: var(--groen); }
+  .tip img { width: 10mm; mix-blend-mode: multiply; }
+  .avond { display: grid; grid-template-columns: 1fr 52mm; gap: 8mm; align-items: center; background: rgb(255 253 249 / 0.72); border-radius: 4mm; padding: 6mm 7mm; }
+  .avond h3 { margin: 0 0 3mm; font: 700 16pt var(--kop); color: var(--groen); }
+  .avond ol { margin: 0; padding-left: 5mm; display: grid; gap: 2mm; font: 500 10.5pt/1.45 var(--tekstfont); }
+  .avond .hand { font-size: 15pt; margin: 4mm 0 0; }
+  .voet { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font: 600 8.5pt var(--tekstfont); color: var(--groen-zacht); }
+  .voet img { width: 44mm; }
+  .el.ster { width: 12mm; top: 14mm; right: 70mm; rotate: 10deg; }
+</style>
+</head>
+<body>
+<div class="vellen">
+  <main class="vel papier-groot" id="voor"></main>
+  <main class="vel papier-groot" id="achter"></main>
+</div>
+<script type="module">
+  import { beeld, element, els, logo, qr, venster, klaar } from '../sjabloon.js';
+  const stappen = [
+    ['Maak de muur klaar', 'Haal oud behang weg en vul gaatjes met plamuur. De muur moet glad, droog, stofvrij en egaal licht zijn. Strijk een zuigende muur eerst voor.'],
+    ['Zet een rechte lijn', 'Hoeken zijn bijna nooit recht. Meet vanaf de hoek de breedte van baan 1 min 5 cm, en teken daar met een waterpas een loodrechte lijn.'],
+    ['Lijm op de muur', 'Rol vlieslijm op de muur, voor één baan tegelijk en net iets breder. Nooit op het behang. Gebruik een kwast bij plafond en plint.'],
+    ['Baan 1, langs de lijn', 'Leg de droge baan langs je potloodlijn, met de overmaat op het plafond. Strijk met een spaan van het midden naar buiten.'],
+    ['Naad op naad', 'Plak de volgende baan strak tegen de vorige, niet overlappen. Kijk of de tekening doorloopt. Lijm op de voorkant dep je direct weg.'],
+    ['Snijden en drogen', 'Snijd de overmaat weg met een scherp mesje langs een plamuurmes. Laat minstens een etmaal drogen, zonder tocht en zonder hoge verwarming.'],
+  ];
+  document.getElementById('voor').innerHTML = `
+    <img class="el ster" src="${element(els.ster)}" alt="">
+    <div class="kopblok"><div><span class="eyebrow">Plakinstructie fotobehang</span><h1 class="kop">Zo komt je wereld op de muur</h1>
+      <p class="hand">“Wat je samen bouwt, blijft staan.” Hanna Hamer</p></div>
+      <img class="hanna" src="${beeld('personages/hanna-hamer.png', 900)}" alt=""></div>
+    <div class="nodig"><div><h3>Wat je nodig hebt</h3><p>Vlieslijm · lijmroller en verfbak · kwast · spaan of behangborstel · afbreekmes met nieuwe mesjes · plamuurmes of snijliniaal · waterpas en potlood · emmer, water en een zachte spons · trap</p></div>
+      <div class="qr"><img src="${qr('plakken')}" alt="">uitgebreide handleiding</div></div>
+    <div class="stappen">${stappen.map(([t, p], i) => `<div class="stap"><h3><i>${i + 1}</i>${t}</h3><p>${p}</p></div>`).join('')}</div>
+    <div class="voet"><span>Banen genummerd: begin bij baan 1, links.</span><img src="${logo('horizontaal')}" alt=""></div>`;
+  document.getElementById('achter').innerHTML = `
+    <div><span class="eyebrow">Muurstickers, posters en cirkels</span><h1 class="kop">Nog meer helden aan de muur</h1></div>
+    <div class="stappen">
+      <div class="stap"><h3><i>1</i>Muurstickers</h3><p>Maak de muur vetvrij en laat verse verf minstens 3 weken uitharden. Trek het transferpapier langzaam los, druk de sticker van het midden naar buiten aan en trek het transferpapier schuin terug.</p></div>
+      <div class="stap"><h3><i>2</i>Behangcirkel</h3><p>Teken het midden van de cirkel op de muur. Rol vlieslijm op een vlak iets groter dan de cirkel en plak hem van boven naar beneden. Lijm aan de rand dep je weg.</p></div>
+      <div class="stap"><h3><i>3</i>Poster</h3><p>Hang de poster in een lijst of met posterstrips. Vermijd fel zonlicht, zo blijven de waterverfkleuren mooi.</p></div>
+      <div class="stap"><h3><i>4</i>Later iets anders?</h3><p>Ons vliesbehang trek je droog in hele banen van de muur. Lijmresten haal je weg met een spons en warm water. Zo kan de kamer meegroeien met het verhaal.</p></div>
+    </div>
+    <div class="tips">
+      <div class="tip"><img src="${element(els.pootjes)}" alt=""><span><b>Vind Penseel.</b> Op elke Wallstories-muur zit de kater van Rembrandt verstopt. Zoek hem samen als de muur af is.</span></div>
+      <div class="tip"><img src="${element(els.maan)}" alt=""><span><b>Laat het drogen in de nacht.</b> Behang je overdag, dan is de muur na een nacht slapen in een andere kamer klaar voor het eerste verhaal.</span></div>
+      <div class="tip"><img src="${element(els.penseel)}" alt=""><span><b>Liever laten aanbrengen?</b> Op aanvraag plakt een vakschilder je fotobehang. Kijk op wallstories.nl/zo-werkt-het.</span></div>
+    </div>
+    <div class="avond"><div><h3>De eerste avond met je nieuwe wereld</h3>
+      <ol><li>Lees het verhaalboekje voor, in bed, met de muur in zicht.</li><li>Zoek samen Penseel en de dingen van de zoeklijst.</li><li>Zeg het zinnetje dat steeds terugkomt nog één keer samen.</li><li>Doe het licht uit. Nu gaat het verhaal aan.</li></ol>
+      <p class="hand">Welterusten, en veel plezier in je nieuwe wereld.</p></div>
+      ${venster(beeld('werelden/dierenparade-rust.jpg', 900), { focus: '50% 60%' })}</div>
+    <div class="voet"><span>Vragen? wallstories.nl/contact</span><img src="${logo('horizontaal')}" alt=""></div>`;
+  await klaar();
+</script>
+</body>
+</html>
