@@ -131,7 +131,7 @@ De ondernemer sluit de volgende producten en diensten uit van het herroepingsrec
 
 ## Artikel 15 – Betaling
 
-1. De consument betaalt bij het afronden van de bestelling via een van de betaalmethoden die in de webwinkel worden aangeboden. Betalingen worden verwerkt door betaaldienstverlener Mollie.
+1. De consument betaalt bij het afronden van de bestelling via een van de betaalmethoden die in de webwinkel worden aangeboden. Betalingen worden verwerkt via Rabo Smart Pay van Coöperatieve Rabobank U.A.
 2. De consument kan in deze voorwaarden nooit verplicht worden tot vooruitbetaling van meer dan 50 procent. Is vooruitbetaling afgesproken, dan kan de consument geen rechten doen gelden met betrekking tot de uitvoering van de bestelling voordat de afgesproken vooruitbetaling heeft plaatsgevonden.
 3. De consument meldt onjuistheden in verstrekte of vermelde betaalgegevens onverwijld aan de ondernemer.
 4. Betaalt de consument niet op tijd, dan ontvangt hij eerst een betalingsherinnering met een termijn van 14 dagen. Betaalt hij ook binnen die termijn niet, dan kan de ondernemer de wettelijke rente en de wettelijk toegestane buitengerechtelijke incassokosten in rekening brengen.

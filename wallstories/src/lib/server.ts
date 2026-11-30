@@ -1,4 +1,4 @@
-/** Server-only helpers: Supabase (REST), Mollie en e-mail (Resend). Nooit in client-code importeren. */
+/** Server-only helpers: Supabase (REST), betaalprovider (Rabo Smart Pay of Mollie) en e-mail (Resend). Nooit in client-code importeren. */
 import { merk } from '@/config';
 
 export const env = (k: string): string | undefined => (typeof process !== 'undefined' ? process.env[k] : undefined) ?? (import.meta.env as Record<string, string | undefined>)[k];
@@ -12,7 +12,19 @@ export const webhookUrl = () => {
   const bypass = env('VERCEL_AUTOMATION_BYPASS_SECRET');
   return `${siteUrl()}/api/mollie-webhook/${bypass && env('VERCEL_ENV') === 'preview' ? `?x-vercel-protection-bypass=${encodeURIComponent(bypass)}` : ''}`;
 };
-export const geconfigureerd = () => !!(env('MOLLIE_API_KEY') && env('SUPABASE_URL') && env('SUPABASE_SERVICE_ROLE_KEY'));
+/**
+ * Welke betaalprovider actief is. BETAALPROVIDER=rabo|mollie kiest expliciet;
+ * anders Rabo Smart Pay als die sleutels er staan, daarna Mollie.
+ */
+export const betaalprovider = (): 'rabo' | 'mollie' | null => {
+  const rabo = !!(env('RABO_REFRESH_TOKEN') && env('RABO_SIGNING_KEY'));
+  const mol = !!env('MOLLIE_API_KEY');
+  const keuze = env('BETAALPROVIDER');
+  if (keuze === 'rabo') return rabo ? 'rabo' : null;
+  if (keuze === 'mollie') return mol ? 'mollie' : null;
+  return rabo ? 'rabo' : mol ? 'mollie' : null;
+};
+export const geconfigureerd = () => !!(betaalprovider() && env('SUPABASE_URL') && env('SUPABASE_SERVICE_ROLE_KEY'));
 
 export const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });

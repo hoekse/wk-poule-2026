@@ -6,7 +6,8 @@ import type { APIRoute } from 'astro';
 import { z } from 'astro/zod';
 import { productByKey, type ProductType } from '@/data/producten';
 import { prijsVoor, verzendkosten, PrijsFout, type Config } from '@/lib/prijs';
-import { db, mollie, json, siteUrl, webhookUrl, geconfigureerd, bestelnummer } from '@/lib/server';
+import { db, mollie, json, siteUrl, webhookUrl, geconfigureerd, bestelnummer, betaalprovider } from '@/lib/server';
+import { meldOrderAan } from '@/lib/rabo';
 import { merk } from '@/config';
 
 export const prerender = false;
@@ -60,7 +61,7 @@ export const POST: APIRoute = async ({ request }) => {
   const totaal = subtotaal + verzend;
 
   if (!geconfigureerd()) {
-    return json({ fout: 'Demo-modus: de betaalkoppeling (Mollie + Supabase) is nog niet geactiveerd. Je bestelling is niet geplaatst.', demo: true }, 503);
+    return json({ fout: 'Demo-modus: de betaalkoppeling is nog niet geactiveerd. Je bestelling is niet geplaatst.', demo: true }, 503);
   }
 
   // 2. Bestelling opslaan
@@ -76,11 +77,19 @@ export const POST: APIRoute = async ({ request }) => {
         regels, subtotaal_cent: subtotaal, verzendkosten_cent: verzend, totaal_cent: totaal,
         akkoord_voorwaarden: true, akkoord_maatwerk: !!body.akkoordMaatwerk, bevat_maatwerk: heeftMaatwerk,
         aanbrengen: !!body.aanbrengen && regels.some((r) => r.config.type === 'fotobehang'),
+        betaalprovider: betaalprovider(),
       }),
     });
-
-    // 3. Mollie-betaling
     const site = siteUrl();
+
+    // 3a. Rabo Smart Pay (Rabo OnlineKassa)
+    if (betaalprovider() === 'rabo') {
+      const order = await meldOrderAan({ bestelnummer: nr, totaalCent: totaal, omschrijving: `${merk.naam} ${nr}`, terugUrl: `${site}/bedankt/`, klant: k });
+      await db(`bestellingen?bestelnummer=eq.${encodeURIComponent(nr)}`, { method: 'PATCH', body: JSON.stringify({ rabo_order_id: order.omnikassaOrderId }) });
+      return json({ checkoutUrl: order.redirectUrl, bestelnummer: nr });
+    }
+
+    // 3b. Mollie
     const lokaal = /localhost|127\.0\.0\.1/.test(site);
     const betaling = await mollie<{ id: string; _links: { checkout: { href: string } } }>('payments', {
       method: 'POST',

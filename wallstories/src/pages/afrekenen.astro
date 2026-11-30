@@ -1,7 +1,7 @@
 ---
 import Basis from '@/layouts/Basis.astro';
 import Icon from '@/components/Icon.astro';
-import { aanbrengen } from '@/config';
+import { aanbrengen, betalen } from '@/config';
 ---
 <Basis titel="Afrekenen" beschrijving="Rond je bestelling bij Wallstories Kids veilig af met iDEAL." noindex>
   <section class="container sectie--krap">
@@ -42,7 +42,7 @@ import { aanbrengen } from '@/config';
         </fieldset>
         <button type="submit" class="knop knop--groot knop--blok" data-betaal><Icon naam="slot" /> <span data-betaal-tekst>Bestellen en betalen</span></button>
         <p class="fout" data-fout role="alert"></p>
-        <p class="hint centreer">Je betaalt veilig via Mollie met iDEAL of een andere methode naar keuze.</p>
+        <p class="hint centreer">Je betaalt veilig via {betalen.dienst} van {betalen.partner}, met iDEAL of creditcard.</p>
       </form>
       <aside class="kaart overzicht">
         <h2 class="h-klein">Je bestelling</h2>

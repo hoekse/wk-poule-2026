@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { merk, winkel } from '@/config';
+import { merk, winkel, betalen } from '@/config';
 import { werelden } from '@/data/werelden';
 import { euro } from '@/lib/prijs';
 const jaar = new Date().getFullYear();
@@ -56,8 +56,8 @@ const kolommen = [
     <div class="container voet-onder">
       <p>© {jaar} {merk.naam} <span aria-hidden="true">·</span> KvK {merk.kvk} <span aria-hidden="true">·</span> Prijzen incl. {winkel.btwPercentage}% btw<br />Met vakmanschap van <a href="https://www.schildersbedrijfhoeksema.nl" rel="noopener">Schildersbedrijf Hoeksema</a> en <a href="https://www.multiwalls.nl" rel="noopener">Multiwalls</a>, Kampen</p>
       <ul class="betaal" aria-label="Betaalmethoden">
-        <li><Icon naam="slot" /> Veilig betalen via Mollie</li>
-        <li class="betaal-chip">iDEAL</li><li class="betaal-chip">Creditcard</li><li class="betaal-chip">Apple Pay</li>
+        <li><Icon naam="slot" /> Veilig betalen via {betalen.partner}</li>
+        {betalen.methoden.map((m) => <li class="betaal-chip">{m}</li>)}
       </ul>
     </div>
   </div>

@@ -20,7 +20,7 @@ export const faq: FaqItem[] = [
   {
     categorie: 'Bestellen',
     vraag: `Hoe kan ik betalen?`,
-    antwoord: `Je betaalt bij het afrekenen via onze betaaldienstverlener Mollie. Je kiest daar uit de betaalmethoden die bij het afrekenen worden getoond, zoals iDEAL.`,
+    antwoord: `Je betaalt bij het afrekenen via Rabo Smart Pay, de betaaldienst van de Rabobank. Je kiest daar uit de betaalmethoden die worden getoond, zoals iDEAL en creditcard.`,
   },
   {
     categorie: 'Bestellen',

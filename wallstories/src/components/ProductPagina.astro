@@ -12,7 +12,7 @@ import { wereldBySlug } from '@/data/werelden';
 import { personageBySlug } from '@/data/personages';
 import { tarieven, euro, maatLabels, vanafCent, NAAM_MAX, uitvoeringen } from '@/lib/prijs';
 import { kruimelpad, verzendDetails, retourBeleid, absoluut } from '@/lib/schema';
-import { specs, winkel, merk, aanbrengen } from '@/config';
+import { specs, winkel, merk, aanbrengen, betalen } from '@/config';
 
 interface Props { product: Product; }
 const { product: p } = Astro.props;
@@ -215,7 +215,7 @@ const kleuren = { 'diep-groen': '#18403A', koraal: '#F08A76', 'zon-geel': '#F0B4
         {p.maatwerk
           ? <li><Icon naam="liniaal" /> <span><b>Maatwerk</b> · speciaal voor jou geprint, daarom geen herroepingsrecht. <a href="/verzenden-en-retourneren/">Meer info</a></span></li>
           : <li><Icon naam="schild" /> <span><b>14 dagen bedenktijd</b> · <a href="/verzenden-en-retourneren/">retourneren</a></span></li>}
-        <li><Icon naam="slot" /> <span><b>Veilig betalen</b> met iDEAL via Mollie</span></li>
+        <li><Icon naam="slot" /> <span><b>Veilig betalen</b> met iDEAL via {betalen.partner}</span></li>
         {p.type === 'fotobehang' && aanbrengen.actief && <li><Icon naam="kwast" /> <span><b>Laten aanbrengen?</b> Door onze partner {aanbrengen.partner}, {aanbrengen.tariefTekst.toLowerCase()}. Aan te vinken bij het afrekenen.</span></li>}
       </ul>
 

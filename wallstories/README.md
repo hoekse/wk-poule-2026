@@ -2,7 +2,7 @@
 
 Premium fotobehang en muurdecoratie voor de kinderkamer. *Verhalen voor kleine dromers.*
 
-Astro (statische pagina's, sterk voor SEO en snelheid) + serverless API-routes op Vercel + Supabase (bestellingen) + Mollie (betalingen).
+Astro (statische pagina's, sterk voor SEO en snelheid) + serverless API-routes op Vercel + Supabase (bestellingen) + Rabo Smart Pay / Rabo OnlineKassa (betalingen; Mollie blijft als alternatief ingebouwd).
 
 ## Snel starten
 
@@ -30,7 +30,7 @@ Zonder sleutels draait de site volledig, alleen afrekenen staat dan in **demo-mo
 | `src/content/paginas/*.md` | Over ons, voorwaarden, privacy, verzenden & retourneren |
 | `src/assets/` | Beelden (worden bij de build omgezet naar AVIF/WebP in meerdere formaten) |
 | `src/assets/brand/` | Logo als pure vector-SVG (opnieuw bouwen: `node scripts/build-logo.mjs`) |
-| `src/pages/api/` | `bestelling` (Mollie-betaling starten), `mollie-webhook`, `bestelling-status`, `bestelling-zoeken`, `aanvraag` |
+| `src/pages/api/` | `bestelling` (betaling starten bij Rabo of Mollie), `rabo-webhook`, `mollie-webhook`, `bestelling-status`, `bestelling-zoeken`, `aanvraag` |
 | `supabase/migrations/` | Database: `bestellingen` en `aanvragen` (RLS aan, alleen server-toegang) |
 
 ## Testomgeving (staat klaar)
@@ -44,19 +44,27 @@ Zonder sleutels draait de site volledig, alleen afrekenen staat dan in **demo-mo
 **Nog door jou in te stellen** (Vercel → wallstories-kids → Settings → Environment Variables, type *Sensitive*):
 
 1. `SUPABASE_SERVICE_ROLE_KEY` – Supabase → wallstories-kids → Project Settings → API Keys → *secret key* (`sb_secret_…`) of de legacy *service_role*-sleutel.
-2. `MOLLIE_API_KEY` – Mollie Dashboard → Ontwikkelaars → API-sleutels → de **test**-sleutel (`test_…`).
-3. Optioneel `RESEND_API_KEY` voor e-mails.
-4. Vercel → Settings → Deployment Protection → **Protection Bypass for Automation** aanzetten, zodat Mollie de webhook van de (beveiligde) testversie kan bereiken.
+2. `RABO_REFRESH_TOKEN` en `RABO_SIGNING_KEY` – Rabo Smart Pay-dashboard (na aanvraag van Rabo OnlineKassa) → de **sandbox**-gegevens om mee te testen.
+3. `RABO_OMGEVING` = `sandbox` (testen). Pas bij livegang `productie`, met de productie-token en -sleutel.
+4. Optioneel `RESEND_API_KEY` voor e-mails.
+5. Vercel → Settings → Deployment Protection → **Protection Bypass for Automation** aanzetten.
 
 Daarna opnieuw deployen (Deployments → … → Redeploy).
+
+**Rabo Smart Pay-dashboard instellen**
+- *Webhook-URL*: `https://<site>/api/rabo-webhook/`. Voor de beveiligde testversie: de vaste branch-URL met `?x-vercel-protection-bypass=<bypass-code>` erachter.
+- De terugkeer-URL geeft de shop zelf mee (`/bedankt/`); Rabo voegt daar `order_id`, `status` en `signature` aan toe.
+- Alle handtekeningen (terugkeer, webhook, orderresultaten) worden gecontroleerd met HMAC-SHA512, getest tegen de testgevallen uit de officiële Rabobank-SDK.
+
+**Mollie als alternatief**: zet `MOLLIE_API_KEY` en eventueel `BETAALPROVIDER=mollie`. Zonder Rabo-sleutels kiest de shop automatisch Mollie.
 
 ## Livegang in 6 stappen
 
 1. **Supabase**: maak een project in regio *EU (Frankfurt)*, voer `supabase/migrations/*.sql` uit (SQL-editor), noteer `SUPABASE_URL` en de *service role key*.
-2. **Mollie**: maak een account, activeer iDEAL (+ eventueel creditcard/Apple Pay/Klarna), kopieer eerst de `test_`-sleutel.
+2. **Rabo Smart Pay**: vraag Rabo OnlineKassa aan bij de Rabobank, zet in het dashboard de webhook-URL en kopieer refresh token en signing key (eerst sandbox).
 3. **Vercel**: nieuw project vanuit deze repository, *Root Directory* = `wallstories`, zet de omgevingsvariabelen uit `.env.example`.
-4. **Domein** koppelen in Vercel en `SITE_URL` daarop zetten (belangrijk voor canonical-URL's, sitemap en de Mollie-webhook).
-5. **Testbestelling** met de Mollie-testsleutel → controleer status in Supabase (`bestellingen`) → daarna `live_`-sleutel.
+4. **Domein** koppelen in Vercel en `SITE_URL` daarop zetten (belangrijk voor canonical-URL's, sitemap en de betaalwebhook).
+5. **Testbestelling** in de Rabo-sandbox → controleer status in Supabase (`bestellingen`) → daarna `RABO_OMGEVING=productie` met de productiegegevens.
 6. **Google Search Console** + **Merchant Center**: sitemap `…/sitemap-index.xml` en productfeed `…/feeds/google-shopping.xml` aanmelden.
 
 Optioneel: `RESEND_API_KEY` voor orderbevestigingen per e-mail en notificaties van aanvragen.

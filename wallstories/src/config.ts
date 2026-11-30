@@ -54,3 +54,10 @@ export const specs = [
   'Plak-de-muur-methode: lijm op de muur, niet op het behang',
   'Later droog in zijn geheel van de muur te halen',
 ] as const;
+
+/** Betalen: via Rabo Smart Pay (Rabo OnlineKassa). Teksten op de site lezen hieruit. */
+export const betalen = {
+  partner: 'Rabobank',
+  dienst: 'Rabo Smart Pay',
+  methoden: ['iDEAL', 'Creditcard'],
+} as const;

@@ -20,15 +20,18 @@ import Spot from '@/components/Spot.astro';
   import { winkelwagen } from '@/scripts/winkelwagen';
   const q = new URLSearchParams(location.search);
   const nr = q.get('nr'), t = q.get('t');
+  // Rabo Smart Pay stuurt de klant terug met order_id, status en signature
+  const rabo = q.get('order_id') && q.get('signature') ? `order_id=${encodeURIComponent(q.get('order_id')!)}&status=${encodeURIComponent(q.get('status') ?? '')}&signature=${encodeURIComponent(q.get('signature')!)}` : null;
   const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
   const toon = (titel: string, tekst: string) => { $('[data-titel]').textContent = titel; $('[data-tekst]').textContent = tekst; };
   let pogingen = 0;
   async function check() {
-    if (!nr || !t) { toon('Bedankt!', 'We hebben je bestelling ontvangen.'); $('[data-knoppen]').hidden = false; return; }
+    if (!rabo && (!nr || !t)) { toon('Bedankt!', 'We hebben je bestelling ontvangen.'); $('[data-knoppen]').hidden = false; return; }
     try {
-      const r = await fetch(`/api/bestelling-status/?nr=${encodeURIComponent(nr)}&t=${encodeURIComponent(t)}`);
+      const r = await fetch(`/api/bestelling-status/?${rabo ?? `nr=${encodeURIComponent(nr!)}&t=${encodeURIComponent(t!)}`}`);
       const j = await r.json();
-      $('[data-nummer]').hidden = false; $('[data-nummer]').textContent = `Bestelnummer ${nr}`;
+      const nummer = j.nr ?? nr;
+      if (nummer) { $('[data-nummer]').hidden = false; $('[data-nummer]').textContent = `Bestelnummer ${nummer}`; }
       if (j.status === 'betaald') {
         winkelwagen.leeg();
         toon('Bedankt! Je verhaal is onderweg.', 'Je ontvangt zo een orderbevestiging per e-mail. Bij personalisatie sturen we binnen 1 werkdag een digitale proef.');

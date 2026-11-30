@@ -47,14 +47,14 @@ Voor een aantal taken werken we met andere partijen. Zij verwerken gegevens in o
 
 | Partij | Waarvoor | Locatie |
 |---|---|---|
-| Mollie | betalingen afhandelen | Europese Unie |
+| Rabobank (Rabo Smart Pay) | betalingen afhandelen | Nederland |
 | Supabase | database voor bestellingen | EU-regio |
 | Vercel | hosting van de website | [locatie en waarborgen] |
 | [E-maildienst] | versturen van orderbevestigingen en servicemails | [locatie] |
 | [Drukpartner] | drukken en klaarmaken van je bestelling | [locatie] |
 | [Analyticsdienst] | privacyvriendelijke websitestatistieken zonder cookies | [locatie] |
 
-Mollie is voor een deel van de verwerking zelf verantwoordelijk, bijvoorbeeld voor de wettelijke verplichtingen die gelden voor betaalinstellingen. Lees daarvoor ook de privacyverklaring van Mollie.
+De Rabobank is voor een deel van de verwerking zelf verantwoordelijk, bijvoorbeeld voor de wettelijke verplichtingen die gelden voor banken. Lees daarvoor ook de privacyverklaring van de Rabobank.
 
 ## Delen met andere partijen
 
@@ -74,7 +74,7 @@ We plaatsen geen tracking- of marketingcookies.
 
 - **Winkelwagen:** wat je in je winkelwagen legt, bewaren we in de lokale opslag van je browser (localStorage). Die gegevens blijven op je eigen apparaat tot je een bestelling plaatst. Je kunt ze verwijderen via de instellingen van je browser.
 - **Statistieken:** wij gebruiken [Analyticsdienst], een privacyvriendelijke dienst die werkt zonder cookies en geen persoonlijke profielen maakt.
-- **Betalen:** op de betaalpagina van Mollie kunnen functionele cookies worden gebruikt die nodig zijn om je betaling veilig af te handelen.
+- **Betalen:** op de betaalpagina van Rabo Smart Pay kunnen functionele cookies worden gebruikt die nodig zijn om je betaling veilig af te handelen.
 
 ## Hoe lang we je gegevens bewaren
 
