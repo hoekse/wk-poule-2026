@@ -11,6 +11,8 @@ export type Wereld = {
   rust: BeeldSleutel;
   /** Zoek en vind: wat kinderen in de Avontuur-versie kunnen zoeken */
   zoeken: string[];
+  /** Waar Penseel zit in de Avontuur-versie (procenten van het beeld), voor Vind Penseel. `uitsnede` = horizontale object-position van de puzzel. */
+  penseel?: { x: number; y: number; waar: string; uitsnede?: number };
   /** focuspunt voor staande uitsneden (object-position) */
   focus: string;
   kleur: string; // accentkleur voor de wereld (= kleur van het palet)
@@ -33,6 +35,7 @@ export const werelden: Wereld[] = [
     beeld: 'rembrandts-atelier',
     rust: 'rembrandts-atelier-rust',
     zoeken: ['kater Penseel in een verfpot', 'Bella Ballon in haar luchtballon', 'Kees Komeet op zijn raketrugzak', 'een molen op een schilderijtje', 'de ster in het boograam', 'het lege doek'],
+    penseel: { x: 73.0, y: 75.9, waar: 'in de verfpot naast de schildersezel', uitsnede: 100 },
     focus: '50% 50%',
     kleur: '#C8963E',
     seoTitel: 'Kunst in de kinderkamer: Rembrandts Atelier',
@@ -54,6 +57,7 @@ export const werelden: Wereld[] = [
     beeld: 'luchtballon',
     rust: 'luchtballon-rust',
     zoeken: ['kater Penseel op een wolk', 'de vlieger', 'de ganzen in een V', 'de molens', 'het zeilbootje', 'de kerktoren'],
+    penseel: { x: 82.8, y: 15.5, waar: 'te slapen op een wolk' },
     focus: '46% 50%',
     kleur: '#7FAFD3',
     seoTitel: 'Luchtballon behang kinderkamer – boven de wolken',
@@ -75,6 +79,7 @@ export const werelden: Wereld[] = [
     beeld: 'ruimte',
     rust: 'ruimte-rust',
     zoeken: ['de staart van Penseel achter de maan', 'Flonker, het sterretje', 'de zilveren raket', 'de planeet met de ring', 'de boog van sterren', 'de luchtballon van Bella'],
+    penseel: { x: 10.6, y: 11.3, waar: 'achter de maan' },
     focus: '45% 50%',
     kleur: '#26365E',
     seoTitel: 'Ruimte behang kinderkamer – planeten & raketten',
@@ -96,6 +101,7 @@ export const werelden: Wereld[] = [
     beeld: 'brandweer',
     rust: 'brandweer-rust',
     zoeken: ['kater Penseel in de boom', 'dalmatiër Spetter', 'de regenboog', 'de bel van de kazerne', 'de brug over het water', 'de luchtballon van Bella'],
+    penseel: { x: 87.9, y: 21.4, waar: 'in de boom' },
     focus: '42% 50%',
     kleur: '#C4463A',
     seoTitel: 'Brandweer behang kinderkamer – brandweerauto',
@@ -117,6 +123,7 @@ export const werelden: Wereld[] = [
     beeld: 'politie',
     rust: 'politie-rust',
     zoeken: ['kater Penseel op het dak', 'puppy Snuf', 'de knuffelbeer', 'het jongetje achter het raam', 'de maan', 'een fiets'],
+    penseel: { x: 90.0, y: 13.0, waar: 'op het dak' },
     focus: '46% 50%',
     kleur: '#8C80AE',
     seoTitel: 'Politie behang kinderkamer – Noor Nachtwacht',
@@ -138,6 +145,7 @@ export const werelden: Wereld[] = [
     beeld: 'racebaan',
     rust: 'racebaan-rust',
     zoeken: ['kater Penseel met de vlag', 'de egel op de tribune', 'de vos', 'de molen op de heuvel', 'de mintgroene raceauto', 'de luchtballon van Bella'],
+    penseel: { x: 11.5, y: 69.9, waar: 'op de stapel banden, met de finishvlag' },
     focus: '50% 50%',
     kleur: '#E0773A',
     seoTitel: 'Auto behang kinderkamer – racebaan met Ties',
@@ -159,6 +167,7 @@ export const werelden: Wereld[] = [
     beeld: 'bouwplaats',
     rust: 'bouwplaats-rust',
     zoeken: ['kater Penseel in de helm', 'Graaf Gijs', 'de kiepwagen', 'de kruiwagen', 'de houten poort', 'het zonnegele gat'],
+    penseel: { x: 12.4, y: 82.2, waar: 'te slapen in een gele helm' },
     focus: '52% 50%',
     kleur: '#E2A93B',
     seoTitel: 'Bouwplaats behang – graafmachine & kiepwagen',
@@ -180,6 +189,7 @@ export const werelden: Wereld[] = [
     beeld: 'onderwater',
     rust: 'onderwater-rust',
     zoeken: ['kater Penseel in de luchtbel', 'walvis Walter', 'de schildpad', 'de kwallen', 'de zeegroene parel', 'de luchtballon boven het water'],
+    penseel: { x: 90.5, y: 21.5, waar: 'te slapen in een luchtbel' },
     focus: '45% 50%',
     kleur: '#4F9C8C',
     seoTitel: 'Onderwater behang kinderkamer – walvis & oceaan',
@@ -201,6 +211,7 @@ export const werelden: Wereld[] = [
     beeld: 'savanne',
     rust: 'savanne-rust',
     zoeken: ['kater Penseel in het gras', 'babyolifant Tembo', 'de giraf met haar jong', 'de stokstaartjes', 'de flamingo\'s', 'de jeep van Ravi'],
+    penseel: { x: 13.0, y: 90.0, waar: 'in het hoge gras' },
     focus: '45% 50%',
     kleur: '#C0703F',
     seoTitel: 'Safari behang kinderkamer – savanne met olifant',
@@ -222,6 +233,7 @@ export const werelden: Wereld[] = [
     beeld: 'dino',
     rust: 'dino-rust',
     zoeken: ['kater Penseel in de voetafdruk', 'babydino Pip in de rugzak', 'het ei dat openbreekt', 'de langnek in de verte', 'de vulkaan', 'de luchtballon in de stenen boog'],
+    penseel: { x: 81.7, y: 82.2, waar: 'in de voetafdruk van de dino' },
     focus: '50% 50%',
     kleur: '#6F8A4E',
     seoTitel: 'Dinosaurus behang kinderkamer – vrolijke dino’s',
@@ -243,6 +255,7 @@ export const werelden: Wereld[] = [
     beeld: 'dierenparade',
     rust: 'dierenparade-rust',
     zoeken: ['kater Penseel met zijn kwastje', 'Spetter de dalmatiër', 'puppy Snuf', 'Tembo met zijn bloemenmand', 'babydino Pip', 'walvis Walter in de wolken', 'de eendjes in de vijver', 'de egel', 'de konijntjes', 'de molen'],
+    penseel: { x: 67.8, y: 63.4, waar: 'vooraan in de parade, met zijn kwastje' },
     focus: '50% 50%',
     kleur: '#8DB394',
     seoTitel: 'Dieren fotobehang kinderkamer – dierenparade',

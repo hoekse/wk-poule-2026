@@ -30,11 +30,11 @@
   const kleurNaam = w.verhaal.paletkleur;
   const nr = w.verhaal.volgorde;
   document.getElementById('vel').innerHTML = `
-    <div class="boven"><span class="eyebrow">Wat Rembrandt vannacht zag</span>
+    <div class="boven"><span class="eyebrow">${h(params.get('kop') ?? 'Wat Rembrandt vannacht zag')}</span>
       ${kleurNaam ? `<span class="kleur" style="--c:${w.kleur}"><i></i>${h(kleurNaam)} · ${nr} van 10</span>` : '<span class="kleur">Bonusverhaal</span>'}</div>
     <img class="el wolk" src="${element(els.wolkjes)}" alt="">
     <img class="el ster" src="${element(els.ster)}" alt="">
-    <div class="raamplek">${venster(beeld(w.beeld, 1600), { focus: w.focus })}</div>
+    <div class="raamplek">${venster(beeld(params.get('beeld') === 'rust' ? w.rust : w.beeld, 1600), { focus: w.focus })}</div>
     <img class="el pootjes" src="${element(els.pootjes)}" alt="">
     <div class="onder">
       <div><h1 class="kop">${h(w.naam)}</h1><p class="hand">“${h(w.verhaal.herhaalzin)}”</p></div>

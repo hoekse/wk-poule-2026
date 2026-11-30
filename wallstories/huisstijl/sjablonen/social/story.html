@@ -44,9 +44,8 @@
       <img class="el maan" src="${element(els.maan)}" alt="">
       <img class="el ster" src="${element(els.ster)}" alt="">
       <span class="eyebrow">Wat Rembrandt vannacht zag</span>
-      <div class="raamplek">${venster(beeld(w.beeld, 1600), { focus: w.focus })}</div>
-      <p class="hand">“${h(w.verhaal.herhaalzin)}”<br><span style="font-size:48px">Het verhaal van ${h(w.naam)} staat online.</span></p>
-      <div class="sticker">Lees het verhaal</div>`;
+      <div class="raamplek">${venster(beeld(params.get('beeld') === 'rust' ? w.rust : w.beeld, 1600), { focus: w.focus })}</div>
+      <p class="hand">“${h(w.verhaal.herhaalzin)}”<br><span style="font-size:46px; color: var(--groen-zacht)">Het hele verhaal staat via de link in de bio.</span></p>`;
   }
   await klaar();
 </script>

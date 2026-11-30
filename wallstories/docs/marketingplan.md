@@ -140,24 +140,27 @@ Gebruik geen uitroeptekens of haast, en schrijf nooit "Bestel nu!".
 
 ## 8. Stappenplan
 
-### Fase 0 · Fundament (december 2026 – januari 2027)
+### Fase 0 · Fundament (december 2026)
 
 1. **Accounts vastleggen.** Leg `@wallstories.kids` vast op Instagram, TikTok, Pinterest en Facebook. Gebruik het embleem als profielfoto en de highlight-covers uit `voorbeelden/social/highlights.jpg`.
 2. **Betalen live zetten.** Rabo Smart Pay: de sleutels in Vercel zetten en een testbestelling doen. Daarna de nieuwste versie live zetten.
 3. **Drukwerk proefdrukken.** Laat een proefdruk maken van één verhaalboekje, de brief, het stickervel en de sluitzegels. Vraag offertes op (bijvoorbeeld Probo of een lokale drukker) voor 50 en 250 stuks.
-4. **Content vooruit maken.** Zet 12 posts klaar, zodat het raster vanaf dag één vol en rustig is (zie `voorbeelden/social/profielraster.jpg`). Doe dat ook voor week 0 en week 1.
+4. **Postschema koppelen.** Volg de stappen in `docs/postschema.md`: Instagram-koppeling, sleutels in Vercel en een proef. Het schema start op 31 december.
 5. **Pinterest inrichten.** Maak 10 borden met elk 5 pins, en koppel de site.
 6. **De Verhalenpost opzetten.** Kies een mailtool (bijvoorbeeld MailerLite, gratis tot 1.000 adressen), maak de welkomstreeks en zet een aanmeldvak op de site.
-7. **Eind januari, tijdens de Nationale Voorleesdagen:** het voorleesuurtje in de bibliotheek, als warm-up voor het seizoen.
+7. **Eind januari, tijdens de Nationale Voorleesdagen:** het voorleesuurtje in de bibliotheek, midden in het seizoen.
 8. **Bijspoor: de Kinderraad.** Drie sessies met het ontwerpboek (`docs/kinderraad.md`).
 
-### Fase 1 · Seizoen 1 (februari – april 2027)
+### Fase 1 · Seizoen 1 (1 januari – 21 maart 2027)
+
+Het hele seizoen staat als automatisch postschema klaar (`docs/postschema.md`): elke dag om 19.00 uur plaatst de site zelf de post of story van die dag.
+
 
 1. **Week 0:** de teaser *Er hangt nog één raam leeg*.
 2. **Week 1 tot 11:** het weekritme. Na elke week bekijk je de cijfers (§10) en pas je één ding aan.
 3. **Vanaf week 3:** zet € 5 tot € 10 per dag achter de best opgeslagen carrousel, alleen bij ouders in Nederland.
 
-### Fase 2 · Finale en eerste groei (mei – juni 2027)
+### Fase 2 · Finale en eerste groei (21 maart – 11 april, daarna mei – juni 2027)
 
 1. **De finale.** De kleurplaat *Wat zie jij erachter?* gaat gratis online. Kinderen tekenen het lege raam en ouders delen dat met `#hetlegeraam`. We reposten alleen met toestemming en zonder gezichten van kinderen.
 2. **De raamgalerij.** Een pagina op de site met de ingezonden ramen: het einde van seizoen 1.
@@ -217,7 +220,7 @@ Alle bedragen zijn ramingen. Vraag offertes op voordat je beslist.
 - [ ] Profiel inrichten: embleem, bio, highlights
 - [ ] Proefdruk: verhaalboekje (Brandweerkazerne), brief, stickervel, zegels
 - [ ] Offertes voor drukwerk: 50 en 250 stuks
-- [ ] 12 posts maken met `npm run huisstijl` en inplannen
+- [ ] Postschema koppelen en proef draaien (`docs/postschema.md`)
 - [ ] 10 Pinterest-borden met elk 5 pins
 - [ ] De Verhalenpost: mailtool, welkomstreeks en aanmeldvak
 - [ ] Voorleesuurtje bij de bibliotheek in Kampen aanvragen voor de Nationale Voorleesdagen

@@ -8,5 +8,5 @@ const verhalen = ['rembrandts-atelier', 'luchtballon', 'ruimte', 'brandweer', 'p
 export const korteAdressen: Record<string, string> = {
   ...Object.fromEntries(verhalen.map((s) => [s, `/verhalen/${s}/${QR}`])),
   plakken: `/inspiratie/fotobehang-aanbrengen/${QR}`,
-  raam: `/verhalen/${QR}`,
+  raam: `/downloads/kleurplaat-het-lege-raam.pdf`,
 };

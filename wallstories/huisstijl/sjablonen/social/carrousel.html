@@ -23,6 +23,13 @@
   .d2 dl { margin: 10px 0 0; display: grid; gap: 18px; }
   .d2 dt { font: 700 22px var(--tekstfont); text-transform: uppercase; letter-spacing: 0.12em; color: var(--groen-zacht); }
   .d2 dd { margin: 4px 0 0; font: 600 32px/1.25 var(--tekstfont); color: var(--groen); }
+  .d2 .dieren { position: absolute; inset: 130px 84px 90px; }
+  .d2 .dieren .kop { font-size: 78px; margin: 8px 0 40px; }
+  .d2 .zes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 30px; }
+  .d2 .zes figure { margin: 0; text-align: center; }
+  .d2 .zes img { width: 100%; height: 300px; object-fit: contain; }
+  .d2 .zes figcaption { font: 600 26px var(--tekstfont); color: var(--groen-zacht); }
+  .d2 .zes figcaption b { display: block; font: 700 38px var(--kop); color: var(--groen); }
   /* 3 fragment */
   .d3 .tekst { position: absolute; top: 140px; left: 96px; right: 96px; max-height: 760px; font: 500 38px/1.5 var(--tekstfont); color: var(--tekst); }
   .d3 .tekst p { margin: 0 0 30px; }
@@ -62,17 +69,20 @@
   const nr = v.volgorde;
   const vel = document.getElementById('vel');
   vel.classList.add(`d${dia}`);
-  vel.style.setProperty('--kaart', p.kaartKleur);
+  vel.style.setProperty('--kaart', p?.kaartKleur ?? '#EFE7DA');
+  const bonus = !!v.bonus;
   vel.style.setProperty('--wk', w.kleur);
   const alineas = v.tekst.split(/\n{2,}/).slice(0, 3).join('\n\n');
   const inhoud = {
-    1: `<span class="dia-nr">Verhaal ${nr} van 10</span>
+    1: `<span class="dia-nr">${bonus ? 'Bonusverhaal' : `Verhaal ${nr} van 10`}</span>
         <div class="raamplek">${venster(beeld(w.beeld, 1600), { focus: w.focus })}</div>
         <div class="titel"><h1 class="kop">${h(v.titel)}</h1><p class="meta">Een voorleesverhaal · ${v.leestijd} minuten · ${h(v.leeftijd)}</p></div>
         <span class="swipe">lees mee →</span>`,
-    2: `<img class="held" src="${beeld(p.beeld, 1200)}" alt="">
+    2: p ? `<img class="held" src="${beeld(p.beeld, 1200)}" alt="">
         <div class="info"><span class="eyebrow">De held van dit verhaal</span><h1 class="kop">${h(p.naam)}</h1>
-        <dl>${p.feiten.map(([k, val]) => `<div><dt>${h(k)}</dt><dd>${h(val)}</dd></div>`).join('')}</dl></div>`,
+        <dl>${p.feiten.map(([k, val]) => `<div><dt>${h(k)}</dt><dd>${h(val)}</dd></div>`).join('')}</dl></div>`
+      : `<div class="dieren"><span class="eyebrow">De helden van dit verhaal</span><h1 class="kop">De dierenvriendjes</h1>
+        <div class="zes">${d.dieren.map((x) => `<figure><img src="${beeld(x.beeld, 600)}" alt=""><figcaption><b>${h(x.naam)}</b>${h(x.soort)}</figcaption></figure>`).join('')}</div></div>`,
     3: `<div class="tekst">${md(alineas)}</div>
         <div class="rondje"><img src="${beeld(w.rust, 900)}" alt=""></div>
         <p class="verder">Hoe het afloopt? Lees het hele verhaal op wallstories.nl</p>`,
@@ -83,7 +93,7 @@
           <figure>${venster(beeld(w.beeld, 1000), { focus: w.focus })}<figcaption><b>Avontuur</b>de hele wereld om te zoeken</figcaption></figure>
           <figure>${venster(beeld(w.rust, 1000), { focus: w.focus })}<figcaption><b>Rust</b>de held en het maatje, voor het slapen</figcaption></figure>
         </div>
-        <div class="cta"><span>wallstories.nl · link in bio</span><div class="palet">${d.palet.map((c, i) => `<i class="${i < nr ? '' : 'leeg'}" style="--c:${c.hex}"></i>`).join('')}</div></div>`,
+        <div class="cta"><span>wallstories.nl · link in bio</span>${bonus ? '' : `<div class="palet">${d.palet.map((c, i) => `<i class="${i < nr ? '' : 'leeg'}" style="--c:${c.hex}"></i>`).join('')}</div>`}</div>`,
   }[dia];
   vel.innerHTML = inhoud;
   // fragment: alleen hele alinea's die passen

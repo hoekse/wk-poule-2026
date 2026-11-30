@@ -17,6 +17,8 @@ import sharp from 'sharp';
 import { werelden } from '@/data/werelden';
 import { personages } from '@/data/personages';
 import { dieren } from '@/data/dieren';
+import { writeFile } from 'node:fs/promises';
+import { bouwPlan } from './socialplan';
 
 const require = createRequire(import.meta.url);
 const ROOT = process.cwd();
@@ -61,7 +63,7 @@ async function maakData() {
     personages: personages.map((p) => ({ slug: p.slug, naam: p.naam, rol: p.rol, beroep: p.beroep, zij: p.zij, kaartKleur: p.kaartKleur, kort: p.kort, uitspraak: p.uitspraak, feiten: p.feiten, wereld: p.wereld, beeld: beeldPad(p.beeld), alt: p.alt })),
     dieren: dieren.map((d) => ({ ...d, beeld: beeldPad(d.beeld) })),
     werelden: werelden.map((w) => ({
-      slug: w.slug, naam: w.naam, h1: w.h1, verhaalTitel: w.verhaal, personage: w.personage, kleur: w.kleur, zoeken: w.zoeken, focus: w.focus, intro: w.intro, alt: w.alt,
+      slug: w.slug, naam: w.naam, h1: w.h1, verhaalTitel: w.verhaal, personage: w.personage, kleur: w.kleur, zoeken: w.zoeken, penseel: w.penseel, focus: w.focus, intro: w.intro, alt: w.alt,
       beeld: beeldPad(w.beeld), rust: beeldPad(w.rust), verhaal: verhalen[w.slug],
     })),
   };
@@ -175,7 +177,15 @@ async function main() {
     return;
   }
   const filter = args.find((a) => !a.startsWith('--'));
-  const lijst = opdrachten().filter((x) => !filter || x.naam.includes(filter));
+  let lijst = opdrachten().filter((x) => !filter || x.naam.includes(filter));
+  let plan: ReturnType<typeof bouwPlan> | null = null;
+  if (args.includes('--plan')) {
+    // Postschema: JSON voor de plaatser + beelden die Instagram van de site ophaalt
+    plan = bouwPlan(await maakData());
+    await writeFile(path.join(ROOT, 'src/data/socialplan.json'), `${JSON.stringify({ seizoen: 'Seizoen 1: Het lege raam', items: plan.items }, null, 2)}\n`);
+    console.log(`✓ src/data/socialplan.json (${plan.items.length} items)`);
+    lijst = plan.beelden.filter((x) => !filter || x.bestand.includes(filter)).map((x) => ({ naam: x.bestand, url: x.url, uit: `../public/social/plan/${x.bestand}`, soort: 'jpg' as const, b: x.b, h: x.h, schaal: 1 }));
+  }
   const { chromium } = require('playwright');
   const browser = await chromium.launch();
   let fouten = 0;
@@ -190,6 +200,7 @@ async function main() {
     if (x.soort === 'pdf') await page.pdf({ path: uit, preferCSSPageSize: true, printBackground: true });
     else if (x.transparant) await page.locator('img').first().screenshot({ path: uit, type: 'png', omitBackground: true });
     else await page.screenshot({ path: uit, type: x.soort === 'jpg' ? 'jpeg' : 'png', quality: x.soort === 'jpg' ? 88 : undefined, fullPage: !!x.volledig });
+    if (plan) await writeFile(uit, await sharp(await readFile(uit)).jpeg({ quality: 84, mozjpeg: true }).toBuffer());
     const kb = Math.round((await stat(uit)).size / 1024);
     console.log(`✓ ${x.uit} (${kb} kB)`);
     await page.close();

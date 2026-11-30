@@ -26,15 +26,15 @@
 <script type="module">
   import { data, params, beeld, element, els, h, klaar } from '../sjabloon.js';
   const d = await data();
-  const stap = Math.min(10, Math.max(1, Number(params.get('stap') ?? 4)));
+  const stap = Math.min(10, Math.max(0, Number(params.get('stap') ?? 4)));
   const reeks = d.werelden.filter((w) => w.verhaal?.paletkleur).sort((a, b) => a.verhaal.volgorde - b.verhaal.volgorde);
   const volgende = reeks[stap];
   document.getElementById('vel').innerHTML = `
     <div class="kopblok"><span class="eyebrow">Het palet van Rembrandt · Seizoen 1</span>
-      <h1 class="kop">${stap} van de 10 kleuren</h1></div>
+      <h1 class="kop">${stap === 0 ? 'Nog geen enkele kleur' : stap === 10 ? 'Het palet is vol' : `${stap} van de 10 kleuren`}</h1></div>
     <img class="bella" src="${beeld('personages/bella-ballon.png', 800)}" alt="">
     <div class="putjes">${d.palet.map((c, i) => `<div class="put ${i < stap ? '' : 'leeg'}" style="--c:${c.hex}"><i></i>${i < stap ? h(c.naam) : '?'}</div>`).join('')}</div>
-    <p class="hand">${volgende ? `Volgende week vliegt Bella naar ${h(volgende.naam)}. Welke kleur vindt ze daar?` : 'Het palet is vol. Maar het lege raam is nog leeg…'}</p>`;
+    <p class="hand">${stap === 0 ? `Morgen vliegt Bella naar de eerste wereld: ${h(volgende.naam)}.` : volgende ? `Volgende week vliegt Bella naar ${h(volgende.naam)}. Welke kleur vindt ze daar?` : 'Alle tien kleuren zijn gevonden. Maar het lege raam is nog leeg…'}</p>`;
   await klaar();
 </script>
 </body>

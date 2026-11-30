@@ -110,6 +110,7 @@ npm run huisstijl                    # alles
 npm run huisstijl -- boekje           # alleen wat "boekje" in de naam heeft
 npm run huisstijl -- --serve          # sjablonen bekijken op http://127.0.0.1:4377/huisstijl/sjablonen/...
 npm run huisstijl:qr                  # QR-codes opnieuw maken (Python + segno)
+npm run huisstijl -- --plan           # het Instagram-postschema: src/data/socialplan.json + public/social/plan/ (zie docs/postschema.md)
 ```
 
 De sjablonen lezen helden, werelden, dieren en verhalen uit `src/`. Pas je een verhaal aan in `src/content/verhalen/`, render dan opnieuw: het boekje verandert mee. Met URL-parameters kies je de inhoud, bijvoorbeeld `?wereld=savanne`, `?held=floor-fontein`, `?banen=4` of `?naam=Sam`.

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Seizoen 1: start en finale</title>
+<link rel="stylesheet" href="../basis.css">
+<style>
+  /* Losse momenten van Seizoen 1: morgen (story), teaser, finale, herinnering en afsluiter. Post 1080 × 1350 of story 1080 × 1920. */
+  .vel { position: relative; width: 1080px; height: 1350px; overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 90px 90px 70px; gap: 20px; }
+  .vel.story { height: 1920px; padding-top: 270px; }
+  .eyebrow { font-size: 25px; }
+  .kop { font-size: 88px; }
+  .hand { font-size: 52px; margin: 0; max-width: 860px; }
+  .raamplek { width: 600px; margin-top: 10px; }
+  .story .raamplek { width: 760px; }
+  .klein { font: 600 30px/1.35 var(--tekstfont); color: var(--groen-zacht); margin: 0; max-width: 820px; }
+  .teken { position: relative; }
+  .teken .kind { position: absolute; inset: 12.5% 17.5% 15.5% 16.5%; border-radius: 50% 50% 0 0 / 39.8% 39.8% 0 0; overflow: hidden; display: grid; place-items: center; }
+  .teken .kind img { width: 70%; mix-blend-mode: multiply; opacity: 0.9; }
+  .ramen { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; width: 100%; margin-top: 16px; }
+  .el.ster { width: 110px; top: 90px; right: 80px; rotate: 12deg; }
+  .el.maan { width: 110px; top: 96px; left: 80px; }
+  .el.pootjes { width: 140px; bottom: 60px; right: 70px; rotate: 20deg; }
+</style>
+</head>
+<body>
+<main class="vel papier" id="vel"></main>
+<script type="module">
+  import { data, params, wereldVan, beeld, element, els, venster, logo, h, klaar } from '../sjabloon.js';
+  const d = await data();
+  const soort = params.get('soort') ?? 'teaser';
+  const vel = document.getElementById('vel');
+  if (params.get('formaat') === 'story') vel.classList.add('story');
+  const deco = `<img class="el maan" src="${element(els.maan)}" alt=""><img class="el ster" src="${element(els.ster)}" alt="">`;
+  const leeg = `<div class="raamplek">${venster('', { leeg: true })}</div>`;
+  const inhoud = {
+    morgen: `${deco}<span class="eyebrow">Wallstories Kids</span><h1 class="kop">Morgen gaat er een raam open</h1>${leeg}<p class="hand">Elke avond om zeven uur vertelt Rembrandt wat hij vannacht zag.</p>`,
+    teaser: `${deco}<span class="eyebrow">Seizoen 1 · Het lege raam</span><h1 class="kop">Er hangt nog één raam leeg</h1>${leeg}<p class="hand">Hoe vaak ik ook schilder, de verf blijft er niet op zitten.</p><p class="klein">Vanaf maandag: elke week een held, een verhaal en een kleur.</p>`,
+    finale: `${deco}<span class="eyebrow">Finale · Seizoen 1</span><h1 class="kop">Teken het lege raam</h1><div class="raamplek teken">${venster('', { leeg: true })}<div class="kind"><img src="${element(els.penseel)}" alt=""></div></div><p class="hand">Alleen jij kunt het schilderen.</p><p class="klein">Deel je tekening met #hetlegeraam · tot en met zondag 11 april</p>`,
+    herinnering: `${deco}<span class="eyebrow">Finale · Seizoen 1</span><h1 class="kop">${h(params.get('kop') ?? 'Wat zie jij erachter?')}</h1>${leeg}<p class="klein">${h(params.get('tekst') ?? 'Teken het lege raam en deel het met #hetlegeraam.')}</p>`,
+    afsluiter: `<span class="eyebrow">Einde van Seizoen 1</span><h1 class="kop">Dank je wel, raamschilders</h1>
+      <div class="ramen">${d.werelden.filter((w) => w.verhaal && !w.verhaal.bonus).slice(0, 10).map((w) => venster(beeld(w.rust, 500), { focus: w.focus })).join('')}</div>
+      <p class="hand" style="margin-top:20px">Het lege raam is niet leeg meer. Het zit vol met jullie werelden.</p><p class="klein">Seizoen 2 komt eraan.</p><img src="${logo('embleem')}" alt="" style="width:90px; margin-top:auto">`,
+  }[soort];
+  vel.innerHTML = inhoud + (soort === 'afsluiter' ? '' : `<img class="el pootjes" src="${element(els.pootjes)}" alt="">`);
+  await klaar();
+</script>
+</body>
+</html>
