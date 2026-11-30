@@ -21,6 +21,15 @@ import rBouwplaats from '@/assets/werelden/bouwplaats-rust.jpg';
 import rOnderwater from '@/assets/werelden/onderwater-rust.jpg';
 import rSavanne from '@/assets/werelden/savanne-rust.jpg';
 import rDino from '@/assets/werelden/dino-rust.jpg';
+import dierenparade from '@/assets/werelden/dierenparade.jpg';
+import rDierenparade from '@/assets/werelden/dierenparade-rust.jpg';
+import dPenseel from '@/assets/dieren/penseel.png';
+import dSpetter from '@/assets/dieren/spetter.png';
+import dSnuf from '@/assets/dieren/snuf.png';
+import dTembo from '@/assets/dieren/tembo.png';
+import dPip from '@/assets/dieren/pip.png';
+import dWalter from '@/assets/dieren/walter.png';
+import dVriendjes from '@/assets/dieren/dierenvriendjes.png';
 import pRembrandt from '@/assets/personages/rembrandt.png';
 import pBella from '@/assets/personages/bella-ballon.png';
 import pKees from '@/assets/personages/kees-komeet.png';
@@ -55,6 +64,15 @@ export const beelden = {
   'onderwater-rust': rOnderwater,
   'savanne-rust': rSavanne,
   'dino-rust': rDino,
+  dierenparade,
+  'dierenparade-rust': rDierenparade,
+  'dier-penseel': dPenseel,
+  'dier-spetter': dSpetter,
+  'dier-snuf': dSnuf,
+  'dier-tembo': dTembo,
+  'dier-pip': dPip,
+  'dier-walter': dWalter,
+  dierenvriendjes: dVriendjes,
   'personage-rembrandt-2-0': pRembrandt,
   'personage-bella-ballon': pBella,
   'personage-kees-komeet': pKees,

@@ -1,0 +1,122 @@
+---
+/** Landingspagina Dierenbehang: de dierenvriendjes van de helden, de Dierenparade en alle werelden vol dieren. */
+import { Image } from 'astro:assets';
+import Basis from '@/layouts/Basis.astro';
+import Kruimelpad from '@/components/Kruimelpad.astro';
+import ProductKaart from '@/components/ProductKaart.astro';
+import WereldTegel from '@/components/WereldTegel.astro';
+import Icon from '@/components/Icon.astro';
+import { dieren } from '@/data/dieren';
+import { wereldBySlug } from '@/data/werelden';
+import { personageBySlug } from '@/data/personages';
+import { producten } from '@/data/producten';
+import { beelden } from '@/lib/beelden';
+import { kruimelpad, absoluut } from '@/lib/schema';
+
+const parade = wereldBySlug('dierenparade')!;
+const items = producten.filter((p) => p.wereld === 'dierenparade');
+const dierWerelden = ['savanne', 'onderwater', 'dino', 'luchtballon', 'brandweer', 'politie'].map((s) => wereldBySlug(s)!);
+const kruimels = [{ naam: 'Home', url: '/' }, { naam: 'Dierenbehang', url: '/dierenbehang/' }];
+const vragen = [
+  { v: 'Welk dierenbehang past in een babykamer?', a: 'Kies de Rust-uitvoering van de Dierenparade: de dierenvriendjes slapen samen onder de maan, met veel lucht en zachte kleuren. Ook de Rust-versies van Onderwater en Savanne zijn geschikt voor een babykamer.' },
+  { v: 'Kan ik de naam van mijn kind op het dierenbehang zetten?', a: 'Ja. In de Dierenparade hangt tussen de bomen een leeg vlaggetje voor de naam van je kind. Je vult de naam in bij het bestellen en krijgt binnen 1 werkdag een digitale proef.' },
+  { v: 'Is het behang veilig voor de kinderkamer?', a: 'Ons fotobehang is pvc-vrij en brandvertragend. Vlies wordt geleverd in banen van 53 cm, textiel naadloos tot 290 cm hoog. Beide zijn droog af te halen als de kamer later een nieuw verhaal krijgt.' },
+];
+const ld = [
+  kruimelpad(Astro.site, kruimels),
+  { '@type': 'CollectionPage', name: 'Dierenbehang voor de kinderkamer', url: absoluut(Astro.site, '/dierenbehang/'),
+    mainEntity: { '@type': 'ItemList', itemListElement: [...items, ...dierWerelden.map((w) => ({ naam: w.naam, url: `/werelden/${w.slug}/` }))].map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: absoluut(Astro.site, x.url), name: x.naam })) } },
+  { '@type': 'FAQPage', mainEntity: vragen.map((q) => ({ '@type': 'Question', name: q.v, acceptedAnswer: { '@type': 'Answer', text: q.a } })) },
+];
+---
+<Basis titel="Dierenbehang kinderkamer – de dierenvriendjes" beschrijving="Dierenbehang voor de kinderkamer en babykamer: een kat, dalmatiër, puppy, babyolifant, babydino en walvis in getekende werelden. Fotobehang op maat, ook met naam." ogBeeld={beelden.dierenparade} ogAlt={parade.alt} jsonLd={ld}>
+  <Kruimelpad items={kruimels} />
+
+  <section class="container kop">
+    <div>
+      <span class="eyebrow">Dierenbehang</span>
+      <h1>Dierenbehang voor de kinderkamer</h1>
+      <p class="lead">Bij elke held van Wallstories hoort een dierenvriendje. In de Dierenparade komen ze allemaal samen: Penseel loopt voorop, Tembo draagt een mand vol bloemen en Walter zwemt mee door de wolken.</p>
+      <div class="knoppen">
+        <a href="/fotobehang-kinderkamer/dierenparade/" class="knop">Ontwerp jouw muur <Icon naam="pijl" class="pijl" /></a>
+        <a href="#vriendjes" class="knop knop--rand">Maak kennis met de dieren</a>
+      </div>
+    </div>
+    <div class="media kop-beeld"><Image src={beelden.dierenparade} alt={parade.alt} widths={[640, 960, 1400, 2000]} sizes="(max-width: 960px) 92vw, 720px" loading="eager" fetchpriority="high" /></div>
+  </section>
+
+  <section class="container sectie--krap" id="vriendjes" aria-labelledby="vriendjes-titel">
+    <div class="sectie-kop"><div><span class="eyebrow">De dierenvriendjes</span><h2 id="vriendjes-titel">Elk dier hoort bij een held</h2></div></div>
+    <ul class="vriendjes">
+      {dieren.map((d) => {
+        const held = personageBySlug(d.personage)!;
+        const wereld = wereldBySlug(d.wereld)!;
+        return (
+          <li class="vriend" style={`--kaart:${held.kaartKleur}`}>
+            <Image src={beelden[d.beeld]} alt={d.alt} widths={[200, 320, 480]} sizes="(max-width: 640px) 40vw, 180px" loading="lazy" />
+            <div>
+              <h3>{d.naam}</h3>
+              <p class="soort">{d.soort} · maatje van <a href={`/personages/${held.slug}/`}>{held.naam}</a></p>
+              <p class="klein">{d.tekst}</p>
+              <a href={`/werelden/${wereld.slug}/`} class="link-pijl">Wereld: {wereld.naam} <Icon naam="pijl" /></a>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <section class="container sectie--krap" aria-labelledby="uitv-titel">
+    <div class="sectie-kop"><div><span class="eyebrow">Eén wereld, twee uitvoeringen</span><h2 id="uitv-titel">Slapen of spelen?</h2></div></div>
+    <div class="uitvoeringen">
+      <figure class="uitv">
+        <div class="media"><Image src={beelden['dierenparade-rust']} alt="Rust-uitvoering van de Dierenparade: de dierenvriendjes slapen samen tegen de babyolifant aan, onder een maan en een walvis op een wolk" widths={[480, 800, 1200]} sizes="(max-width: 760px) 92vw, 600px" loading="lazy" /></div>
+        <figcaption><b>Rust</b> · de vriendjes slapen samen onder de maan. Voor een babykamer (0–3 jaar).</figcaption>
+      </figure>
+      <figure class="uitv">
+        <div class="media"><Image src={beelden.dierenparade} alt={parade.alt} widths={[480, 800, 1200]} sizes="(max-width: 760px) 92vw, 600px" loading="lazy" /></div>
+        <figcaption><b>Avontuur</b> · de hele parade, met eendjes, een egel en konijntjes om te zoeken (3–10 jaar).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="container sectie--krap" aria-labelledby="producten-titel">
+    <div class="sectie-kop"><h2 id="producten-titel">De Dierenparade in jouw kamer</h2></div>
+    <div class="grid producten">{items.map((x) => <ProductKaart product={x} />)}</div>
+  </section>
+
+  <section class="container sectie--krap" aria-labelledby="werelden-titel">
+    <div class="sectie-kop"><div><span class="eyebrow">Meer dieren</span><h2 id="werelden-titel">Werelden vol dieren</h2></div><a href="/werelden/" class="link-pijl">Alle werelden <Icon naam="pijl" /></a></div>
+    <ul class="werelden">{dierWerelden.map((w) => <li><WereldTegel wereld={w} sizes="(max-width: 640px) 45vw, 190px" /></li>)}</ul>
+  </section>
+
+  <section class="container sectie--krap proza vragen" aria-labelledby="vragen-titel">
+    <h2 id="vragen-titel">Veelgestelde vragen over dierenbehang</h2>
+    {vragen.map((q) => <details><summary>{q.v}</summary><p>{q.a}</p></details>)}
+  </section>
+</Basis>
+<style>
+  .kop { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(24px, 4vw, 56px); align-items: center; padding-top: 12px; }
+  .kop h1 { font-size: clamp(2.3rem, 1.6rem + 2.6vw, 4rem); }
+  .kop-beeld { aspect-ratio: 16 / 10; box-shadow: var(--schaduw-l); }
+  .knoppen { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  .vriendjes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .vriend { display: grid; grid-template-columns: 38% 1fr; gap: 12px; align-items: center; padding: 16px 20px 16px 10px; border-radius: var(--r-lg); background: var(--kaart); }
+  .vriend :global(img) { width: 100%; height: auto; max-height: 170px; object-fit: contain; }
+  .vriend h3 { margin: 0; font-size: 1.35rem; }
+  .soort { margin: 0 0 6px; font-weight: 700; color: var(--groen); font-size: 0.9rem; }
+  .soort a { color: inherit; }
+  .uitvoeringen { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 3vw, 32px); }
+  .uitv { margin: 0; }
+  .uitv .media { aspect-ratio: 16 / 9; }
+  .uitv figcaption { margin-top: 10px; }
+  .uitv figcaption b { font-family: var(--font-kop); color: var(--groen); font-size: 1.1rem; }
+  .producten { grid-template-columns: repeat(4, 1fr); }
+  .werelden { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  .vragen { max-width: 760px; }
+  .vragen details { border-bottom: 1px solid var(--rand); padding: 12px 0; }
+  .vragen summary { font-weight: 700; color: var(--groen); cursor: pointer; }
+  @media (max-width: 1023px) { .vriendjes { grid-template-columns: 1fr 1fr; } .producten { grid-template-columns: 1fr 1fr; } .werelden { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 760px) { .kop, .uitvoeringen { grid-template-columns: 1fr; } .vriendjes { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .producten, .werelden { grid-template-columns: 1fr 1fr; } }
+</style>

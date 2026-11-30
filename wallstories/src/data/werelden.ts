@@ -23,7 +23,7 @@ export type Wereld = {
   alt: string;
 };
 
-/** Tien werelden, tien helden. De volgorde is die van de voorleesverhalen (Het lege raam). */
+/** Tien werelden met elk een held (volgorde van de voorleesverhalen, Het lege raam), plus de Dierenparade als verzamelwereld van de dierenvriendjes. */
 export const werelden: Wereld[] = [
   {
     slug: 'rembrandts-atelier',
@@ -234,6 +234,27 @@ export const werelden: Wereld[] = [
     ],
     zoekwoorden: ['dinosaurus behang', 'dino fotobehang', 'dino kinderkamer'],
     alt: 'Illustratie van dino-ontdekker Lotte Lavasteen met vergrootglas bij een uitkomend dinosaurusei, met de vriendelijke T-rex Rex, babydino’s en een stenen boog met een luchtballon',
+  },
+  {
+    // Verzamelwereld: geen eigen held. Penseel, die als enige door alle werelden kan lopen, haalt de dierenvriendjes bij elkaar.
+    slug: 'dierenparade',
+    naam: 'Dierenparade',
+    verhaal: 'Penseel en de dierenparade',
+    beeld: 'dierenparade',
+    rust: 'dierenparade-rust',
+    zoeken: ['kater Penseel met zijn kwastje', 'Spetter de dalmatiër', 'puppy Snuf', 'Tembo met zijn bloemenmand', 'babydino Pip', 'walvis Walter in de wolken', 'de eendjes in de vijver', 'de egel', 'de konijntjes', 'de molen'],
+    focus: '50% 50%',
+    kleur: '#8DB394',
+    seoTitel: 'Dieren fotobehang kinderkamer – dierenparade',
+    metaBeschrijving: 'Dieren fotobehang voor de kinderkamer: kater Penseel leidt de dierenparade met een dalmatiër, puppy, babyolifant, babydino en walvis. Op maat, ook met naam.',
+    h1: 'De dierenparade: dieren fotobehang voor de kinderkamer',
+    intro: 'Penseel loopt voorop, met zijn kwastje als vlag. Achter hem stappen Spetter en Snuf, en babyolifant Tembo draagt een mand vol bloemen met Pip op zijn kop. Walter de walvis zwemt mee door de wolken.',
+    alineas: [
+      'In deze wereld komen de dierenvriendjes van alle helden samen. Penseel is de enige die door alle werelden kan lopen, dus hij haalt ze bij elkaar voor een parade over de Hollandse heuvels.',
+      'Aan het lege vlaggetje tussen de bomen hangt de naam van je kind. In de Rust-uitvoering slapen de vriendjes samen onder de maan: ideaal voor een babykamer.',
+    ],
+    zoekwoorden: ['dieren fotobehang', 'dierenbehang kinderkamer', 'dieren behang babykamer'],
+    alt: 'Getekende illustratie van een dierenparade over Hollandse heuvels: een rode kat met een kwastje, een dalmatiër, een puppy en een babyolifant met een babydino, onder een vliegende walvis en een leeg vlaggetje',
   },
 ];
 

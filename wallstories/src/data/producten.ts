@@ -108,6 +108,14 @@ export const producten: Product[] = [
     alt: `Muursticker van ${c.alt.charAt(0).toLowerCase()}${c.alt.slice(1)}`,
   })),
   p({
+    slug: 'dierenvriendjes', categorie: 'muurstickers', type: 'muursticker',
+    naam: 'Muurstickers Dierenvriendjes', ondertitel: 'Penseel, Spetter, Snuf, Tembo, Pip en Walter', wereld: 'dierenparade', beeld: 'dierenvriendjes',
+    vanafCent: vanafCent.muursticker, maatwerk: false, personaliseerbaar: false,
+    seoTitel: 'Muurstickers dieren kinderkamer – dierenvriendjes',
+    metaBeschrijving: 'Muurstickers met de zes dierenvriendjes van Wallstories: een kat, dalmatiër, puppy, babyolifant, babydino en walvis. Verwijderbaar, set S of L.',
+    alt: 'Muurstickers van zes getekende dieren: een rode kat met kwastje, een dalmatiër, een bruine puppy, een babyolifant, een babydino en een walvis',
+  }),
+  p({
     slug: 'naamsticker', categorie: 'muurstickers', type: 'naamsticker',
     naam: 'Naamsticker', ondertitel: 'De naam van je kind op de muur', beeld: 'babykamer-walvis',
     vanafCent: vanafCent.naamsticker, maatwerk: true, personaliseerbaar: true,

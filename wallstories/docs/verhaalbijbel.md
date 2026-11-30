@@ -87,6 +87,17 @@ Het logo van Wallstories is het eerste raam dat Rembrandt 2.0 ooit schilderde: e
 
 **Penseel** de kater verstopt zich in elke wereld. Hij is het zoekplaatje van de reeks.
 
+### De dierenvriendjes en de Dierenparade
+
+Bij zes helden hoort een vast dierenvriendje: **Penseel** (Rembrandt 2.0), **Spetter** (Floor), **Snuf** (Noor), **Tembo** (Ravi), **Pip** (Lotte) en **Walter** (Daan). Ze hebben elk een vast ontwerp in `src/assets/dieren/`.
+
+**De Dierenparade** is de enige verzamelwereld en heeft geen eigen held. Penseel kan als enige door alle werelden lopen, dus hij haalt de vriendjes bij elkaar voor een parade over de Hollandse heuvels. Er hangt een leeg vlaggetje voor de naam van het kind.
+- De Rust-uitvoering heet *Dieren slapen*: de vriendjes slapen samen onder de maan.
+- De Dierenparade hoort niet bij de reeks *Het lege raam* en heeft geen eigen kleur van het palet.
+- Op de site staat ze op de landingspagina `/dierenbehang/`, samen met alle werelden vol dieren.
+
+**Nieuwe dieren** komen er alleen bij als ze bij een held horen. Losse trenddieren zonder held of verhaal doen we niet.
+
 ## 6. Het grote verhaal: *Het lege raam*
 
 Rembrandt 2.0 heeft tien werelden geschilderd, en in elke wereld woont een held. In zijn atelier hangt nog één leeg raam. Hoe vaak hij ook schildert, de verf blijft er niet op zitten.
