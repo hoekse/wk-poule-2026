@@ -4,11 +4,12 @@ import Basis from '@/layouts/Basis.astro';
 import Kruimelpad from '@/components/Kruimelpad.astro';
 import Palet from '@/components/Palet.astro';
 import Icon from '@/components/Icon.astro';
-import { alleVerhalen, paletKleuren } from '@/lib/verhalen';
+import { reeksVerhalen, bonusVerhalen, paletKleuren } from '@/lib/verhalen';
 import { wereldBySlug } from '@/data/werelden';
 import { beelden } from '@/lib/beelden';
 import { kruimelpad, absoluut } from '@/lib/schema';
-const verhalen = await alleVerhalen();
+const verhalen = await reeksVerhalen();
+const bonus = await bonusVerhalen();
 const kruimels = [{ naam: 'Home', url: '/' }, { naam: 'Verhalen', url: '/verhalen/' }];
 const ld = [kruimelpad(Astro.site, kruimels), { '@type': 'CollectionPage', name: 'Voorleesverhalen van Wallstories Kids', url: absoluut(Astro.site, '/verhalen/'),
   mainEntity: { '@type': 'ItemList', itemListElement: verhalen.map((v, i) => ({ '@type': 'ListItem', position: i + 1, url: absoluut(Astro.site, `/verhalen/${v.data.wereld}/`), name: v.data.titel })) } }];
@@ -43,6 +44,21 @@ const ld = [kruimelpad(Astro.site, kruimels), { '@type': 'CollectionPage', name:
         );
       })}
     </ol>
+    {bonus.map((v) => {
+      const w = wereldBySlug(v.data.wereld)!;
+      return (
+        <a href={`/verhalen/${v.data.wereld}/`} class="kaart bonus">
+          <div class="media media--zoom"><Image src={beelden[w.beeld]} alt={w.alt} widths={[400, 640, 900]} sizes="(max-width: 760px) 92vw, 420px" loading="lazy" /></div>
+          <div>
+            <span class="eyebrow">Bonusverhaal</span>
+            <h2>{v.data.titel}</h2>
+            <p class="zacht klein">{w.naam} · {v.data.leestijd} minuten · {v.data.leeftijd}</p>
+            <p>{v.data.beschrijving}</p>
+            <p class="refrein">{v.data.herhaalzin}</p>
+          </div>
+        </a>
+      );
+    })}
     <aside class="kaart zevende">
       <h2 class="h-klein">En het lege raam?</h2>
       <p>Dat kan alleen geschilderd worden door het kind dat ervoor slaapt. Wil je jullie eigen wereld op de muur? <a href="/op-maat/">Ontwerp jullie eigen raam op maat</a>.</p>
@@ -60,6 +76,10 @@ const ld = [kruimelpad(Astro.site, kruimels), { '@type': 'CollectionPage', name:
   .verhaal h2 { font-size: 1.3rem; margin: 2px 0 2px; }
   .verhaal p { margin: 0; }
   .refrein { margin-top: 6px !important; font-style: italic; color: var(--groen); font-weight: 600; font-size: 0.92rem; }
+  .bonus { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: 28px; align-items: center; padding: 20px; text-decoration: none; color: inherit; }
+  .bonus .media { aspect-ratio: 16 / 10; }
+  .bonus h2 { font-size: 1.5rem; margin: 2px 0 4px; }
+  @media (max-width: 760px) { .bonus { grid-template-columns: 1fr; } }
   .zevende { margin-top: 48px; padding: 28px; max-width: 640px; }
   .zevende a { color: var(--groen); font-weight: 700; }
   .h-klein { font-size: 1.35rem; }

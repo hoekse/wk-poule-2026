@@ -39,12 +39,14 @@ const verhalen = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/verhalen' }),
   schema: z.object({
     titel: z.string().max(70),
-    wereld: z.enum(['rembrandts-atelier', 'luchtballon', 'ruimte', 'brandweer', 'politie', 'racebaan', 'bouwplaats', 'onderwater', 'savanne', 'dino']),
+    wereld: z.enum(['rembrandts-atelier', 'luchtballon', 'ruimte', 'brandweer', 'politie', 'racebaan', 'bouwplaats', 'onderwater', 'savanne', 'dino', 'dierenparade']),
+    /** Bonusverhaal: staat buiten de reeks Het lege raam (geen paletkleur, geen deelnummer). */
+    bonus: z.boolean().default(false),
     volgorde: z.number().int(),
     beschrijving: z.string().min(110).max(160),
     personages: z.array(z.string()),
     herhaalzin: z.string(),
-    paletkleur: z.string(),
+    paletkleur: z.string().optional(),
     leeftijd: z.string(),
     leestijd: z.number().int(),
   }),

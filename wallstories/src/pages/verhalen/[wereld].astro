@@ -6,19 +6,23 @@ import Kruimelpad from '@/components/Kruimelpad.astro';
 import ProductKaart from '@/components/ProductKaart.astro';
 import Palet from '@/components/Palet.astro';
 import Icon from '@/components/Icon.astro';
-import { alleVerhalen } from '@/lib/verhalen';
+import { alleVerhalen, reeksVerhalen } from '@/lib/verhalen';
 import { wereldBySlug } from '@/data/werelden';
 import { productenInWereld } from '@/data/producten';
 import { beelden } from '@/lib/beelden';
 import { merk } from '@/config';
 import { kruimelpad, absoluut } from '@/lib/schema';
 export async function getStaticPaths() {
-  const lijst = await alleVerhalen();
-  return lijst.map((verhaal, i) => ({ params: { wereld: verhaal.data.wereld }, props: { verhaal, vorige: lijst[i - 1], volgende: lijst[i + 1] } }));
+  const reeks = await reeksVerhalen();
+  return (await alleVerhalen()).map((verhaal) => {
+    const i = reeks.indexOf(verhaal);
+    // Bonusverhalen bladeren niet mee in de reeks; ze verwijzen terug naar het begin ervan.
+    return { params: { wereld: verhaal.data.wereld }, props: { verhaal, vorige: i > 0 ? reeks[i - 1] : undefined, volgende: i >= 0 ? reeks[i + 1] : reeks[0] } };
+  });
 }
 const { verhaal, vorige, volgende } = Astro.props as { verhaal: CollectionEntry<'verhalen'>; vorige?: CollectionEntry<'verhalen'>; volgende?: CollectionEntry<'verhalen'> };
 const { Content } = await render(verhaal);
-const totaal = (await alleVerhalen()).length;
+const totaal = (await reeksVerhalen()).length;
 const d = verhaal.data;
 const w = wereldBySlug(d.wereld)!;
 const url = `/verhalen/${d.wereld}/`;
@@ -28,7 +32,7 @@ const ld = [kruimelpad(Astro.site, kruimels), {
   '@type': 'ShortStory', name: d.titel, description: d.beschrijving, inLanguage: 'nl-NL', url: absoluut(Astro.site, url),
   author: { '@type': 'Organization', name: merk.naam }, publisher: { '@id': absoluut(Astro.site, '/#organisatie') },
   audience: { '@type': 'PeopleAudience', suggestedMinAge: 3, suggestedMaxAge: 7 }, timeRequired: `PT${d.leestijd}M`,
-  isPartOf: { '@type': 'CreativeWorkSeries', name: 'Het lege raam' }, position: d.volgorde, character: d.personages.map((n) => ({ '@type': 'Person', name: n })),
+  ...(d.bonus ? {} : { isPartOf: { '@type': 'CreativeWorkSeries', name: 'Het lege raam' }, position: d.volgorde }), character: d.personages.map((n) => ({ '@type': 'Person', name: n })),
 }];
 ---
 <Basis titel={`${d.titel} – voorleesverhaal`} beschrijving={d.beschrijving} ogBeeld={beelden[w.beeld]} ogAlt={w.alt} type="article" jsonLd={ld}>
@@ -37,7 +41,7 @@ const ld = [kruimelpad(Astro.site, kruimels), {
     <header class="container held">
       <div class="media beeld"><Image src={beelden[w.beeld]} alt={w.alt} widths={[640, 1000, 1400, 2000]} sizes="(max-width: 1100px) 92vw, 1040px" loading="eager" fetchpriority="high" /></div>
       <div class="kop">
-        <span class="eyebrow">Het lege raam · deel {d.volgorde} van {totaal} · {w.naam}</span>
+        <span class="eyebrow">{d.bonus ? `Bonusverhaal · ${w.naam}` : `Het lege raam · deel ${d.volgorde} van ${totaal} · ${w.naam}`}</span>
         <h1>{d.titel}</h1>
         <p class="meta">{d.leestijd} minuten voorlezen · {d.leeftijd} · met {d.personages.join(', ').replace(/, ([^,]*)$/, ' en $1')}</p>
       </div>
@@ -45,11 +49,13 @@ const ld = [kruimelpad(Astro.site, kruimels), {
     <div class="container verhaal-grid">
       <div class="voorlees"><Content /></div>
       <aside class="zij">
-        <div class="kaart zij-kaart">
-          <p class="zij-titel">Het palet van Rembrandt</p>
-          <Palet tot={d.volgorde} />
-          <p class="klein zacht">Gevonden in dit verhaal: <b>{d.paletkleur}</b> ({d.volgorde} van {totaal}).</p>
-        </div>
+        {!d.bonus && (
+          <div class="kaart zij-kaart">
+            <p class="zij-titel">Het palet van Rembrandt</p>
+            <Palet tot={d.volgorde} />
+            <p class="klein zacht">Gevonden in dit verhaal: <b>{d.paletkleur}</b> ({d.volgorde} van {totaal}).</p>
+          </div>
+        )}
         <div class="kaart zij-kaart">
           <p class="zij-titel">Zeg het samen</p>
           <p class="refrein">{d.herhaalzin}</p>
@@ -60,7 +66,7 @@ const ld = [kruimelpad(Astro.site, kruimels), {
   </article>
   <nav class="container blader" aria-label="Andere verhalen">
     {vorige ? <a href={`/verhalen/${vorige.data.wereld}/`} class="knop knop--rand"><Icon naam="pijl-links" /> {vorige.data.titel}</a> : <span />}
-    {volgende ? <a href={`/verhalen/${volgende.data.wereld}/`} class="knop">Volgend verhaal: {volgende.data.titel} <Icon naam="pijl" class="pijl" /></a> : <a href="/op-maat/" class="knop">Schilder je eigen raam <Icon naam="pijl" class="pijl" /></a>}
+    {volgende ? <a href={`/verhalen/${volgende.data.wereld}/`} class="knop">{d.bonus ? 'Begin de reeks' : 'Volgend verhaal'}: {volgende.data.titel} <Icon naam="pijl" class="pijl" /></a> : <a href="/op-maat/" class="knop">Schilder je eigen raam <Icon naam="pijl" class="pijl" /></a>}
   </nav>
   <section class="container sectie--krap">
     <div class="sectie-kop"><h2>Dit verhaal op jullie muur</h2><a href={`/werelden/${w.slug}/`} class="link-pijl">Alles uit {w.naam} <Icon naam="pijl" /></a></div>

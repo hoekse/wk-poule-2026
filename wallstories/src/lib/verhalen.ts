@@ -6,3 +6,11 @@ export const paletKleuren: Record<string, string> = {
 export async function alleVerhalen() {
   return (await getCollection('verhalen')).sort((a, b) => a.data.volgorde - b.data.volgorde);
 }
+/** Alleen de reeks Het lege raam (zonder bonusverhalen). */
+export async function reeksVerhalen() {
+  return (await alleVerhalen()).filter((v) => !v.data.bonus);
+}
+/** Bonusverhalen buiten de reeks, zoals Penseel en de dierenparade. */
+export async function bonusVerhalen() {
+  return (await alleVerhalen()).filter((v) => v.data.bonus);
+}
