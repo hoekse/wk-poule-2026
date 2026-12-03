@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Instagram: profielfoto en highlight-covers</title>
+<link rel="stylesheet" href="../basis.css">
+<style>
+  /* Profielfoto (1080 × 1080, Instagram toont een cirkel) en highlight-covers (1080 × 1920, Instagram toont het midden als cirkel). */
+  .vel { position: relative; width: 1080px; height: 1080px; overflow: hidden; display: grid; place-items: center; }
+  .vel.hoog { height: 1920px; }
+  .foto img { width: 560px; margin-top: 30px; }
+  .cover { background-color: var(--bg); background-blend-mode: multiply; }
+  .cover .rond { width: 760px; height: 760px; border-radius: 50%; display: grid; place-items: center; }
+  .cover .rond img { width: 62%; mix-blend-mode: multiply; }
+</style>
+</head>
+<body>
+<main class="vel papier" id="vel"></main>
+<script type="module">
+  import { params, element, els, logo, klaar } from '../sjabloon.js';
+  const vel = document.getElementById('vel');
+  const soort = params.get('soort') ?? 'foto';
+  const covers = { verhalen: [els.maan, '#F3E3C2'], helden: [els.penseel, '#E7DCCB'], werelden: [els.raam, '#E4EEE7'], 'vind-penseel': [els.pootjes, '#F4E1DC'], 'jouw-muur': [els.ster, '#E1EDF5'] };
+  if (soort === 'foto') {
+    vel.classList.add('foto');
+    vel.innerHTML = `<img src="${logo('embleem')}" alt="">`;
+  } else {
+    const [el, kleur] = covers[soort];
+    vel.classList.add('hoog', 'cover');
+    vel.style.setProperty('--bg', kleur);
+    vel.innerHTML = `<div class="rond"><img src="${element(el)}" alt=""></div>`;
+  }
+  await klaar();
+</script>
+</body>
+</html>

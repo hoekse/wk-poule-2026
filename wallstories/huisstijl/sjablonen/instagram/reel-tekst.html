@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Reel-tekstlagen</title>
+<link rel="stylesheet" href="../basis.css">
+<style>
+  /* Transparante tekstlagen voor de Vind Penseel-reels (1080 × 1920). huisstijl/bron/reels.py legt ze over het bewegende beeld.
+     Tekst blijft tussen y 220 en 1500: daaronder en rechts zitten de knoppen van Instagram. */
+  html, body { background: transparent; }
+  .vel { position: relative; width: 1080px; height: 1920px; }
+  .band { position: absolute; left: 70px; right: 70px; top: 230px; padding: 34px 44px 38px; border-radius: 34px; text-align: center; box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.35); }
+  .eyebrow { font-size: 26px; }
+  .kop { font-size: 84px; margin-top: 6px; }
+  .hand { font-size: 52px; margin: 8px 0 0; }
+  .midden { top: 760px; }
+  .eind { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 26px; padding: 0 90px 200px; }
+  .eind img.logo { width: 620px; }
+  .eind .hand { font-size: 60px; }
+  .eind .klein { font: 700 34px var(--tekstfont); color: var(--groen-zacht); margin: 0; }
+</style>
+</head>
+<body>
+<main class="vel" id="vel"></main>
+<script type="module">
+  import { data, params, wereldVan, logo, h, klaar } from '../sjabloon.js';
+  const d = await data();
+  const w = wereldVan(d, params.get('wereld') ?? 'brandweer');
+  const soort = params.get('soort') ?? 'kop';
+  const vel = document.getElementById('vel');
+  if (soort === 'eind') vel.classList.add('papier');
+  vel.innerHTML = {
+    kop: `<div class="band papier"><span class="eyebrow">Vind Penseel · ${h(w.naam)}</span><h1 class="kop">Zie jij de kater?</h1></div>`,
+    zoek: `<div class="band papier"><h1 class="kop">Gevonden?</h1><p class="hand">Kijk nog één keer goed…</p></div>`,
+    antwoord: `<div class="band papier"><h1 class="kop">Daar is hij!</h1><p class="hand">Hij zat ${h(w.penseel?.waar ?? 'ergens verstopt')}.</p></div>`,
+    eind: `<div class="eind"><img class="logo" src="${logo('gestapeld')}" alt=""><p class="hand">Elke week een nieuwe wereld om in te zoeken</p><p class="klein">wallstories.nl</p></div>`,
+  }[soort];
+  await klaar();
+</script>
+</body>
+</html>

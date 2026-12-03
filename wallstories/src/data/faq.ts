@@ -1,3 +1,5 @@
+import { winkel } from '@/config';
+
 export type FaqItem = {
   vraag: string;
   antwoord: string;
@@ -108,7 +110,7 @@ export const faq: FaqItem[] = [
   {
     categorie: 'Verzenden & retour',
     vraag: `Hoe lang duurt het voordat mijn bestelling er is?`,
-    antwoord: `Fotobehang op maat drukken we speciaal voor jou; reken op 5 tot 7 werkdagen. Behangcirkels, posters, stickers en proefstalen zijn er binnen 2 tot 4 werkdagen. We versturen met PostNL en je krijgt een track & trace-code per e-mail.`,
+    antwoord: `Fotobehang op maat drukken we speciaal voor jou; reken op ${winkel.levertijd.maatwerk}. Behangcirkels, posters, stickers en proefstalen zijn er binnen ${winkel.levertijd.standaard}. We versturen met PostNL en je krijgt een track & trace-code per e-mail.`,
   },
   {
     categorie: 'Verzenden & retour',

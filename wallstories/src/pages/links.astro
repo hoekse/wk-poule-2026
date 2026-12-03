@@ -1,0 +1,71 @@
+---
+/**
+ * Link in de bio van Instagram: wallstories.nl/links/
+ * De eerste knop wijst automatisch naar het verhaal van deze week uit het postschema (src/data/socialplan.json).
+ */
+import Basis from '@/layouts/Basis.astro';
+import plan from '@/data/socialplan.json';
+import { tarieven } from '@/lib/prijs';
+
+type Item = { datum: string; soort: string; titel: string; wereld?: string };
+const utm = 'utm_source=instagram&utm_medium=bio';
+const maandag = (iso: string) => {
+  const d = new Date(`${iso}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return d.toISOString().slice(0, 10);
+};
+const weken = (plan.items as Item[])
+  .filter((i) => i.soort === 'carrousel' && i.wereld)
+  .map((i) => ({ vanaf: maandag(i.datum), url: `/verhalen/${i.wereld}/?${utm}&utm_campaign=verhaal-van-de-week`, titel: i.titel.replace(/^Verhaal: /, '') }));
+const finale = '2027-03-21';
+const euro = (c: number) => `€ ${(c / 100).toFixed(2).replace('.', ',')}`;
+const links = [
+  { tekst: 'Ontwerp jouw muur', sub: `Fotobehang op maat, vanaf ${euro(tarieven.fotobehang.materialen['vlies-mat'].m2Cent)} per m²`, url: `/fotobehang-kinderkamer/?${utm}` },
+  { tekst: 'Alle werelden', sub: 'Tien werelden en de Dierenparade', url: `/werelden/?${utm}` },
+  { tekst: 'Maak kennis met de helden', sub: 'Van Rembrandt 2.0 tot Lotte Lavasteen', url: `/personages/?${utm}` },
+  { tekst: 'Alle voorleesverhalen', sub: 'Voor het slapengaan, 4 tot 6 minuten', url: `/verhalen/?${utm}` },
+  { tekst: 'Gratis kleurplaat: het lege raam', sub: 'Wat zie jij erachter?', url: `/downloads/kleurplaat-het-lege-raam.pdf?${utm}` },
+  { tekst: 'Zo werkt het', sub: 'Opmeten, bestellen en aanbrengen', url: `/zo-werkt-het/?${utm}` },
+];
+---
+<Basis titel="Links" beschrijving="De links van Wallstories Kids op Instagram: het verhaal van deze week, alle werelden en fotobehang op maat." noindex>
+  <section class="container links">
+    <span class="eyebrow">Wallstories Kids op Instagram</span>
+    <h1>Achter elke muur wacht een wereld</h1>
+    <a id="deze-week" class="knop-groot uitgelicht" href={weken[0]?.url ?? `/verhalen/?${utm}`} data-weken={JSON.stringify(weken)} data-finale={finale}>
+      <span class="boventitel">Het verhaal van deze week</span>
+      <b id="deze-week-titel">{weken[0]?.titel ?? 'Alle voorleesverhalen'}</b>
+    </a>
+    <ul>
+      {links.map((l) => <li><a class="knop-groot" href={l.url}><b>{l.tekst}</b><span>{l.sub}</span></a></li>)}
+    </ul>
+  </section>
+</Basis>
+<script>
+  const a = document.getElementById('deze-week') as HTMLAnchorElement | null;
+  if (a) {
+    const weken = JSON.parse(a.dataset.weken ?? '[]') as { vanaf: string; url: string; titel: string }[];
+    const vandaag = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Amsterdam' });
+    const titel = document.getElementById('deze-week-titel');
+    if (vandaag >= (a.dataset.finale ?? '9999')) {
+      a.href = '/downloads/kleurplaat-het-lege-raam.pdf?utm_source=instagram&utm_medium=bio&utm_campaign=finale';
+      a.querySelector('.boventitel')!.textContent = 'Finale: teken het lege raam';
+      if (titel) titel.textContent = 'Download de kleurplaat';
+    } else {
+      const nu = weken.filter((w) => w.vanaf <= vandaag).pop() ?? weken[0];
+      if (nu) { a.href = nu.url; if (titel) titel.textContent = nu.titel; }
+    }
+  }
+</script>
+<style>
+  .links { max-width: 560px; margin-inline: auto; padding-block: 24px 64px; text-align: center; }
+  .links h1 { font-size: clamp(2rem, 1.6rem + 2vw, 2.6rem); margin: 6px 0 24px; }
+  .links ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
+  .knop-groot { display: grid; gap: 2px; padding: 16px 20px; border-radius: var(--r); background: var(--papier); border: 1px solid var(--rand); color: var(--groen); text-decoration: none; box-shadow: var(--schaduw-s); }
+  .knop-groot b { font-family: var(--font-kop); font-size: 1.2rem; }
+  .knop-groot span { font-size: 0.92rem; color: var(--tekst-zacht); }
+  .knop-groot:hover, .knop-groot:focus-visible { border-color: var(--groen); }
+  .uitgelicht { background: var(--groen); border-color: var(--groen); color: #fff; padding: 20px; }
+  .uitgelicht .boventitel { color: var(--zand); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8rem; }
+  .uitgelicht b { font-size: 1.45rem; }
+</style>

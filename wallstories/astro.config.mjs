@@ -35,7 +35,7 @@ export default defineConfig({
   integrations: [
     crons,
     sitemap({
-      filter: (page) => !/\/(winkelwagen|afrekenen|bedankt|v)\//.test(page),
+      filter: (page) => !/\/(winkelwagen|afrekenen|bedankt|v|links)\//.test(page),
       changefreq: 'weekly',
       i18n: undefined,
     }),

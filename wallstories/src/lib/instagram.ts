@@ -12,11 +12,15 @@ export type PlanItem = {
   id: string;
   datum: string; // JJJJ-MM-DD, Nederlandse tijd
   tijd: string; // 19:00
-  soort: 'post' | 'carrousel' | 'story';
+  soort: 'post' | 'carrousel' | 'story' | 'reel';
   week: string;
   titel: string;
   beelden: string[]; // paden op de site, bijvoorbeeld /social/plan/2027-01-04-held.jpg
   caption: string;
+  wereld?: string;
+  /** Zelf plaatsen (reels, met muziek uit Instagram): de plaatser slaat deze over. */
+  handmatig?: boolean;
+  video?: string;
 };
 
 async function ig(pad: string, params: Record<string, string>, methode: 'GET' | 'POST' = 'POST') {

@@ -11,7 +11,7 @@ import { env, json } from '@/lib/server';
 import { account, beeldUrl, claim, markeer, nuInNederland, plaats, sleutel, vernieuwSleutel, type PlanItem } from '@/lib/instagram';
 
 export const prerender = false;
-const items = (plan as { items: PlanItem[] }).items;
+const items = (plan as { items: PlanItem[] }).items.filter((i) => !i.handmatig);
 
 export const GET: APIRoute = async ({ request, url }) => {
   const geheim = env('CRON_SECRET');

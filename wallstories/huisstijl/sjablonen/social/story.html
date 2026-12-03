@@ -19,6 +19,13 @@
   .vraag figure { margin: 0; text-align: center; }
   .vraag figcaption { font: 700 38px var(--kop); color: var(--groen); }
   .peiling { position: absolute; left: 140px; right: 140px; bottom: 300px; height: 150px; border: 3px dashed #B9C0B9; border-radius: 30px; display: grid; place-items: center; font: 600 28px var(--tekstfont); color: #8A9590; }
+  .los .eyebrow { top: 250px; }
+  .los .los-kop { position: absolute; top: 300px; left: 90px; right: 90px; text-align: center; font-size: 92px; }
+  .los .los-figuur { position: absolute; left: 50%; top: 620px; translate: -50% 0; }
+  .los .vier { position: absolute; top: 640px; left: 90px; right: 90px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px 40px; }
+  .los .vier figure { margin: 0; text-align: center; }
+  .los .vier img { height: 330px; width: 100%; object-fit: contain; }
+  .los .vier figcaption { font: 700 36px var(--kop); color: var(--groen); }
   .el.ster { width: 110px; top: 300px; right: 90px; rotate: 12deg; }
   .el.maan { width: 110px; top: 300px; left: 90px; }
 </style>
@@ -31,7 +38,24 @@
   const w = wereldVan(d, params.get('wereld') ?? 'brandweer');
   const soort = params.get('soort') ?? 'vannacht';
   const vel = document.getElementById('vel');
-  if (soort === 'vraag') {
+  // Losse story-sjablonen om zelf te plaatsen, met een vrije plek voor de sticker van Instagram
+  const los = {
+    vraagbox: `<span class="eyebrow">Vraag het Rembrandt</span><h1 class="kop los-kop">Wat wil jij weten over de helden?</h1>
+      <img class="los-figuur" src="${beeld('personages/rembrandt.png', 900)}" alt="" style="height:760px">
+      <div class="peiling">plek voor de vragensticker</div>`,
+    quiz: `<span class="eyebrow">Quiz</span><h1 class="kop los-kop">Welke held past bij jou?</h1>
+      <div class="vier">${['kees-komeet', 'floor-fontein', 'daan-diepzee', 'lotte-lavasteen'].map((s) => { const p = d.personages.find((x) => x.slug === s); return `<figure><img src="${beeld(p.beeld, 500)}" alt=""><figcaption>${h(p.naam)}</figcaption></figure>`; }).join('')}</div>
+      <div class="peiling">plek voor de quizsticker</div>`,
+    aftellen: `<img class="el maan" src="${element(els.maan)}" alt=""><img class="el ster" src="${element(els.ster)}" alt="">
+      <span class="eyebrow">Seizoen 1 · Het lege raam</span><h1 class="kop los-kop">Nog even slapen…</h1>
+      <div class="raamplek" style="top:560px; width:620px">${venster('', { leeg: true })}</div>
+      <p class="hand" style="top:1270px">Op 1 januari gaat het eerste raam open.</p>
+      <div class="peiling">plek voor de aftelsticker</div>`,
+  };
+  if (los[soort]) {
+    vel.classList.add('los');
+    vel.innerHTML = los[soort];
+  } else if (soort === 'vraag') {
     const opties = [w, wereldVan(d, params.get('of') ?? 'savanne')];
     vel.classList.add('vraag');
     vel.innerHTML = `

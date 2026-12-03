@@ -142,7 +142,7 @@ Gebruik geen uitroeptekens of haast, en schrijf nooit "Bestel nu!".
 
 ### Fase 0 · Fundament (december 2026)
 
-1. **Accounts vastleggen.** Leg `@wallstories.kids` vast op Instagram, TikTok, Pinterest en Facebook. Gebruik het embleem als profielfoto en de highlight-covers uit `voorbeelden/social/highlights.jpg`.
+1. **Accounts vastleggen.** Leg `@wallstorieskids` vast op Instagram, TikTok, Pinterest en Facebook. Gebruik het embleem als profielfoto en de highlight-covers uit `voorbeelden/social/highlights.jpg`.
 2. **Betalen live zetten.** Rabo Smart Pay: de sleutels in Vercel zetten en een testbestelling doen. Daarna de nieuwste versie live zetten.
 3. **Drukwerk proefdrukken.** Laat een proefdruk maken van één verhaalboekje, de brief, het stickervel en de sluitzegels. Vraag offertes op (bijvoorbeeld Probo of een lokale drukker) voor 50 en 250 stuks.
 4. **Postschema koppelen.** Volg de stappen in `docs/postschema.md`: Instagram-koppeling, sleutels in Vercel en een proef. Het schema start op 31 december.
@@ -216,7 +216,7 @@ Alle bedragen zijn ramingen. Vraag offertes op voordat je beslist.
 ## 12. De eerste 30 dagen, afvinkbaar
 
 - [ ] Rabo-sleutels in Vercel zetten, testbestelling doen en de site live zetten
-- [ ] `@wallstories.kids` vastleggen op Instagram, TikTok, Pinterest en Facebook
+- [ ] `@wallstorieskids` vastleggen op Instagram, TikTok, Pinterest en Facebook
 - [ ] Profiel inrichten: embleem, bio, highlights
 - [ ] Proefdruk: verhaalboekje (Brandweerkazerne), brief, stickervel, zegels
 - [ ] Offertes voor drukwerk: 50 en 250 stuks

@@ -8,7 +8,7 @@
 const S = '/huisstijl/sjablonen/social';
 
 type Beeld = { url: string; bestand: string; b: number; h: number };
-export type Item = { id: string; datum: string; tijd: string; soort: 'post' | 'carrousel' | 'story'; week: string; titel: string; beelden: string[]; caption: string };
+export type Item = { id: string; datum: string; tijd: string; soort: 'post' | 'carrousel' | 'story' | 'reel'; week: string; titel: string; beelden: string[]; caption: string; wereld?: string; handmatig?: boolean; video?: string };
 
 const plus = (iso: string, dagen: number) => {
   const d = new Date(`${iso}T12:00:00Z`);
@@ -67,8 +67,24 @@ export function bouwPlan(d: any) {
     beelden.push({ bestand, url, b: 1080, h: story ? 1920 : 1350 });
     return `/social/plan/${bestand}`;
   };
+  let wereldNu: string | undefined;
   const voeg = (datum: string, slot: string, soort: Item['soort'], week: string, titel: string, paden: string[], caption = '') =>
-    items.push({ id: `${datum}-${slot}`, datum, tijd: '19:00', soort, week, titel, beelden: paden, caption: caption.trim() });
+    items.push({ id: `${datum}-${slot}`, datum, tijd: '19:00', soort, week, titel, beelden: paden, caption: caption.trim(), ...(wereldNu ? { wereld: wereldNu } : {}) });
+  /** Reel: video met beweging en een antwoord aan het eind (huisstijl/bron/reels.py). Zelf plaatsen, met muziek uit Instagram. */
+  const reel = (datum: string, w: any, week: string, regel: string) => {
+    items.push({
+      id: `${datum}-reel`, datum, tijd: '19:00', soort: 'reel', week, titel: `Reel: Vind Penseel in ${w.naam}`, wereld: w.slug, handmatig: true,
+      beelden: [`/social/plan/${datum}-reel.jpg`], video: `huisstijl/instagram/reels/${datum}-vind-penseel-${w.slug}.mp4`,
+      caption: `${regel}
+
+Penseel verstopt zich in elke wereld die ik schilder. Deze week in ${plek[w.slug]}. Kijk goed, want aan het eind verklap ik waar hij zat.
+
+Zag jij hem eerder dan ik? Zet een pootje in de reacties.
+
+#vindpenseel #zoekplaat #wallstories #kinderkamer #voorlezen ${tagsWereld[w.slug]}`,
+    });
+  };
+  const reelRegels = ['Zie jij de kater?', 'Waar is Penseel nou weer?', 'Tel tot drie en zoek mee.', 'Wie ziet hem het eerst?'];
 
   // ---------- 31 december: soft launch (en meteen de test van de koppeling) ----------
   voeg('2026-12-31', 'story-morgen', 'story', 'Start', 'Story: morgen gaat er een raam open',
@@ -96,6 +112,7 @@ ${basisTags} #slapengaan`);
 
   // ---------- week 1 t/m 10 ----------
   reeks.forEach((w: any, i: number) => {
+    wereldNu = w.slug;
     const n = i + 1;
     const ma = plus('2027-01-04', i * 7);
     const week = `Week ${n} · ${w.naam}`;
@@ -157,6 +174,9 @@ Het hele verhaal voorlezen duurt ${v.leestijd} minuten. Je vindt het via de link
 
 ${tags} #voorleesverhaal`);
 
+    // donderdag: reel (zelf plaatsen)
+    reel(plus(ma, 3), w, week, reelRegels[i % reelRegels.length]);
+
     // vrijdag: Vind Penseel
     const vr = plus(ma, 4);
     voeg(vr, 'vind-penseel', 'post', week, `Vind Penseel in ${w.naam}`, [beeld(`${vr}-vind-penseel.jpg`, `${S}/vind-penseel.html?wereld=${w.slug}`)], `
@@ -189,7 +209,9 @@ Zie jij hem? Fluister het antwoord in de reacties. Morgen verklap ik in de story
   });
 
   // ---------- week 11: bonus Dierenparade ----------
+  wereldNu = 'dierenparade';
   const bma = '2027-03-15';
+  reel(plus(bma, 3), parade, 'Week 11 · Bonus: de Dierenparade', 'Deze keer loopt hij voorop. Zie jij hem?');
   const bweek = 'Week 11 · Bonus: de Dierenparade';
   voeg(bma, 'dierenparade', 'post', bweek, 'Bonus: de Dierenparade', [beeld(`${bma}-dierenparade.jpg`, `${S}/post-wereld.html?wereld=dierenparade&kop=${encodeURIComponent('Bonus · deze week')}`)], `
 Deze week geen nieuwe held, maar zes kleine.
@@ -233,6 +255,7 @@ Rembrandt 2.0
 
 ${basisTags} #kleurplaat #tekenen`);
 
+  wereldNu = undefined;
   // ---------- finale: drie weken ----------
   const fin = [
     { ma: '2027-03-22', wereld: 'luchtballon', zin: 'Bella ziet wolken als ze door het lege raam kijkt. En jij?', nog: 'Nog drie weken' },

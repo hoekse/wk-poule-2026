@@ -17,6 +17,7 @@ import sharp from 'sharp';
 import { werelden } from '@/data/werelden';
 import { personages } from '@/data/personages';
 import { dieren } from '@/data/dieren';
+import { tarieven } from '@/lib/prijs';
 import { writeFile } from 'node:fs/promises';
 import { bouwPlan } from './socialplan';
 
@@ -59,6 +60,7 @@ async function maakData() {
   };
   return {
     site: 'https://www.wallstories.nl',
+    prijzen: { vliesM2: tarieven.fotobehang.materialen['vlies-mat'].m2Cent, textielM2: tarieven.fotobehang.materialen['textiel-naadloos'].m2Cent, naam: tarieven.fotobehang.naamCent, proefstaal: tarieven.proefstaal.prijsCent },
     palet,
     personages: personages.map((p) => ({ slug: p.slug, naam: p.naam, rol: p.rol, beroep: p.beroep, zij: p.zij, kaartKleur: p.kaartKleur, kort: p.kort, uitspraak: p.uitspraak, feiten: p.feiten, wereld: p.wereld, beeld: beeldPad(p.beeld), alt: p.alt })),
     dieren: dieren.map((d) => ({ ...d, beeld: beeldPad(d.beeld) })),
@@ -106,7 +108,7 @@ async function startServer() {
 }
 
 // ---------- opdrachten ----------
-type Opdracht = { naam: string; url: string; uit: string; soort: 'jpg' | 'png' | 'pdf'; b?: number; h?: number; schaal?: number; volledig?: boolean; transparant?: boolean };
+type Opdracht = { naam: string; url: string; uit: string; soort: 'jpg' | 'png' | 'pdf'; b?: number; h?: number; schaal?: number; volledig?: boolean; transparant?: boolean; laag?: boolean };
 const reeks = ['rembrandts-atelier', 'luchtballon', 'ruimte', 'brandweer', 'politie', 'racebaan', 'bouwplaats', 'onderwater', 'savanne', 'dino'];
 const alle = [...reeks, 'dierenparade'];
 const S = '/huisstijl/sjablonen';
@@ -117,6 +119,17 @@ function opdrachten(): Opdracht[] {
   for (const v of ['horizontaal', 'horizontaal-compact', 'gestapeld', 'embleem']) for (const neg of [false, true]) {
     o.push({ naam: `logo-${v}${neg ? '-negatief' : ''}`, url: `${S}/logo.html?variant=${v}${neg ? '&negatief' : ''}`, uit: `logo/png/${v === 'embleem' ? 'embleem' : `logo-${v}`}${neg ? '-negatief' : ''}.png`, soort: 'png', b: 2000, h: 400, volledig: true, transparant: true });
   }
+  // Instagram: profiel, highlights, vastgezette posts, story-sjablonen (huisstijl/instagram) en tekstlagen voor de reels
+  const I = '/huisstijl/sjablonen/instagram';
+  const ig = (naam: string, url: string, uit: string, b: number, h: number, soort: 'jpg' | 'png' = 'jpg') => o.push({ naam: `ig-${naam}`, url, uit: `instagram/${uit}`, soort, b, h, schaal: 1 });
+  ig('profielfoto', `${I}/profiel.html?soort=foto`, 'profiel/profielfoto.png', 1080, 1080, 'png');
+  for (const c of ['verhalen', 'helden', 'werelden', 'vind-penseel', 'jouw-muur']) ig(`highlight-${c}`, `${I}/profiel.html?soort=${c}`, `highlights/${c}.jpg`, 1080, 1920);
+  ig('vast-welkom', `${I}/start.html?soort=welkom`, 'vastgezet/1-welkom.jpg', 1080, 1350);
+  ig('vast-helden', `${I}/start.html?soort=helden`, 'vastgezet/2-tien-helden.jpg', 1080, 1350);
+  for (let i = 1; i <= 5; i++) ig(`vast-werkt-${i}`, `${I}/start.html?soort=werkt&dia=${i}`, `vastgezet/3-zo-werkt-het-${i}.jpg`, 1080, 1350);
+  for (const [n, q] of [['vraag-het-rembrandt', 'soort=vraagbox'], ['quiz-welke-held', 'soort=quiz'], ['aftellen-1-januari', 'soort=aftellen'], ['peiling-waar-vliegt-bella', 'soort=vraag&wereld=onderwater']]) ig(`story-${n}`, `${S}/social/story.html?${q}`, `stories/${n}.jpg`, 1080, 1920);
+  for (const w of alle) for (const laag of ['kop', 'zoek', 'antwoord']) o.push({ naam: `reellaag-${w}-${laag}`, url: `${I}/reel-tekst.html?wereld=${w}&soort=${laag}`, uit: `../node_modules/.cache/huisstijl/reels/${w}-${laag}.png`, soort: 'png', b: 1080, h: 1920, laag: true });
+  o.push({ naam: 'reellaag-eind', url: `${I}/reel-tekst.html?soort=eind`, uit: '../node_modules/.cache/huisstijl/reels/eind.png', soort: 'png', b: 1080, h: 1920, laag: true });
   o.push({ naam: 'kleurenkaart', url: `${S}/kleuren.html`, uit: 'kleuren/kleurenkaart.jpg', soort: 'jpg', b: 1600, h: 900, volledig: true });
   const social = (naam: string, url: string, b: number, h: number) => o.push({ naam: `social-${naam}`, url, uit: `voorbeelden/social/${naam}.jpg`, soort: 'jpg', b, h, schaal: 1 });
   // Instagram en andere kanalen: exacte pixelmaten
@@ -199,6 +212,7 @@ async function main() {
     await mkdir(path.dirname(uit), { recursive: true });
     if (x.soort === 'pdf') await page.pdf({ path: uit, preferCSSPageSize: true, printBackground: true });
     else if (x.transparant) await page.locator('img').first().screenshot({ path: uit, type: 'png', omitBackground: true });
+    else if (x.laag) await page.screenshot({ path: uit, type: 'png', omitBackground: true });
     else await page.screenshot({ path: uit, type: x.soort === 'jpg' ? 'jpeg' : 'png', quality: x.soort === 'jpg' ? 88 : undefined, fullPage: !!x.volledig });
     if (plan) await writeFile(uit, await sharp(await readFile(uit)).jpeg({ quality: 84, mozjpeg: true }).toBuffer());
     const kb = Math.round((await stat(uit)).size / 1024);

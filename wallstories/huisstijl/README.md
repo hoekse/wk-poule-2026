@@ -17,6 +17,7 @@ Deze map bevat alles wat je nodig hebt om Wallstories er overal hetzelfde uit te
 | `typografie/` | Baloo 2, Quicksand en Caveat als woff2, met hun licenties (SIL Open Font License, vrij te gebruiken, ook commercieel). |
 | `papier/` | De textuur van crème waterverfpapier: de ondergrond van alles. |
 | `elementen/` | Twaalf losse waterverfelementen als transparante PNG. |
+| `instagram/` | Klaar om te uploaden: profielfoto, highlight-covers, vastgezette posts, story-sjablonen en reels (zie `docs/instagram-plan.md`). |
 | `qr/` | QR-codes naar korte adressen (`wallstories.nl/v/<wereld>/`). |
 | `sjablonen/` | HTML-sjablonen voor social, verpakking en drukwerk. Ze lezen de helden, werelden en verhalen rechtstreeks uit `src/`. |
 | `voorbeelden/` | Gerenderde voorbeelden van elk sjabloon. |
@@ -111,6 +112,7 @@ npm run huisstijl -- boekje           # alleen wat "boekje" in de naam heeft
 npm run huisstijl -- --serve          # sjablonen bekijken op http://127.0.0.1:4377/huisstijl/sjablonen/...
 npm run huisstijl:qr                  # QR-codes opnieuw maken (Python + segno)
 npm run huisstijl -- --plan           # het Instagram-postschema: src/data/socialplan.json + public/social/plan/ (zie docs/postschema.md)
+npm run huisstijl -- reellaag && python3 huisstijl/bron/reels.py   # de Vind Penseel-reels (huisstijl/instagram/reels/)
 ```
 
 De sjablonen lezen helden, werelden, dieren en verhalen uit `src/`. Pas je een verhaal aan in `src/content/verhalen/`, render dan opnieuw: het boekje verandert mee. Met URL-parameters kies je de inhoud, bijvoorbeeld `?wereld=savanne`, `?held=floor-fontein`, `?banen=4` of `?naam=Sam`.

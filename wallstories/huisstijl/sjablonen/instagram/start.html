@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Instagram: vastgezette posts</title>
+<link rel="stylesheet" href="../basis.css">
+<style>
+  /* De drie vastgezette posts bovenaan het profiel (1080 × 1350): welkom, de tien helden, en zo werkt het (carrousel van 5). */
+  .vel { position: relative; width: 1080px; height: 1350px; overflow: hidden; }
+  .eyebrow { font-size: 25px; }
+  .boven { position: absolute; top: 80px; left: 84px; right: 84px; }
+  .boven .kop { font-size: 82px; margin-top: 12px; }
+  .hand { font-size: 48px; margin: 0; }
+  .klein { font: 600 30px/1.4 var(--tekstfont); color: var(--groen-zacht); margin: 0; }
+  .voet { position: absolute; left: 84px; right: 84px; bottom: 70px; display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+  .voet img { width: 96px; flex: none; }
+  .dia-nr { position: absolute; top: 70px; right: 84px; font: 700 24px var(--tekstfont); color: var(--groen-zacht); }
+
+  /* welkom */
+  .welkom .raamplek { position: absolute; left: 60px; top: 360px; width: 600px; }
+  .welkom .rembrandt { position: absolute; right: 30px; top: 400px; height: 760px; }
+  .welkom .voet { align-items: end; }
+
+  /* helden */
+  .helden .rij { position: absolute; left: 50px; right: 50px; top: 330px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px 10px; }
+  .held { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+  .held img { height: 300px; width: 100%; object-fit: contain; object-position: 50% 100%; }
+  .held b { font: 700 27px/1.05 var(--kop); color: var(--groen); }
+  .held small { font: 600 19px var(--tekstfont); color: var(--groen-zacht); display: flex; align-items: center; gap: 6px; }
+  .held small i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); flex: none; }
+
+  /* zo werkt het */
+  .w1 .foto { position: absolute; inset: 0 0 360px; overflow: hidden; }
+  .w1 .foto img { width: 100%; height: 100%; object-fit: cover; }
+  .w1 .band { position: absolute; left: 0; right: 0; bottom: 0; height: 380px; padding: 56px 84px 0; }
+  .w1 .band::before { content: ''; position: absolute; left: 0; right: 0; top: -30px; height: 60px; background: inherit; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+  .w1 .band > * { position: relative; }
+  .w1 .kop { font-size: 80px; }
+  .w1 .swipe { position: absolute; right: 84px; bottom: 70px; font: 600 46px var(--hand); color: var(--groen); }
+  .w2 .raster { position: absolute; left: 70px; right: 70px; top: 330px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px 18px; }
+  .w2 figure { margin: 0; text-align: center; }
+  .w2 figcaption { font: 700 22px/1.1 var(--kop); color: var(--groen); margin-top: 2px; }
+  .w2 .parade { position: absolute; left: 84px; right: 84px; top: 820px; display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: center; }
+  .w3 .duo { position: absolute; top: 340px; left: 84px; right: 84px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .w3 figure { margin: 0; text-align: center; }
+  .w3 figcaption { font: 600 28px/1.3 var(--tekstfont); color: var(--groen); }
+  .w3 figcaption b { display: block; font: 700 40px var(--kop); }
+  .w4 .lijst { position: absolute; left: 84px; right: 84px; top: 650px; display: grid; gap: 26px; margin: 0; padding: 0; list-style: none; }
+  .w4 .lijst li { display: grid; grid-template-columns: 54px 1fr; gap: 20px; align-items: start; font: 600 34px/1.3 var(--tekstfont); color: var(--groen); }
+  .w4 .lijst li::before { content: ''; width: 40px; height: 40px; margin-top: 4px; border-radius: 50% 45% 52% 48%; background: radial-gradient(circle at 42% 38%, #F7D28A 0 30%, var(--zon) 70%); }
+  .w4 .lint { position: absolute; left: 50%; top: 330px; width: 760px; translate: -50% 0; }
+  .w4 .lint img { width: 100%; mix-blend-mode: multiply; }
+  .w4 .lint span { position: absolute; left: 0; right: 0; top: 38%; text-align: center; font: 600 92px var(--hand); color: var(--groen); rotate: -2deg; }
+  .w4 .prijs { position: absolute; left: 84px; bottom: 80px; font: 700 40px var(--kop); color: var(--groen); }
+  .w5 .boekje { position: absolute; left: 84px; right: 84px; top: 330px; height: 560px; border-radius: 10px; overflow: hidden; box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.45); }
+  .w5 .boekje img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+  .w5 .lijst { position: absolute; left: 84px; right: 84px; top: 930px; font: 600 32px/1.45 var(--tekstfont); color: var(--groen); margin: 0; }
+  .el.ster { width: 100px; top: 80px; right: 90px; rotate: 12deg; }
+  .el.pootjes { width: 130px; bottom: 210px; right: 80px; rotate: 18deg; }
+</style>
+</head>
+<body>
+<main class="vel papier" id="vel"></main>
+<script type="module">
+  import { data, params, wereldVan, beeld, element, els, logo, venster, h, klaar } from '../sjabloon.js';
+  const d = await data();
+  const soort = params.get('soort') ?? 'welkom';
+  const dia = Number(params.get('dia') ?? 1);
+  const vel = document.getElementById('vel');
+  const euro = (c) => `€ ${(c / 100).toFixed(2).replace('.', ',')}`;
+  const reeks = d.werelden.filter((w) => w.verhaal && !w.verhaal.bonus).sort((a, b) => a.verhaal.volgorde - b.verhaal.volgorde);
+  const held = (w) => d.personages.find((p) => p.slug === w.personage);
+  const brandweer = wereldVan(d, 'brandweer');
+  let html = '';
+  if (soort === 'welkom') {
+    const atelier = wereldVan(d, 'rembrandts-atelier');
+    vel.classList.add('welkom');
+    html = `<img class="el ster" src="${element(els.ster)}" alt="">
+      <div class="boven"><span class="eyebrow">Welkom bij Wallstories Kids</span><h1 class="kop">Achter elke muur wacht een wereld</h1></div>
+      <div class="raamplek">${venster(beeld(atelier.beeld, 1400), { focus: atelier.focus })}</div>
+      <img class="rembrandt" src="${beeld('personages/rembrandt.png', 1300)}" alt="">
+      <div class="voet"><p class="hand">Ik ben Rembrandt 2.0. Ik schilder werelden op muren, en in elke wereld woont een held.</p><img src="${logo('embleem')}" alt=""></div>`;
+  } else if (soort === 'helden') {
+    vel.classList.add('helden');
+    html = `<div class="boven"><span class="eyebrow">Maak kennis</span><h1 class="kop">Tien helden, tien werelden</h1></div>
+      <div class="rij">${reeks.map((w) => { const p = held(w); return `<div class="held" style="--c:${w.kleur}"><img src="${beeld(p.beeld, 600)}" alt=""><b>${h(p.naam)}</b><small><i></i>${h(p.beroep)}</small></div>`; }).join('')}</div>
+      <div class="voet"><p class="hand">Welke held woont er bij jou op de muur?</p><img src="${logo('embleem')}" alt=""></div>`;
+  } else {
+    vel.classList.add(`w${dia}`);
+    const nr = `<span class="dia-nr">${dia} / 5</span>`;
+    html = {
+      1: `<div class="foto"><img src="${beeld('sfeer/babykamer-walvis.jpg', 1600)}" alt=""></div>
+          <div class="band papier"><span class="eyebrow">Zo werkt het</span><h1 class="kop" style="margin-top:10px">Zo komt jouw wereld op de muur</h1></div>
+          <span class="swipe">in vier stappen →</span>`,
+      2: `${nr}<div class="boven"><span class="eyebrow">Stap 1</span><h1 class="kop">Kies een wereld</h1></div>
+          <div class="raster">${reeks.map((w) => `<figure>${venster(beeld(w.beeld, 500), { focus: w.focus })}<figcaption>${h(w.naam)}</figcaption></figure>`).join('')}</div>
+          <div class="parade">${venster(beeld(wereldVan(d, 'dierenparade').beeld, 900), { focus: '50% 60%' })}<p class="klein">Tien werelden, elk met een eigen held en een voorleesverhaal. En de Dierenparade, voor kleine dierenvrienden.</p></div>`,
+      3: `${nr}<div class="boven"><span class="eyebrow">Stap 2</span><h1 class="kop">Spelen of slapen?</h1></div>
+          <div class="duo"><figure>${venster(beeld(brandweer.beeld, 1000), { focus: brandweer.focus })}<figcaption><b>Avontuur</b>de hele wereld om in te zoeken, 3–10 jaar</figcaption></figure>
+          <figure>${venster(beeld(brandweer.rust, 1000), { focus: brandweer.focus })}<figcaption><b>Rust</b>de held en het maatje, voor de slaapkamer, 0–3 jaar</figcaption></figure></div>
+          <div class="voet"><p class="klein">Beide uitvoeringen kosten hetzelfde.</p></div>`,
+      4: `${nr}<div class="boven"><span class="eyebrow">Stap 3</span><h1 class="kop">Op maat, met naam</h1></div>
+          <div class="lint"><img src="${element(els.lint)}" alt=""><span>Sam</span></div>
+          <ul class="lijst"><li>Op de centimeter van jouw muur geprint</li><li>De naam van je kind op een vaste plek in de wereld (+ ${euro(d.prijzen.naam)})</li><li>Binnen 1 werkdag een digitale proef van de naam</li><li>Pvc-vrij vlies of naadloos textiel</li></ul>
+          <div class="prijs">Vanaf ${euro(d.prijzen.vliesM2)} per m²</div>`,
+      5: `${nr}<div class="boven"><span class="eyebrow">Stap 4</span><h1 class="kop">Het verhaal komt mee</h1></div>
+          <div class="boekje"><img src="/huisstijl/voorbeelden/drukwerk/verhaalboekje-brandweer.jpg" alt=""></div>
+          <p class="lijst">In elke doos: het verhaalboekje, een brief van Rembrandt en stickers van de dierenvriendjes.</p>
+          <div class="voet"><p class="hand">Ontwerp jouw muur via de link in de bio.</p><img src="${logo('embleem')}" alt=""></div>`,
+    }[dia];
+  }
+  vel.innerHTML = html + (soort === 'werkt' && dia > 1 && dia < 5 ? `<img class="el pootjes" src="${element(els.pootjes)}" alt="">` : '');
+  await klaar();
+</script>
+</body>
+</html>
