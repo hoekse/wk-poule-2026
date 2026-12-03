@@ -14,7 +14,7 @@ export const merk = {
   btw: '[Btw-nummer]',
   adres: { straat: '[Straat + nr]', postcode: '[Postcode]', plaats: '[Plaats]', land: 'NL' },
   social: {
-    instagram: 'https://www.instagram.com/wallstorieskids', // TODO: account claimen
+    instagram: 'https://www.instagram.com/wallstorieskids',
     pinterest: 'https://www.pinterest.com/wallstorieskids', // TODO: account claimen
   },
 } as const;
