@@ -8,7 +8,7 @@
 import type { APIRoute } from 'astro';
 import plan from '@/data/socialplan.json';
 import { env, json } from '@/lib/server';
-import { account, beeldUrl, claim, markeer, nuInNederland, plaats, sleutel, vernieuwSleutel, type PlanItem } from '@/lib/instagram';
+import { account, beeldUrl, claim, gewensteGebruiker, markeer, nuInNederland, plaats, sleutel, vernieuwSleutel, type PlanItem } from '@/lib/instagram';
 
 export const prerender = false;
 const items = (plan as { items: PlanItem[] }).items.filter((i) => !i.handmatig);
@@ -26,12 +26,18 @@ export const GET: APIRoute = async ({ request, url }) => {
 
   if (droog) {
     const token = await sleutel();
-    let acc: { id: string; gebruikersnaam: string } | null = null;
+    let acc: { id: string; gebruikersnaam: string; beschikbaar?: string[] } | null = null;
     let accFout: string | undefined;
     if (token) acc = await account(token).catch((e) => { accFout = String(e.message ?? e); return null; });
+    const gewenst = gewensteGebruiker();
+    const klopt = !!acc && !!gewenst && acc.gebruikersnaam.toLowerCase() === gewenst;
     return json({
       droog: true, datum, nu,
-      instagram: token ? (acc ? `verbonden met @${acc.gebruikersnaam}` : `sleutel werkt niet: ${accFout}`) : 'INSTAGRAM_TOKEN ontbreekt',
+      instagram: !token ? 'INSTAGRAM_TOKEN ontbreekt'
+        : !acc ? `sleutel werkt niet: ${accFout}`
+        : klopt ? `verbonden met @${acc.gebruikersnaam}, klaar om te plaatsen`
+        : `verbonden met @${acc.gebruikersnaam}, maar INSTAGRAM_GEBRUIKER ${gewenst ? `is @${gewenst}` : 'ontbreekt'}: er wordt niets geplaatst`,
+      ...(acc?.beschikbaar ? { accountsBijDezeSleutel: acc.beschikbaar } : {}),
       items: vandaag.map((i) => ({ id: i.id, soort: i.soort, tijd: i.tijd, titel: i.titel, beelden: i.beelden.map(beeldUrl), caption: i.caption })),
     });
   }
@@ -42,7 +48,18 @@ export const GET: APIRoute = async ({ request, url }) => {
   const token = await sleutel();
   if (!token) return json({ fout: 'INSTAGRAM_TOKEN ontbreekt in Vercel' }, 500);
   const vernieuwing = await vernieuwSleutel(token).catch((e) => ({ vernieuwd: false, fout: String(e.message ?? e) }));
-  const { id: igId } = await account(token);
+  let acc: Awaited<ReturnType<typeof account>>;
+  try {
+    acc = await account(token);
+  } catch (e) {
+    return json({ fout: `Niet geplaatst: ${String((e as Error).message ?? e)}` }, 409);
+  }
+  // Veiligheid: alleen plaatsen op het account dat in INSTAGRAM_GEBRUIKER staat, nooit op een ander account van het bedrijf.
+  const gewenst = gewensteGebruiker();
+  if (!gewenst || acc.gebruikersnaam.toLowerCase() !== gewenst) {
+    return json({ fout: `Niet geplaatst: de sleutel hoort bij @${acc.gebruikersnaam}, maar INSTAGRAM_GEBRUIKER is ${gewenst ? `@${gewenst}` : 'niet ingesteld'}` }, 409);
+  }
+  const igId = acc.id;
 
   const resultaat: Record<string, string> = {};
   for (const item of klaar) {

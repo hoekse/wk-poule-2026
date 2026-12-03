@@ -33,32 +33,42 @@ Bijzondere momenten:
 - **22 maart tot 11 april:** elke maandag inspiratie en elke donderdag een herinnering.
 - **11 april:** het afscheid van Seizoen 1.
 
-## In december klaarzetten (eenmalig, ongeveer een uur)
+## Koppelen (eenmalig, ongeveer 30 minuten)
 
-1. **Instagram-account aanmaken.** Bijvoorbeeld `@wallstorieskids`.
-   - Zet het om naar een professioneel account: *Instellingen → Accounttype en tools → Overstappen naar professioneel account → Bedrijf*.
-   - Gebruik het embleem als profielfoto (`huisstijl/logo/png/embleem.png`) en de highlight-covers uit `huisstijl/voorbeelden/social/highlights.jpg`.
-   - Bio: *Achter elke muur wacht een wereld ✦ Tien helden, tien verhalen, fotobehang op maat. Elke avond: wat Rembrandt vannacht zag.*
-   - Link in de bio: `wallstories.nl/verhalen/`. Verander de link op 21 maart naar de kleurplaat: `wallstories.nl/v/raam/`.
-2. **Meta-app maken.** Dat is gratis en hoeft niet door Meta goedgekeurd te worden, omdat je alleen je eigen account gebruikt.
-   - Ga naar developers.facebook.com, kies *Mijn apps → App maken* en kies als gebruik *Berichten en content beheren op Instagram*.
-   - Ga in de app naar *Instagram → API-instellingen met Instagram-login* en voeg `@wallstorieskids` toe.
-   - Vraagt Meta om het account als tester toe te voegen? Doe dat via *App-rollen*, en accepteer de uitnodiging in Instagram onder *Instellingen → Apps en websites*.
-   - Klik op *Token genereren* en geef toestemming voor het plaatsen van content.
-   - Kopieer de sleutel. Zet hem nooit in een chat of e-mail.
-3. **Sleutels in Vercel zetten.** Ga naar project *wallstories-kids → Settings → Environment Variables* en vul in voor Production:
-   - `INSTAGRAM_TOKEN`: de sleutel uit stap 2. De site vernieuwt hem daarna zelf elke week, zodat hij niet verloopt.
+Het Wallstories-account staat in hetzelfde Meta-bedrijf als Hoeksema en Multiwalls. Gebruik daarom een **systeemgebruiker** van dat bedrijf. Diens sleutel verloopt nooit. De plaatser post alleen op het account dat in `INSTAGRAM_GEBRUIKER` staat, ook als de sleutel ook bij Hoeksema of Multiwalls kan.
+
+1. **Facebook-pagina.** Instagram via een bedrijf werkt alleen met een gekoppelde Facebook-pagina.
+   - Kijk in Meta-bedrijfsinstellingen (business.facebook.com/settings) bij *Accounts → Instagram-accounts* of Wallstories erbij staat, en bij *Pagina's* of er een Wallstories-pagina is.
+   - Is er nog geen pagina, maak dan "Wallstories Kids" aan en koppel het Instagram-account eraan via *Accountcentrum* in Instagram.
+2. **App maken.**
+   - Ga naar developers.facebook.com, kies *Mijn apps → App maken*, kies het type *Zakelijk* en koppel de app aan hetzelfde bedrijf.
+   - Voeg het product *Instagram* toe, voor de API-instellingen met Facebook-login.
+   - Omdat je alleen je eigen accounts gebruikt, hoeft Meta de app niet goed te keuren.
+3. **Systeemgebruiker maken.**
+   - Ga in bedrijfsinstellingen naar *Gebruikers → Systeemgebruikers → Toevoegen*. Geef hem de naam "Wallstories plaatser" en de rol Medewerker.
+   - Klik op *Items toewijzen* en wijs alleen de app, de Wallstories-pagina en het Wallstories-Instagram-account toe, met toestemming om content te plaatsen. Hoeksema en Multiwalls wijs je niet toe.
+4. **Sleutel maken.**
+   - Klik bij de systeemgebruiker op *Token genereren* en kies de app.
+   - Vink deze rechten aan: `instagram_basic`, `instagram_content_publish`, `pages_show_list`, `pages_read_engagement` en `business_management`.
+   - Kies als vervaldatum *Nooit*.
+   - Kopieer de sleutel (hij begint met `EAA`). Zet hem nooit in een chat of e-mail.
+5. **Instellingen in Vercel.** Ga naar project *wallstories-kids → Settings → Environment Variables* en vul in voor Production:
+   - `INSTAGRAM_TOKEN`: de sleutel uit stap 4;
+   - `INSTAGRAM_GEBRUIKER`: de gebruikersnaam van het Wallstories-account zonder @, bijvoorbeeld `wallstorieskids`;
    - `CRON_SECRET`: een lang willekeurig wachtwoord, bijvoorbeeld 32 tekens uit een wachtwoordmanager.
-4. **Zorg dat Instagram de beelden kan ophalen.** De site staat nu achter Vercel-beveiliging.
-   - De plaatser gebruikt automatisch de omweg van *Protection Bypass for Automation*. Die heb je al aangezet voor de betalingen. Laat die aan.
-   - Netter is het om `wallstories.nl` aan het Vercel-project te koppelen, want dan is de site gewoon openbaar. Zet in dat geval ook `SOCIAL_BEELD_URL=https://www.wallstories.nl` in Vercel.
-5. **Nieuwste versie live zetten.** Kies in Vercel bij *Deployments* de nieuwste versie van deze branch en klik op *Promote to Production*. Doe dit pas ná stap 3, zodat de sleutels meegaan.
-6. **Proef zonder te plaatsen.** Open in je browser, ingelogd bij Vercel:
+6. **Beelden bereikbaar.** De site staat nu achter Vercel-beveiliging. De plaatser gebruikt automatisch de omweg van *Protection Bypass for Automation*; laat die aan. Netter is `wallstories.nl` koppelen aan het Vercel-project, met dan `SOCIAL_BEELD_URL=https://www.wallstories.nl`.
+7. **Live zetten.** Kies in Vercel bij *Deployments* de nieuwste versie van deze branch en klik op *Promote to Production*. Doe dit ná stap 5, zodat de sleutels meegaan.
+8. **Proef zonder te plaatsen.** Open in je browser, ingelogd bij Vercel:
    `https://wallstories-kids.vercel.app/api/social-plan/?droog=1&geheim=<CRON_SECRET>&datum=2027-01-06`
-   Je ziet dan "verbonden met @wallstorieskids", met de beelden en caption van die dag. Klik op een beeld-link om te controleren dat het opent.
-7. **Controleer op 31 december na 20.00 uur** of de story er staat. Daarna gaat alles vanzelf.
-   - In Supabase, tabel `social_publicaties`, zie je per item *geplaatst* of de foutmelding.
-   - Bij een fout probeert de plaatser het de volgende ronde opnieuw.
+   Je moet zien: "verbonden met @wallstorieskids, klaar om te plaatsen". Onder `accountsBijDezeSleutel` zie je welke accounts de sleutel kan bereiken. Klik op een beeld-link om te controleren dat het opent.
+9. **Controleer op 31 december na 20.00 uur** of de eerste story er staat. In Supabase, tabel `social_publicaties`, zie je per item *geplaatst* of de foutmelding.
+
+**Alternatief zonder bedrijf: Instagram-login.**
+- Maak in de app de *API-instellingen met Instagram-login* aan, voeg het account toe en klik op *Token genereren*. Die sleutel begint met `IG`.
+- Zet hem in `INSTAGRAM_TOKEN`, met dezelfde `INSTAGRAM_GEBRUIKER`.
+- De site vernieuwt zo'n sleutel elke week zelf.
+
+**Windsor.ai (los van het schema).** Windsor ziet op Instagram nu alleen @hoeksemaschilderwerken. Voeg Wallstories daar toe: open de Instagram-koppeling in Windsor en log in met *Een ander profiel gebruiken*. Daarna kan Claude in een chat met het account meekijken, de vastgezette posts plaatsen, reacties beantwoorden en de cijfers lezen.
 
 ## Wat je zelf blijft doen (ongeveer 15 minuten per dag)
 

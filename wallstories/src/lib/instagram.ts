@@ -1,8 +1,12 @@
 /**
- * Instagram-plaatser voor het postschema (src/data/socialplan.json).
- * Gebruikt de Instagram API met Instagram-login (graph.instagram.com), dus geen Facebook-pagina nodig.
- * Server-only. De sleutel komt uit INSTAGRAM_TOKEN (Vercel) en wordt elke week automatisch vernieuwd
- * en bewaard in Supabase (tabel instellingen), zodat hij nooit verloopt.
+ * Instagram-plaatser voor het postschema (src/data/socialplan.json). Server-only.
+ * Werkt met twee soorten sleutels in INSTAGRAM_TOKEN (Vercel):
+ *  - een sleutel van een systeemgebruiker uit Meta-bedrijfsinstellingen (begint met EAA, via graph.facebook.com).
+ *    Verloopt niet. Dit past als het account in hetzelfde Meta-bedrijf staat als andere accounts.
+ *  - een sleutel van de Instagram API met Instagram-login (graph.instagram.com). Wordt elke week automatisch
+ *    vernieuwd en bewaard in Supabase (tabel instellingen), zodat hij niet verloopt.
+ * INSTAGRAM_GEBRUIKER (bijvoorbeeld wallstorieskids) is verplicht: er wordt alleen geplaatst als het account
+ * van de sleutel precies deze gebruikersnaam heeft. Zo komt er nooit een post op een ander account van het bedrijf.
  */
 import { env, db } from '@/lib/server';
 
@@ -23,9 +27,14 @@ export type PlanItem = {
   video?: string;
 };
 
+const API_FACEBOOK = 'https://graph.facebook.com/v22.0';
+/** Sleutels van Facebook-login en systeemgebruikers beginnen met EAA; die van Instagram-login met IG. */
+export const isFacebookSleutel = (token: string) => token.startsWith('EAA');
+
 async function ig(pad: string, params: Record<string, string>, methode: 'GET' | 'POST' = 'POST') {
   const body = new URLSearchParams(params);
-  const res = methode === 'GET' ? await fetch(`${API}/${pad}?${body}`) : await fetch(`${API}/${pad}`, { method: 'POST', body });
+  const basis = isFacebookSleutel(params.access_token ?? '') ? API_FACEBOOK : API;
+  const res = methode === 'GET' ? await fetch(`${basis}/${pad}?${body}`) : await fetch(`${basis}/${pad}`, { method: 'POST', body });
   const data = (await res.json().catch(() => ({}))) as any;
   if (!res.ok || data.error) throw new Error(`Instagram ${res.status}: ${data.error?.message ?? JSON.stringify(data).slice(0, 300)}`);
   return data;
@@ -69,6 +78,7 @@ export async function sleutel(): Promise<string | null> {
 
 /** Vernieuwt de sleutel als de bewaarde versie ouder is dan 7 dagen (een sleutel is 60 dagen geldig). */
 export async function vernieuwSleutel(huidig: string) {
+  if (isFacebookSleutel(huidig)) return { vernieuwd: false, reden: 'sleutel van een systeemgebruiker verloopt niet' };
   const bewaard = await leesInstelling('instagram_token');
   const leeftijd = bewaard ? Date.now() - new Date(bewaard.bijgewerkt).getTime() : Infinity;
   if (leeftijd < 7 * 864e5) return { vernieuwd: false };
@@ -79,9 +89,30 @@ export async function vernieuwSleutel(huidig: string) {
   return { vernieuwd: true };
 }
 
-export async function account(token: string): Promise<{ id: string; gebruikersnaam: string }> {
-  const me = await ig('me', { fields: 'user_id,username', access_token: token }, 'GET');
-  return { id: String(me.user_id ?? me.id), gebruikersnaam: me.username };
+/** De gebruikersnaam waarop geplaatst mag worden (INSTAGRAM_GEBRUIKER, zonder @). */
+export const gewensteGebruiker = () => env('INSTAGRAM_GEBRUIKER')?.trim().replace(/^@/, '').toLowerCase() || null;
+
+/**
+ * Het Instagram-account van de sleutel. Bij een sleutel van een systeemgebruiker kan die bij meerdere accounts horen
+ * (bijvoorbeeld Hoeksema, Multiwalls en Wallstories): dan wordt het account gekozen met INSTAGRAM_GEBRUIKER.
+ */
+export async function account(token: string): Promise<{ id: string; gebruikersnaam: string; beschikbaar?: string[] }> {
+  if (!isFacebookSleutel(token)) {
+    const me = await ig('me', { fields: 'user_id,username', access_token: token }, 'GET');
+    return { id: String(me.user_id ?? me.id), gebruikersnaam: me.username };
+  }
+  const vast = env('INSTAGRAM_ACCOUNT_ID');
+  if (vast) {
+    const a = await ig(vast, { fields: 'username', access_token: token }, 'GET');
+    return { id: vast, gebruikersnaam: a.username };
+  }
+  const paginas = await ig('me/accounts', { fields: 'name,instagram_business_account{id,username}', limit: '100', access_token: token }, 'GET');
+  const accounts = ((paginas.data ?? []) as any[]).map((p) => p.instagram_business_account).filter(Boolean) as { id: string; username: string }[];
+  const beschikbaar = accounts.map((a) => `@${a.username}`);
+  const gewenst = gewensteGebruiker();
+  const keuze = accounts.find((a) => a.username.toLowerCase() === gewenst);
+  if (!keuze) throw new Error(`Instagram-account ${gewenst ? `@${gewenst}` : '(INSTAGRAM_GEBRUIKER ontbreekt)'} niet gevonden bij deze sleutel. Wel beschikbaar: ${beschikbaar.join(', ') || 'geen'}`);
+  return { id: keuze.id, gebruikersnaam: keuze.username, beschikbaar };
 }
 
 async function wachtTotKlaar(container: string, token: string) {

@@ -64,7 +64,7 @@ Vier van de vijf posts gaan niet over geld. De vijfde mag dat wel, maar altijd m
    - *Verborgen woorden* aan, zodat beledigende reacties automatisch verborgen worden;
    - de opgeslagen antwoorden uit §10 invullen;
    - meldingen voor reacties en berichten aan op je telefoon.
-9. **Koppeling voor het postschema:** volg `docs/postschema.md`.
+9. **Koppeling voor het postschema:** volg `docs/postschema.md` → *Koppelen*. Gebruik een systeemgebruiker van het Meta-bedrijf waar ook Hoeksema en Multiwalls in staan, en zet `INSTAGRAM_GEBRUIKER` op de naam van het Wallstories-account.
 
 ### De drie vastgezette posts
 
