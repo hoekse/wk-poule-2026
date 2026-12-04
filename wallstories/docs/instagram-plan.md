@@ -64,7 +64,7 @@ Vier van de vijf posts gaan niet over geld. De vijfde mag dat wel, maar altijd m
    - *Verborgen woorden* aan, zodat beledigende reacties automatisch verborgen worden;
    - de opgeslagen antwoorden uit §10 invullen;
    - meldingen voor reacties en berichten aan op je telefoon.
-9. **Koppeling voor het postschema:** volg `docs/postschema.md` → *Koppelen*. Gebruik een systeemgebruiker van het Meta-bedrijf waar ook Hoeksema en Multiwalls in staan, en zet `INSTAGRAM_GEBRUIKER` op de naam van het Wallstories-account.
+9. **Koppeling voor het postschema:** klaar sinds 4 december 2026, via Windsor.ai. Zie `docs/postschema.md` → *Koppeling*.
 
 ### De drie vastgezette posts
 
@@ -124,11 +124,11 @@ Maak de vijf highlights aan met de covers uit `highlights/`. Zet er vanaf de eer
 
 | Wanneer | Wat |
 |---|---|
-| Dag 1 | Profiel inrichten en de drie vastgezette posts plaatsen. Story "aftellen" met de aftelsticker naar 1 januari 19.00 uur. |
+| Dag 1 | De drie vastgezette posts staan sinds 4 december online: zet ze vast in de app (⋯ → *Vastzetten*). Profiel inrichten. Story "aftellen" met de aftelsticker naar 1 januari 19.00 uur. |
 | Daarna 3 à 4 keer per week | Om de beurt een story uit `stories/`: vraag het Rembrandt (vragensticker), quiz (quizsticker), peiling (peilingsticker) en aftellen. |
 | Elke dag 10 minuten | Volg en reageer op 10 accounts: kinderboekwinkels, interieurmakers, lokale ondernemers in Kampen, ouders die kinderkamers stylen. Reageer met een echte zin, niet met een emoji. |
 | Eén keer | Vraag je eigen netwerk (familie, vrienden, klanten van het schildersbedrijf) om te volgen en de welkomstpost te delen in hun story. |
-| Vóór 20 december | Koppeling en proef van het postschema (`docs/postschema.md`), en Rabo-betalen live. |
+| Vóór 20 december | Rabo-betalen live. De koppeling van het postschema is klaar (Windsor.ai). |
 | 31 december | De eerste automatische story. Daarna gaat alles vanzelf. |
 
 ## 5. Het weekritme in Seizoen 1

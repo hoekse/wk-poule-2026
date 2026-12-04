@@ -1,16 +1,16 @@
 # Postschema Instagram · Seizoen 1
 
-*Versie 1 · 30 november 2026 · hoort bij `docs/marketingplan.md`*
+*Versie 2 · 4 december 2026 · hoort bij `docs/marketingplan.md`*
 
-Van **31 december 2026 tot en met 11 april 2027** plaatst de site zelf de posts en stories van Seizoen 1 *Het lege raam* op Instagram. Dat gebeurt elke dag tussen 19.00 en 20.00 uur, in de goede volgorde en elk item precies één keer. Er staan 76 automatische momenten klaar: 42 posts, 11 carrousels en 23 stories, met 120 beelden en alle teksten in de stem van Rembrandt 2.0. Daarnaast staat er elke donderdag een **reel** in het schema. Die plaats je zelf, met muziek uit Instagram; de plaatser slaat ze over. Zie `docs/instagram-plan.md` §6.
+Van **31 december 2026 tot en met 11 april 2027** worden de posts en stories van Seizoen 1 *Het lege raam* automatisch op Instagram geplaatst, via Windsor.ai. Dat gebeurt elke dag rond 19.00 uur, in de goede volgorde en elk item precies één keer. Er staan 76 automatische momenten klaar: 42 posts, 11 carrousels en 23 stories, met 120 beelden en alle teksten in de stem van Rembrandt 2.0. Daarnaast staat er elke donderdag een **reel** in het schema. Die plaats je zelf, met muziek uit Instagram; de plaatser slaat ze over. Zie `docs/instagram-plan.md` §6.
 
 | Waar | Wat |
 |---|---|
 | `src/data/socialplan.json` | Het schema: datum, soort, beelden en caption per item |
 | `public/social/plan/` | De beelden die Instagram ophaalt |
 | `huisstijl/bron/socialplan.ts` | De bron van het schema en de captions. Pas het hier aan en render opnieuw. |
-| `src/pages/api/social-plan.ts` en `src/lib/instagram.ts` | De plaatser |
-| `astro.config.mjs` | Twee dagelijkse aanroepen door Vercel, om 18.00 en 19.00 uur Nederlandse wintertijd. De plaatser wacht zelf tot 19.00 uur. |
+| Geplande taak in Claude: *Wallstories Instagram-schema (dagelijks)* | De plaatser: elke dag om 18.50 uur, via Windsor.ai |
+| `src/pages/api/social-plan.ts`, `src/lib/instagram.ts` en `astro.config.mjs` | Reserve-plaatser op Vercel. Die staat uit zolang `INSTAGRAM_TOKEN` ontbreekt. |
 | Supabase: `social_publicaties` | Wat er geplaatst is, of welke fout er optrad |
 
 ## Het ritme
@@ -33,7 +33,27 @@ Bijzondere momenten:
 - **22 maart tot 11 april:** elke maandag inspiratie en elke donderdag een herinnering.
 - **11 april:** het afscheid van Seizoen 1.
 
-## Koppelen (eenmalig, ongeveer 30 minuten)
+## Koppeling (actief sinds 4 december 2026)
+
+Het schema loopt via **Windsor.ai**, dat aan @wallstorieskids gekoppeld is. Een Meta-sleutel is niet nodig.
+
+- **Wie plaatst:** een geplande taak in Claude, *Wallstories Instagram-schema (dagelijks)*.
+  - Hij start van januari tot en met april elke dag om 18.50 uur.
+  - Hij haalt het schema op en plaatst de items van die dag via Windsor.
+  - Hij plaatst alleen op het account wallstorieskids. Het account van Hoeksema gebruikt hij nooit.
+  - Na 11 april ruimt hij zichzelf op.
+- **31 december:** een aparte taak plaatst om 18.50 uur de story "Morgen gaat er een raam open".
+- **Beelden:** Instagram haalt de beelden van GitHub (raw.githubusercontent.com), uit `public/social/plan/` op de branch `claude/exciting-newton-j3jcf0`. Daarom tot en met 11 april 2027:
+  - houd de repository `hoekse/wk-poule-2026` openbaar;
+  - verwijder of hernoem die branch niet.
+- **Sessie:** de taak draait in de Claude-sessie waarin hij is gemaakt. Archiveer of verwijder die sessie niet vóór 12 april.
+- **Elk item één keer:** de taak houdt alles bij in Supabase, tabel `social_publicaties`. Daar staat per item *geplaatst* met het media-id, of de foutmelding.
+- **Melding:** na elke plaatsing krijg je een pushmelding. Op donderdag staat daar ook de reel in die je zelf plaatst.
+- **Geen melding of geen post om 19.15 uur?** Plaats het item dan zelf, met het beeld uit `public/social/plan/` en de caption van de kalenderpagina *Postschema Seizoen 1*.
+
+### Reserve: de eigen plaatser op Vercel
+
+Gebruik dit alleen als Windsor niet meer werkt. De site heeft een eigen plaatser die nu niets doet, omdat `INSTAGRAM_TOKEN` ontbreekt. Beide plaatsers houden dezelfde tabel bij, dus er wordt nooit dubbel geplaatst.
 
 Het Wallstories-account staat in hetzelfde Meta-bedrijf als Hoeksema en Multiwalls. Gebruik daarom een **systeemgebruiker** van dat bedrijf. Diens sleutel verloopt nooit. De plaatser post alleen op het account dat in `INSTAGRAM_GEBRUIKER` staat, ook als de sleutel ook bij Hoeksema of Multiwalls kan.
 
@@ -77,21 +97,19 @@ Het menu *Systeemgebruikers* staat in bedrijfsinstellingen onder *Gebruikers*. J
 
 Zo'n sleutel is 60 dagen geldig, maar de site vernieuwt hem elke week zelf, dus hij verloopt niet.
 
-**Windsor.ai (los van het schema).** Windsor ziet op Instagram nu alleen @hoeksemaschilderwerken. Voeg Wallstories daar toe: open de Instagram-koppeling in Windsor en log in met *Een ander profiel gebruiken*. Daarna kan Claude in een chat met het account meekijken, de vastgezette posts plaatsen, reacties beantwoorden en de cijfers lezen.
-
 ## Wat je zelf blijft doen (ongeveer 15 minuten per dag)
 
 - **Reageren** op reacties en berichten. Fluister mee bij *Vind Penseel*.
 - **Peilingen.** Stickers zoals peilingen en links kunnen niet via de koppeling. Wil je de peiling "Waar vliegt Bella nu heen?", plaats die dan zelf met `huisstijl/voorbeelden/social/story-vraag-onderwater.jpg` als voorbeeld.
 - **Reels en TikTok:** video maak je zelf. De covers staan klaar in de sjablonen.
 - **Finale:** tekeningen met `#hetlegeraam` reposten, maar alleen met toestemming en zonder gezichten van kinderen.
-- **Gemiste dagen:** de plaatser plaatst alleen wat voor vandaag gepland staat. Staat de koppeling pas later klaar, dan begint het schema op die dag. Wat eerder gepland stond, kun je met de beelden uit `public/social/plan/` zelf plaatsen.
+- **Gemiste dagen:** de plaatser plaatst alleen wat voor vandaag gepland staat. Een gemist item plaats je zelf, met het beeld uit `public/social/plan/`.
 
 ## Iets aanpassen
 
 1. Wijzig captions, data of volgorde in `huisstijl/bron/socialplan.ts`.
 2. Voer `npm run huisstijl -- --plan` uit. Dat maakt `src/data/socialplan.json` en alle beelden opnieuw.
-3. Commit en zet de nieuwe versie live.
+3. Commit en push naar de branch `claude/exciting-newton-j3jcf0`. De geplande taak leest het schema elke dag van GitHub, dus live zetten op Vercel is niet nodig.
 
 Een item dat al geplaatst is, wordt nooit opnieuw geplaatst.
 
