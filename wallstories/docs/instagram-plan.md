@@ -57,7 +57,7 @@ Vier van de vijf posts gaan niet over geld. De vijfde mag dat wel, maar altijd m
 5. **Links.** Pas toevoegen als wallstories.nl naar de nieuwe site wijst; nu werken ze nog niet.
    - Eerste link: `wallstories.nl/links/`. Daar staat bovenaan altijd het verhaal van deze week, en vanaf 21 maart de kleurplaat van de finale.
    - Tweede link: `wallstories.nl/fotobehang-kinderkamer/`.
-6. **Contactknop:** e-mail `hallo@wallstories.nl`. Bevestig eerst dat dit adres werkt; in `src/config.ts` staat het nog als TODO.
+6. **Contactknop:** tijdelijk het e-mailadres van het schildersbedrijf. Het Wallstories-adres moet nog worden aangemaakt. Zet dat daarna hier en in `src/config.ts` (daar staat nu `hallo@wallstories.nl` als TODO).
 7. **Profielfoto:** `profiel/profielfoto.png`.
 8. **Instellingen:**
    - tweestapsverificatie aan;
