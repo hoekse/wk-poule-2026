@@ -63,10 +63,19 @@ Het Wallstories-account staat in hetzelfde Meta-bedrijf als Hoeksema en Multiwal
    Je moet zien: "verbonden met @wallstorieskids, klaar om te plaatsen". Onder `accountsBijDezeSleutel` zie je welke accounts de sleutel kan bereiken. Klik op een beeld-link om te controleren dat het opent.
 9. **Controleer op 31 december na 20.00 uur** of de eerste story er staat. In Supabase, tabel `social_publicaties`, zie je per item *geplaatst* of de foutmelding.
 
-**Alternatief zonder bedrijf: Instagram-login.**
-- Maak in de app de *API-instellingen met Instagram-login* aan, voeg het account toe en klik op *Token genereren*. Die sleutel begint met `IG`.
-- Zet hem in `INSTAGRAM_TOKEN`, met dezelfde `INSTAGRAM_GEBRUIKER`.
-- De site vernieuwt zo'n sleutel elke week zelf.
+**Systeemgebruikers niet te vinden? Gebruik dan Instagram-login (de makkelijkste weg).**
+Het menu *Systeemgebruikers* staat in bedrijfsinstellingen onder *Gebruikers*. Je ziet het alleen als je beheerder bent van het bedrijf en er al een app aan het bedrijf hangt. Lukt dat niet, neem dan deze weg:
+1. Ga naar developers.facebook.com/apps en klik op *App maken*. Noem hem "Wallstories plaatser", kies als gebruik *Berichten en content beheren op Instagram* en koppel hem aan je bedrijf.
+2. Open in de app links *Instagram → API-instellingen met zakelijke Instagram-login*.
+3. Klik bij *Toegangstokens genereren* op *Account toevoegen* en log in met @wallstorieskids.
+4. Klik naast het account op *Token genereren* en kopieer de sleutel. Hij begint met `IG` en je ziet hem maar één keer.
+5. Vraagt Meta eerst om een tester?
+   - Voeg @wallstorieskids toe via *App-rollen → Rollen → Instagram-testers*.
+   - Accepteer de uitnodiging in Instagram via *Instellingen → Websitemachtigingen → Apps en websites → Uitnodigingen voor testers*.
+   - Daarna kun je de sleutel maken.
+6. Zet de sleutel in Vercel als `INSTAGRAM_TOKEN`. `INSTAGRAM_GEBRUIKER` staat al op `wallstorieskids`.
+
+Zo'n sleutel is 60 dagen geldig, maar de site vernieuwt hem elke week zelf, dus hij verloopt niet.
 
 **Windsor.ai (los van het schema).** Windsor ziet op Instagram nu alleen @hoeksemaschilderwerken. Voeg Wallstories daar toe: open de Instagram-koppeling in Windsor en log in met *Een ander profiel gebruiken*. Daarna kan Claude in een chat met het account meekijken, de vastgezette posts plaatsen, reacties beantwoorden en de cijfers lezen.
 
