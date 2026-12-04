@@ -52,9 +52,9 @@ Vier van de vijf posts gaan niet over geld. De vijfde mag dat wel, maar altijd m
    Achter elke muur wacht een wereld ✦
    Tien helden, tien voorleesverhalen
    Fotobehang op maat, ook met naam
-   Elke avond 19.00: wat Rembrandt vannacht zag
+   Elke avond om 19.00 een nieuw stukje verhaal
    ```
-5. **Links.**
+5. **Links.** Pas toevoegen als wallstories.nl naar de nieuwe site wijst; nu werken ze nog niet.
    - Eerste link: `wallstories.nl/links/`. Daar staat bovenaan altijd het verhaal van deze week, en vanaf 21 maart de kleurplaat van de finale.
    - Tweede link: `wallstories.nl/fotobehang-kinderkamer/`.
 6. **Contactknop:** e-mail `hallo@wallstories.nl`. Bevestig eerst dat dit adres werkt; in `src/config.ts` staat het nog als TODO.
